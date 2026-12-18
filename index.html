@@ -3,550 +3,366 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kinetix | AI, Coding & STEM Education</title>
-  <meta name="description" content="Kinetix Educational Training Center — Empowering future innovators in AI, Coding, STEM Robotics, and Pearson Edexcel International IGCSE pathways." />
+  <title>Kinetix — AI, Coding & STEM Education</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans, Inter & Noto Sans Myanmar -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Tailwind Configuration -->
+  <!-- Google Fonts: Inter + Noto Sans Myanmar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'Noto Sans Myanmar', 'system-ui', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Noto Sans Myanmar', 'Inter', 'system-ui', 'sans-serif'],
-          },
           colors: {
             navy: {
-              950: '#080D1A',
-              900: '#0F172A',
-              800: '#1E293B',
-              700: '#334155',
+              DEFAULT: '#0F172A',
+              light: '#1E293B',
+              lighter: '#334155',
             },
             emerald: {
-              50: '#ECFDF5',
-              100: '#D1FAE5',
-              400: '#34D399',
-              500: '#10B981',
-              600: '#059669',
-              700: '#047857',
+              DEFAULT: '#10B981',
+              dark: '#059669',
+              light: '#34D399',
             },
             gold: {
-              50: '#FFFBEB',
-              100: '#FEF3C7',
-              400: '#FBBF24',
-              500: '#F59E0B',
-              600: '#D97706',
-            }
-          }
-        }
-      }
-    }
+              DEFAULT: '#F59E0B',
+              dark: '#D97706',
+              light: '#FBBF24',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Myanmar', 'sans-serif'],
+            mm: ['Noto Sans Myanmar', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
   </script>
 
   <style>
-    /* Subtle circuit grid background */
-    .circuit-grid {
+    body {
+      font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
+      background-color: #0F172A;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    /* Clean Myanmar Unicode line-height adjustments */
+    body.lang-mm {
+      font-family: 'Noto Sans Myanmar', 'Inter', sans-serif;
+      line-height: 1.85;
+    }
+    body.lang-mm h1,
+    body.lang-mm h2,
+    body.lang-mm h3,
+    body.lang-mm h4 {
+      line-height: 1.45 !important;
+    }
+    body.lang-mm p,
+    body.lang-mm li,
+    body.lang-mm span,
+    body.lang-mm button,
+    body.lang-mm label {
+      line-height: 1.8;
+    }
+
+    .circuit-bg {
       background-image:
-        radial-gradient(rgba(16, 185, 129, 0.14) 1px, transparent 1px),
-        radial-gradient(rgba(245, 158, 11, 0.1) 1px, transparent 1px);
-      background-size: 32px 32px;
-      background-position: 0 0, 16px 16px;
+        radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 80% 10%, rgba(245, 158, 11, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
     }
 
     .glass-card {
       background: rgba(30, 41, 59, 0.72);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(148, 163, 184, 0.16);
     }
 
-    /* Graceful Myanmar Unicode line-height & stacked character clearance */
-    html[lang="my"] body {
-      line-height: 1.85;
-    }
-    html[lang="my"] h1,
-    html[lang="my"] h2,
-    html[lang="my"] h3,
-    html[lang="my"] h4 {
-      line-height: 1.48 !important;
-      letter-spacing: 0 !important;
-    }
-    html[lang="my"] p,
-    html[lang="my"] li,
-    html[lang="my"] span,
-    html[lang="my"] button,
-    html[lang="my"] label {
-      line-height: 1.75;
+    .poster-fallback {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #064E3B 100%);
     }
 
     .modal-backdrop {
-      transition: opacity 0.25s ease;
-    }
-    .modal-panel {
-      transition: transform 0.25s ease, opacity 0.25s ease;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(6px);
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-500 selection:text-white">
+<body class="antialiased selection:bg-emerald-500 selection:text-white">
 
-  <!-- ===================================================================== -->
-  <!-- 1. STICKY NAVIGATION BAR WITH BILINGUAL TOGGLE (EN | မြန်မာ)          -->
-  <!-- ===================================================================== -->
-  <header id="navbar" class="sticky top-0 z-40 w-full bg-navy-900/95 backdrop-blur-md border-b border-slate-800 transition-shadow duration-300">
+  <!-- ===================== HEADER / NAVBAR ===================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-navy/90 backdrop-blur-md border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20 gap-2">
-        <!-- Kinetix Geometric Circuit Logo -->
-        <a href="#home" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none shrink-0">
-          <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 p-0.5 shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
-            <div class="w-full h-full bg-navy-900 rounded-[10px] flex items-center justify-center">
-              <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M10 7V29" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
-                <path d="M26 8L14 18L26 28" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="10" cy="7" r="2.5" fill="#F59E0B"/>
-                <circle cx="26" cy="8" r="2.5" fill="#10B981"/>
-                <circle cx="26" cy="28" r="2.5" fill="#F59E0B"/>
-                <circle cx="14" cy="18" r="2" fill="#10B981"/>
-              </svg>
-            </div>
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 border border-emerald-500/40 flex items-center justify-center shadow-lg shadow-emerald-500/10 group-hover:border-emerald-400 transition">
+            <!-- Custom Geometric Circuit SVG Logo -->
+            <svg viewBox="0 0 64 64" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M32 6L54 19V45L32 58L10 45V19L32 6Z" stroke="#10B981" stroke-width="3" fill="#0F172A"/>
+              <path d="M22 20V44M22 32L36 20M28 27L40 44" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="40" cy="20" r="3" fill="#10B981"/>
+              <circle cx="42" cy="44" r="3" fill="#10B981"/>
+              <circle cx="22" cy="20" r="2.5" fill="#F8FAFC"/>
+            </svg>
           </div>
-          <div class="flex flex-col">
-            <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white leading-none">
-              KINET<span class="text-emerald-400">IX</span>
+          <div class="leading-tight">
+            <span class="block text-lg md:text-xl font-extrabold tracking-tight text-white">
+              KINETI<span class="text-emerald-400">X</span>
             </span>
-            <span data-i18n="brandTagline" class="text-[10px] sm:text-xs font-medium text-gold-400 tracking-wider uppercase mt-1">
-              AI, Coding &amp; STEM Education
+            <span class="block text-[10px] md:text-xs font-medium text-slate-400 tracking-wide" data-i18n="brandTagline">
+              AI, Coding & STEM Education
             </span>
           </div>
         </a>
 
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300" aria-label="Primary Navigation">
-          <a href="#home" data-i18n="navHome" class="hover:text-emerald-400 transition-colors py-2">Home</a>
-          <a href="#programs" data-i18n="navPrograms" class="hover:text-emerald-400 transition-colors py-2">Programs</a>
-          <a href="#explorer" data-i18n="navExplorer" class="hover:text-emerald-400 transition-colors py-2">Curriculum Explorer</a>
-          <a href="#projects" data-i18n="navProjects" class="hover:text-emerald-400 transition-colors py-2">Student Projects</a>
-          <a href="#why-kinetix" data-i18n="navWhy" class="hover:text-emerald-400 transition-colors py-2">Why Kinetix</a>
+        <!-- Desktop Nav Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#courses" class="hover:text-emerald-400 transition" data-i18n="navCourses">Courses</a>
+          <a href="#explorer" class="hover:text-emerald-400 transition" data-i18n="navExplorer">Roadmap</a>
+          <a href="#showcase" class="hover:text-emerald-400 transition" data-i18n="navShowcase">Showcase</a>
+          <a href="#enroll" class="hover:text-emerald-400 transition" data-i18n="navEnroll">Enroll</a>
         </nav>
 
-        <!-- Right Controls: Bilingual Switcher + Enroll CTA + Mobile Menu -->
+        <!-- Right Controls: Language Toggle + CTA + Mobile Hamburger -->
         <div class="flex items-center gap-2 sm:gap-3">
-          <!-- Bilingual Segmented Toggle (EN | မြန်မာ) -->
-          <div
-            role="group"
-            aria-label="Language Switcher"
-            class="inline-flex items-center p-1 rounded-xl bg-navy-950 border border-slate-700/90 shadow-inner"
-          >
-            <button
-              type="button"
-              id="lang-btn-en"
-              onclick="setLanguage('en')"
-              class="lang-toggle-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer bg-emerald-500 text-white shadow-sm"
-            >
+          <!-- Bilingual Toggle (Desktop) -->
+          <div class="hidden sm:flex items-center bg-slate-800/90 border border-slate-700 rounded-full p-1" role="group" aria-label="Language toggle">
+            <button id="btnLangEN" onclick="setLanguage('en')" class="px-3 py-1 text-xs font-semibold rounded-full transition bg-emerald-500 text-navy">
               EN
             </button>
-            <button
-              type="button"
-              id="lang-btn-my"
-              onclick="setLanguage('my')"
-              class="lang-toggle-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer text-slate-300 hover:text-white"
-            >
+            <button id="btnLangMM" onclick="setLanguage('mm')" class="px-3 py-1 text-xs font-semibold rounded-full transition text-slate-300 hover:text-white">
               မြန်မာ
             </button>
           </div>
 
-          <!-- Desktop Enroll Button -->
-          <button
-            type="button"
-            onclick="openBookingModal('Free Trial & Consultation')"
-            class="hidden md:inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/25 transition-all hover:-translate-y-0.5 cursor-pointer"
-          >
-            <span data-i18n="navEnroll">Enroll Now</span>
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
-          </button>
+          <a href="#enroll" class="hidden md:inline-flex items-center px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy font-bold text-sm transition shadow-lg shadow-emerald-500/20" data-i18n="ctaBook">
+            Book Free Consultation
+          </a>
 
-          <!-- Mobile Hamburger Button -->
-          <button
-            id="mobile-menu-btn"
-            type="button"
-            aria-label="Toggle Menu"
-            aria-expanded="false"
-            class="lg:hidden p-2.5 rounded-xl bg-navy-800 text-slate-200 hover:text-white hover:bg-slate-700 border border-slate-700 transition-colors"
-          >
-            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          <!-- Mobile Menu Button -->
+          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 hover:text-emerald-400 transition" aria-label="Toggle Menu">
+            <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
-            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
             </svg>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-navy-900 border-b border-slate-800 px-4 pt-2 pb-6 space-y-2">
-      <a href="#home" data-i18n="navHome" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-emerald-400 font-medium">Home</a>
-      <a href="#programs" data-i18n="navPrograms" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-emerald-400 font-medium">Programs</a>
-      <a href="#explorer" data-i18n="navExplorer" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-emerald-400 font-medium">Curriculum Explorer</a>
-      <a href="#projects" data-i18n="navProjects" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-emerald-400 font-medium">Student Projects</a>
-      <a href="#why-kinetix" data-i18n="navWhy" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-emerald-400 font-medium">Why Kinetix</a>
-
-      <!-- Mobile Language Toggle Row -->
-      <div class="flex items-center justify-between px-4 py-3 rounded-xl bg-navy-950/70 border border-slate-800">
-        <span data-i18n="mobileLangLabel" class="text-xs font-semibold text-slate-400">Language / ဘာသာစကား</span>
-        <div class="inline-flex items-center p-1 rounded-lg bg-navy-900 border border-slate-700">
-          <button
-            type="button"
-            onclick="setLanguage('en')"
-            class="mobile-lang-btn-en px-3 py-1 rounded-md text-xs font-bold bg-emerald-500 text-white"
-          >
-            English
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-slate-900/98 border-b border-slate-800 px-4 pt-3 pb-5 space-y-3">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider" data-i18n="langLabel">Language</span>
+        <div class="flex items-center bg-slate-800 border border-slate-700 rounded-full p-1">
+          <button id="btnMobileLangEN" onclick="setLanguage('en')" class="px-3 py-1 text-xs font-semibold rounded-full transition bg-emerald-500 text-navy">
+            EN
           </button>
-          <button
-            type="button"
-            onclick="setLanguage('my')"
-            class="mobile-lang-btn-my px-3 py-1 rounded-md text-xs font-bold text-slate-300"
-          >
+          <button id="btnMobileLangMM" onclick="setLanguage('mm')" class="px-3 py-1 text-xs font-semibold rounded-full transition text-slate-300">
             မြန်မာ
           </button>
         </div>
       </div>
-
-      <div class="pt-2">
-        <button
-          type="button"
-          onclick="openBookingModal('Free Trial & Consultation')"
-          data-i18n="mobileEnrollBtn"
-          class="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-center shadow-lg"
-        >
-          Enroll Now / Book Free Trial
-        </button>
-      </div>
+      <a href="#courses" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-emerald-400 font-medium" data-i18n="navCourses">Courses</a>
+      <a href="#explorer" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-emerald-400 font-medium" data-i18n="navExplorer">Roadmap</a>
+      <a href="#showcase" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-emerald-400 font-medium" data-i18n="navShowcase">Showcase</a>
+      <a href="#enroll" onclick="toggleMobileMenu()" class="block w-full text-center mt-2 py-2.5 rounded-xl bg-emerald-500 text-navy font-bold" data-i18n="ctaBook">Book Free Consultation</a>
     </div>
   </header>
 
-  <!-- ===================================================================== -->
-  <!-- 2. HERO SECTION                                                       -->
-  <!-- ===================================================================== -->
-  <section id="home" class="relative overflow-hidden bg-navy-900 circuit-grid pt-12 pb-20 lg:pt-20 lg:pb-28">
-    <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-500/15 blur-3xl"></div>
-    <div class="pointer-events-none absolute top-1/2 -right-24 w-96 h-96 rounded-full bg-gold-500/10 blur-3xl"></div>
-
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-        <!-- Left Content Column -->
-        <div class="lg:col-span-7 text-left space-y-6">
-          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-navy-800/90 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-semibold">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
-            <span data-i18n="heroBadge">Next-Gen STEM, AI &amp; Pearson Edexcel IGCSE Training</span>
-          </div>
-
-          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.2rem] text-white leading-[1.18] tracking-tight">
-            <span data-i18n="heroTitleLine1">Empowering Future Innovators in</span>
-            <span data-i18n="heroTitleHighlight" class="block sm:inline bg-gradient-to-r from-emerald-400 via-emerald-300 to-gold-400 bg-clip-text text-transparent">
-              AI, Coding &amp; STEM.
-            </span>
-          </h1>
-
-          <p data-i18n="heroSubtitle" class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-            At Kinetix, students transform from technology consumers into confident creators. We combine hands-on Python &amp; Computer Vision, WRO Robotics Engineering, and rigorous Pearson Edexcel IGCSE (9–1) academic pathways.
-          </p>
-
-          <!-- CTA Buttons -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-            <a
-              href="#programs"
-              class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-base shadow-xl shadow-emerald-500/20 transition-all hover:-translate-y-0.5"
-            >
-              <span data-i18n="heroCtaPrimary">Explore Programs</span>
-              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </a>
-
-            <button
-              type="button"
-              onclick="openBookingModal('Free Trial Class / Academic Consultation')"
-              class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-navy-800 hover:bg-slate-700 text-white border border-slate-600 hover:border-gold-400/60 font-semibold text-base transition-all hover:-translate-y-0.5 cursor-pointer"
-            >
-              <svg class="w-5 h-5 text-gold-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              <span data-i18n="heroCtaSecondary">Book a Free Trial / Inquiry</span>
-            </button>
-          </div>
-
-          <!-- Trust Highlights -->
-          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/90 max-w-xl">
-            <div>
-              <p class="font-display font-extrabold text-xl sm:text-2xl text-white">9–1</p>
-              <p data-i18n="stat1Label" class="text-xs sm:text-sm text-slate-400">Edexcel IGCSE Prep</p>
-            </div>
-            <div>
-              <p class="font-display font-extrabold text-xl sm:text-2xl text-emerald-400">100%</p>
-              <p data-i18n="stat2Label" class="text-xs sm:text-sm text-slate-400">Hands-On Lab Builds</p>
-            </div>
-            <div>
-              <p class="font-display font-extrabold text-xl sm:text-2xl text-gold-400">WRO</p>
-              <p data-i18n="stat3Label" class="text-xs sm:text-sm text-slate-400">Olympiad Mentorship</p>
-            </div>
-          </div>
+  <!-- ===================== HERO SECTION ===================== -->
+  <section id="home" class="relative pt-28 pb-20 md:pt-36 md:pb-28 circuit-bg overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-semibold mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span data-i18n="heroBadge">Hands-on AI, Coding & Robotics Training for Kids & Teens</span>
         </div>
 
-        <!-- Right Interactive STEM/AI Tech Visual Card Stack -->
-        <div class="lg:col-span-5 relative">
-          <div class="relative mx-auto max-w-md lg:max-w-none">
-            <div class="glass-card rounded-2xl p-6 shadow-2xl border border-slate-700/80">
-              <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-700/70">
-                <div class="flex items-center gap-2">
-                  <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-                  <span class="w-3 h-3 rounded-full bg-gold-400"></span>
-                  <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
-                </div>
-                <span class="text-xs font-mono text-slate-400">kinetix_lab_v3.py</span>
-              </div>
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6" data-i18n="heroTitle">
+          Empowering Future Innovators in <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-gold-light">AI, Coding & STEM</span>
+        </h1>
 
-              <!-- Simulated AI Vision & Robotics SVG Canvas -->
-              <div class="relative rounded-xl bg-navy-950 p-4 border border-slate-800 overflow-hidden mb-5">
-                <svg class="w-full h-44" viewBox="0 0 360 170" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI Computer Vision and Robotics Neural Mesh Illustration">
-                  <line x1="0" y1="42" x2="360" y2="42" stroke="#1E293B" stroke-dasharray="4 4"/>
-                  <line x1="0" y1="85" x2="360" y2="85" stroke="#1E293B" stroke-dasharray="4 4"/>
-                  <line x1="0" y1="128" x2="360" y2="128" stroke="#1E293B" stroke-dasharray="4 4"/>
-                  <line x1="90" y1="0" x2="90" y2="170" stroke="#1E293B" stroke-dasharray="4 4"/>
-                  <line x1="180" y1="0" x2="180" y2="170" stroke="#1E293B" stroke-dasharray="4 4"/>
-                  <line x1="270" y1="0" x2="270" y2="170" stroke="#1E293B" stroke-dasharray="4 4"/>
+        <p class="text-base sm:text-lg lg:text-xl text-slate-300 max-w-2xl mx-auto mb-9" data-i18n="heroSubtitle">
+          From game players to confident creators — students build real games, smart Arduino circuits, and practical Google AI projects through guided, hands-on learning.
+        </p>
 
-                  <path d="M55 45 L165 35 L285 60" stroke="#10B981" stroke-width="2" stroke-opacity="0.7"/>
-                  <path d="M55 125 L165 90 L285 60" stroke="#10B981" stroke-width="2" stroke-opacity="0.7"/>
-                  <path d="M55 45 L165 90 L285 125" stroke="#F59E0B" stroke-width="2" stroke-opacity="0.7"/>
-                  <path d="M55 125 L165 135 L285 125" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.6"/>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#courses" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy font-bold text-base transition shadow-xl shadow-emerald-500/20" data-i18n="heroBtnExplore">
+            Explore Courses
+          </a>
+          <a href="#enroll" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-semibold text-base transition" data-i18n="heroBtnEnroll">
+            Enroll / Free Trial
+          </a>
+        </div>
 
-                  <rect x="232" y="26" width="106" height="118" rx="8" stroke="#10B981" stroke-width="2" fill="#10B981" fill-opacity="0.08"/>
-                  <rect x="232" y="14" width="84" height="16" rx="4" fill="#10B981"/>
-                  <text x="238" y="25" fill="#0F172A" font-family="monospace" font-size="9" font-weight="bold">ROBO_BOT 99.4%</text>
-
-                  <circle cx="55" cy="45" r="9" fill="#0F172A" stroke="#10B981" stroke-width="2.5"/>
-                  <circle cx="55" cy="125" r="9" fill="#0F172A" stroke="#F59E0B" stroke-width="2.5"/>
-                  <circle cx="165" cy="35" r="8" fill="#10B981"/>
-                  <circle cx="165" cy="90" r="10" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5"/>
-                  <circle cx="165" cy="135" r="8" fill="#F59E0B"/>
-
-                  <rect x="262" y="65" width="46" height="36" rx="8" fill="#1E293B" stroke="#F59E0B" stroke-width="2"/>
-                  <circle cx="276" cy="83" r="5" fill="#10B981"/>
-                  <circle cx="294" cy="83" r="5" fill="#10B981"/>
-                  <path d="M285 52V65" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
-                  <circle cx="285" cy="49" r="3.5" fill="#F59E0B"/>
-                </svg>
-              </div>
-
-              <!-- Live Status Pill Cards -->
-              <div class="space-y-3">
-                <div class="flex items-center justify-between p-3 rounded-xl bg-navy-900/90 border border-slate-700/70">
-                  <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-bold text-sm shrink-0">
-                      AI
-                    </div>
-                    <div>
-                      <p data-i18n="card1Title" class="text-sm font-semibold text-white">Python &amp; Computer Vision</p>
-                      <p class="text-xs text-slate-400">OpenCV • YOLOv8 • Neural Models</p>
-                    </div>
-                  </div>
-                  <span data-i18n="card1Badge" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 shrink-0">Active Lab</span>
-                </div>
-
-                <div class="flex items-center justify-between p-3 rounded-xl bg-navy-900/90 border border-slate-700/70">
-                  <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-gold-500/15 text-gold-400 flex items-center justify-center font-bold text-sm shrink-0">
-                      9-1
-                    </div>
-                    <div>
-                      <p data-i18n="card2Title" class="text-sm font-semibold text-white">International IGCSE Standards</p>
-                      <p class="text-xs text-slate-400">Pearson Edexcel Core &amp; Computing</p>
-                    </div>
-                  </div>
-                  <span data-i18n="card2Badge" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-gold-500/20 text-gold-300 shrink-0">Exam Track</span>
-                </div>
-
-                <div class="flex items-center justify-between p-3 rounded-xl bg-navy-900/90 border border-slate-700/70">
-                  <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center font-bold text-sm shrink-0">
-                      BOT
-                    </div>
-                    <div>
-                      <p data-i18n="card3Title" class="text-sm font-semibold text-white">WRO Robotics Mentorship</p>
-                      <p class="text-xs text-slate-400">ESP32 • Arduino • Autonomous Sensors</p>
-                    </div>
-                  </div>
-                  <span data-i18n="card3Badge" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-sky-500/20 text-sky-300 shrink-0">Competition</span>
-                </div>
-              </div>
-            </div>
+        <!-- Key Highlights Stats -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-14">
+          <div class="glass-card rounded-2xl p-4 sm:p-5">
+            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">7–16+</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="statAge">Age Groups</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 sm:p-5">
+            <div class="text-2xl sm:text-3xl font-extrabold text-gold-light">100%</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="statHandsOn">Hands-on Projects</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 sm:p-5">
+            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">WRO</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="statWRO">Robotics Ready</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 sm:p-5">
+            <div class="text-2xl sm:text-3xl font-extrabold text-gold-light">AI</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="statAI">Safe Guided AI</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================================================================== -->
-  <!-- 3. INTERACTIVE PROGRAMS & COURSE CATALOG                              -->
-  <!-- ===================================================================== -->
-  <section id="programs" class="py-20 lg:py-24 bg-slate-50">
+  <!-- ===================== COURSE CATALOG ===================== -->
+  <section id="courses" class="py-20 bg-slate-950/60 border-t border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <span data-i18n="programsEyebrow" class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-semibold text-xs uppercase tracking-wider mb-3">
-          Academic &amp; Tech Pathways
-        </span>
-        <h2 data-i18n="programsTitle" class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 tracking-tight">
-          Comprehensive Programs Built for Modern Learners
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-emerald-400 font-semibold text-sm uppercase tracking-wider" data-i18n="coursesKicker">Programs & Courses</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4" data-i18n="coursesTitle">
+          Coding, Robotics & AI Courses for Kids & Teens
         </h2>
-        <p data-i18n="programsSubtitle" class="mt-4 text-slate-600 text-base sm:text-lg">
-          Filter by discipline to explore our hands-on technology bootcamps, robotics engineering labs, and Pearson Edexcel IGCSE preparation courses.
+        <p class="text-slate-400 text-sm sm:text-base" data-i18n="coursesSubtitle">
+          Choose a pathway matched to your child's age and interests. Click any course to view the full syllabus and project outcomes.
         </p>
       </div>
 
       <!-- Category Filter Tabs -->
-      <div id="category-tabs" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12" role="tablist" aria-label="Course Categories">
-        <button type="button" data-filter="all" data-i18n="filterAll" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-navy-900 text-white shadow-md">
-          All Programs
-        </button>
-        <button type="button" data-filter="ai-coding" data-i18n="filterAi" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
-          AI &amp; Coding
-        </button>
-        <button type="button" data-filter="stem-robotics" data-i18n="filterRobotics" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
-          STEM &amp; Robotics
-        </button>
-        <button type="button" data-filter="igcse" data-i18n="filterIgcse" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
-          IGCSE (9-1)
-        </button>
-        <button type="button" data-filter="science-english" data-i18n="filterScience" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
-          Science &amp; English
-        </button>
+      <div id="filterTabs" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
+        <!-- Populated dynamically by JS respecting SHOW_IGCSE -->
       </div>
 
-      <!-- Dynamic Course Cards Grid -->
-      <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      <!-- Course Cards Grid -->
+      <div id="coursesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Populated dynamically by JS -->
+      </div>
     </div>
   </section>
 
-  <!-- ===================================================================== -->
-  <!-- 4. INTERACTIVE LEARNING PATH / CURRICULUM FINDER                      -->
-  <!-- ===================================================================== -->
-  <section id="explorer" class="py-20 lg:py-24 bg-navy-900 text-white relative overflow-hidden">
-    <div class="pointer-events-none absolute inset-0 circuit-grid opacity-50"></div>
+  <!-- ===================== INTERACTIVE CURRICULUM EXPLORER ===================== -->
+  <section id="explorer" class="py-20 bg-navy border-t border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 border border-slate-700/80 shadow-2xl">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="text-gold-light font-semibold text-sm uppercase tracking-wider" data-i18n="explorerKicker">Interactive Guide</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2 mb-3" data-i18n="explorerTitle">
+            Personalized Learning Roadmap Finder
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base" data-i18n="explorerSubtitle">
+            Select student age group and focus area to see a recommended 3-step Kinetix pathway.
+          </p>
+        </div>
 
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <!-- Age Selection -->
+          <div>
+            <label class="block text-sm font-semibold text-slate-300 mb-3" data-i18n="explorerAgeLabel">1. Select Age Group</label>
+            <div id="explorerAgeBtns" class="flex flex-wrap gap-2">
+              <!-- Populated by JS respecting SHOW_IGCSE -->
+            </div>
+          </div>
+
+          <!-- Focus Selection -->
+          <div>
+            <label class="block text-sm font-semibold text-slate-300 mb-3" data-i18n="explorerFocusLabel">2. Select Focus Area</label>
+            <div id="explorerFocusBtns" class="flex flex-wrap gap-2">
+              <!-- Populated by JS respecting SHOW_IGCSE -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Roadmap Output -->
+        <div id="roadmapResult" class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-6 border-t border-slate-700/80">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STUDENT INNOVATION SHOWCASE ===================== -->
+  <section id="showcase" class="py-20 bg-slate-950/60 border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-12">
-        <span data-i18n="explorerEyebrow" class="inline-block px-3.5 py-1 rounded-full bg-gold-500/20 text-gold-400 font-semibold text-xs uppercase tracking-wider mb-3">
-          Interactive Curriculum Explorer
-        </span>
-        <h2 data-i18n="explorerTitle" class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
-          Find the Right Learning Track
+        <span class="text-emerald-400 font-semibold text-sm uppercase tracking-wider" data-i18n="showcaseKicker">Student Innovation</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4" data-i18n="showcaseTitle">
+          Featured Prototypes & Lab Projects
         </h2>
-        <p data-i18n="explorerSubtitle" class="mt-3 text-slate-300 text-base sm:text-lg">
-          Select the student’s age group and primary goal below to generate a tailored Kinetix skill roadmap.
+        <p class="text-slate-400 text-sm sm:text-base" data-i18n="showcaseSubtitle">
+          Real-world robotics, computer vision, and eco-friendly AI solutions designed by Kinetix learners.
         </p>
       </div>
 
-      <div class="bg-navy-800/90 border border-slate-700 rounded-3xl p-6 sm:p-10 shadow-2xl">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Controls Column -->
-          <div class="lg:col-span-5 space-y-7">
-            <!-- Step 1: Age Group -->
-            <div>
-              <label data-i18n="step1Label" class="block text-xs font-bold uppercase tracking-wider text-emerald-400 mb-3">
-                Step 1: Select Age Group
-              </label>
-              <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5" id="age-selector">
-                <button
-                  type="button"
-                  data-age="primary"
-                  class="age-btn text-left px-4 py-3.5 rounded-xl border transition-all cursor-pointer bg-emerald-500/15 border-emerald-400 text-white"
-                >
-                  <div data-i18n="agePrimaryTitle" class="font-bold text-sm">Primary Explorers (Ages 7–11)</div>
-                  <div data-i18n="agePrimaryDesc" class="text-xs text-slate-300 mt-0.5">Visual logic, block coding &amp; curiosity labs</div>
-                </button>
-                <button
-                  type="button"
-                  data-age="lower-sec"
-                  class="age-btn text-left px-4 py-3.5 rounded-xl border transition-all cursor-pointer bg-navy-900/80 border-slate-700 text-slate-300 hover:border-slate-500"
-                >
-                  <div data-i18n="ageLowerTitle" class="font-bold text-sm">Lower Secondary (Ages 11–14)</div>
-                  <div data-i18n="ageLowerDesc" class="text-xs text-slate-400 mt-0.5">Python foundations, sensors &amp; pre-IGCSE core</div>
-                </button>
-                <button
-                  type="button"
-                  data-age="igcse"
-                  class="age-btn text-left px-4 py-3.5 rounded-xl border transition-all cursor-pointer bg-navy-900/80 border-slate-700 text-slate-300 hover:border-slate-500"
-                >
-                  <div data-i18n="ageIgcseTitle" class="font-bold text-sm">IGCSE / High School (Ages 14–17)</div>
-                  <div data-i18n="ageIgcseDesc" class="text-xs text-slate-400 mt-0.5">Edexcel 9–1 exams, AI vision &amp; WRO prototypes</div>
-                </button>
-              </div>
-            </div>
-
-            <!-- Step 2: Primary Interest -->
-            <div>
-              <label data-i18n="step2Label" class="block text-xs font-bold uppercase tracking-wider text-gold-400 mb-3">
-                Step 2: Select Primary Focus
-              </label>
-              <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5" id="interest-selector">
-                <button
-                  type="button"
-                  data-interest="ai-coding"
-                  class="interest-btn text-left px-4 py-3.5 rounded-xl border transition-all cursor-pointer bg-gold-500/15 border-gold-400 text-white"
-                >
-                  <div data-i18n="focusAiTitle" class="font-bold text-sm">AI, Python &amp; Software Coding</div>
-                  <div data-i18n="focusAiDesc" class="text-xs text-slate-300 mt-0.5">Algorithms, web apps &amp; computer vision</div>
-                </button>
-                <button
-                  type="button"
-                  data-interest="robotics"
-                  class="interest-btn text-left px-4 py-3.5 rounded-xl border transition-all cursor-pointer bg-navy-900/80 border-slate-700 text-slate-300 hover:border-slate-500"
-                >
-                  <div data-i18n="focusRoboticsTitle" class="font-bold text-sm">STEM Robotics &amp; Hardware</div>
-                  <div data-i18n="focusRoboticsDesc" class="text-xs text-slate-400 mt-0.5">Microcontrollers, circuits &amp; WRO competitions</div>
-                </button>
-                <button
-                  type="button"
-                  data-interest="exams"
-                  class="interest-btn text-left px-4 py-3.5 rounded-xl border transition-all cursor-pointer bg-navy-900/80 border-slate-700 text-slate-300 hover:border-slate-500"
-                >
-                  <div data-i18n="focusExamsTitle" class="font-bold text-sm">International Exams &amp; Academics</div>
-                  <div data-i18n="focusExamsDesc" class="text-xs text-slate-400 mt-0.5">Pearson Edexcel IGCSE, Science &amp; English</div>
-                </button>
-              </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Project 1: WRO Robotics -->
+        <div class="glass-card rounded-2xl overflow-hidden border border-slate-700/70 hover:border-emerald-500/50 transition group">
+          <div class="h-44 bg-gradient-to-br from-slate-800 via-emerald-950 to-slate-900 flex items-center justify-center relative">
+            <span class="text-6xl group-hover:scale-110 transition">🤖</span>
+            <span class="absolute top-3 right-3 px-2.5 py-1 text-[11px] font-bold rounded-full bg-gold/20 text-gold-light border border-gold/40">WRO</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-white mb-2" data-i18n="proj1Title">Autonomous Sorting Robot</h3>
+            <p class="text-sm text-slate-400 mb-4" data-i18n="proj1Desc">
+              Built with ultrasonic and color sensors to sort recyclable materials automatically using Arduino & block/C++ logic.
+            </p>
+            <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-emerald-400">Arduino</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">Sensors</span>
             </div>
           </div>
+        </div>
 
-          <!-- Dynamic Recommendation Output Column -->
-          <div class="lg:col-span-7 bg-navy-950/90 border border-slate-700/80 rounded-2xl p-6 sm:p-8 flex flex-col justify-between min-h-[380px]">
-            <div id="roadmap-output"></div>
+        <!-- Project 2: YOLOv8 AI Prototype -->
+        <div class="glass-card rounded-2xl overflow-hidden border border-slate-700/70 hover:border-emerald-500/50 transition group">
+          <div class="h-44 bg-gradient-to-br from-slate-800 via-indigo-950 to-slate-900 flex items-center justify-center relative">
+            <span class="text-6xl group-hover:scale-110 transition">👁️</span>
+            <span class="absolute top-3 right-3 px-2.5 py-1 text-[11px] font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">YOLOv8</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-white mb-2" data-i18n="proj2Title">Smart Vision Object Detector</h3>
+            <p class="text-sm text-slate-400 mb-4" data-i18n="proj2Desc">
+              Real-time Python and YOLOv8 computer vision prototype recognizing classroom objects and eco-waste items via webcam.
+            </p>
+            <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-emerald-400">Python</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">Computer Vision</span>
+            </div>
+          </div>
+        </div>
 
-            <div class="mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div data-i18n="roadmapNote" class="text-xs text-slate-400">
-                Includes diagnostic skill assessment &amp; 1-on-1 parent consultation.
-              </div>
-              <button
-                id="roadmap-cta-btn"
-                type="button"
-                onclick="enrollFromRoadmap()"
-                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm shadow-lg shadow-emerald-500/20 transition-all cursor-pointer shrink-0"
-              >
-                <span data-i18n="roadmapCta">Request This Roadmap</span>
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                </svg>
-              </button>
+        <!-- Project 3: Eco-Friendly Google AI -->
+        <div class="glass-card rounded-2xl overflow-hidden border border-slate-700/70 hover:border-emerald-500/50 transition group">
+          <div class="h-44 bg-gradient-to-br from-slate-800 via-teal-950 to-slate-900 flex items-center justify-center relative">
+            <span class="text-6xl group-hover:scale-110 transition">♻️</span>
+            <span class="absolute top-3 right-3 px-2.5 py-1 text-[11px] font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Google AI</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-white mb-2" data-i18n="proj3Title">Eco-Waste Classifier App</h3>
+            <p class="text-sm text-slate-400 mb-4" data-i18n="proj3Desc">
+              Trained with Teachable Machine to distinguish plastic, paper, and organic waste with interactive voice feedback.
+            </p>
+            <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-emerald-400">Teachable Machine</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">Eco AI</span>
             </div>
           </div>
         </div>
@@ -554,1639 +370,857 @@
     </div>
   </section>
 
-  <!-- ===================================================================== -->
-  <!-- 5. STUDENT INNOVATION & COMPETITION SHOWCASE                          -->
-  <!-- ===================================================================== -->
-  <section id="projects" class="py-20 lg:py-24 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-        <div class="max-w-2xl">
-          <span data-i18n="projectsEyebrow" class="inline-block px-3.5 py-1 rounded-full bg-gold-100 text-gold-600 font-semibold text-xs uppercase tracking-wider mb-3">
-            Student Innovation Lab
-          </span>
-          <h2 data-i18n="projectsTitle" class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 tracking-tight">
-            Real-World Engineering &amp; Competition Prototypes
-          </h2>
-          <p data-i18n="projectsSubtitle" class="mt-3 text-slate-600 text-base sm:text-lg">
-            Every Kinetix student builds tangible projects—from World Robot Olympiad (WRO) entries to AI computer vision solutions tackling local heritage and environmental challenges.
-          </p>
-        </div>
-        <button
-          type="button"
-          onclick="openBookingModal('WRO Robotics & Innovation Club Inquiry')"
-          class="self-start md:self-auto inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm transition-colors cursor-pointer shrink-0"
-        >
-          <span data-i18n="projectsJoinBtn">Join Innovation Squad</span>
-          <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <!-- Project 1: WRO Future Innovators -->
-        <article class="group rounded-2xl bg-slate-50 border border-slate-200 overflow-hidden hover:shadow-xl hover:border-emerald-300 transition-all flex flex-col">
-          <div class="h-48 bg-gradient-to-br from-navy-900 via-navy-800 to-emerald-900 p-6 flex items-center justify-center relative overflow-hidden">
-            <span data-i18n="proj1Badge" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-gold-500 text-navy-950 font-bold text-xs">
-              WRO Future Innovators
-            </span>
-            <svg class="w-44 h-32 group-hover:scale-105 transition-transform duration-300" viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="40" y="45" width="120" height="44" rx="12" fill="#1E293B" stroke="#10B981" stroke-width="2.5"/>
-              <rect x="62" y="25" width="76" height="22" rx="6" fill="#0F172A" stroke="#F59E0B" stroke-width="2"/>
-              <circle cx="82" cy="36" r="4" fill="#10B981"/>
-              <circle cx="118" cy="36" r="4" fill="#10B981"/>
-              <path d="M100 10V25" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
-              <circle cx="100" cy="8" r="4" fill="#F59E0B"/>
-              <circle cx="62" cy="95" r="16" fill="#0F172A" stroke="#94A3B8" stroke-width="3"/>
-              <circle cx="62" cy="95" r="6" fill="#10B981"/>
-              <circle cx="138" cy="95" r="16" fill="#0F172A" stroke="#94A3B8" stroke-width="3"/>
-              <circle cx="138" cy="95" r="6" fill="#10B981"/>
-              <path d="M168 58C174 63 174 71 168 76" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
-              <path d="M175 52C184 60 184 74 175 82" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="p-6 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 data-i18n="proj1Title" class="font-display font-bold text-xl text-navy-900 mb-2">
-                Autonomous Eco-Patrol &amp; RoboMission Bot
-              </h3>
-              <p data-i18n="proj1Desc" class="text-slate-600 text-sm leading-relaxed">
-                Designed for World Robot Olympiad challenges using ESP32 microcontrollers, ultrasonic sensor arrays, and PID line-following algorithms for precision autonomous navigation.
-              </p>
-            </div>
-            <div class="mt-5 pt-4 border-t border-slate-200 flex flex-wrap gap-2">
-              <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 font-medium text-xs">ESP32 / C++</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-200/70 text-slate-700 font-medium text-xs">Sensor Fusion</span>
-              <span class="px-2.5 py-1 rounded-md bg-gold-50 text-gold-700 font-medium text-xs">WRO Track</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 2: Smart Heritage & Environmental AI -->
-        <article class="group rounded-2xl bg-slate-50 border border-slate-200 overflow-hidden hover:shadow-xl hover:border-emerald-300 transition-all flex flex-col">
-          <div class="h-48 bg-gradient-to-br from-navy-900 via-slate-800 to-navy-950 p-6 flex items-center justify-center relative overflow-hidden">
-            <span data-i18n="proj2Badge" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-emerald-500 text-white font-bold text-xs">
-              AI &amp; Computer Vision
-            </span>
-            <svg class="w-44 h-32 group-hover:scale-105 transition-transform duration-300" viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M100 18L114 44H86L100 18Z" fill="#F59E0B"/>
-              <path d="M80 44H120L130 68H70L80 44Z" fill="#1E293B" stroke="#F59E0B" stroke-width="2"/>
-              <path d="M62 68H138L148 96H52L62 68Z" fill="#0F172A" stroke="#10B981" stroke-width="2"/>
-              <path d="M42 26V14H56" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
-              <path d="M158 26V14H144" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
-              <path d="M42 94V106H56" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
-              <path d="M158 94V106H144" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
-              <line x1="36" y1="60" x2="164" y2="60" stroke="#34D399" stroke-width="2" stroke-dasharray="4 3"/>
-            </svg>
-          </div>
-          <div class="p-6 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 data-i18n="proj2Title" class="font-display font-bold text-xl text-navy-900 mb-2">
-                Smart Heritage &amp; Environmental AI Monitor
-              </h3>
-              <p data-i18n="proj2Desc" class="text-slate-600 text-sm leading-relaxed">
-                Students train custom YOLOv8 computer vision models in Python to detect structural wear on cultural heritage monuments (such as Bagan murals &amp; pagodas) and monitor urban green canopy health.
-              </p>
-            </div>
-            <div class="mt-5 pt-4 border-t border-slate-200 flex flex-wrap gap-2">
-              <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 font-medium text-xs">Python &amp; OpenCV</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-200/70 text-slate-700 font-medium text-xs">YOLOv8</span>
-              <span class="px-2.5 py-1 rounded-md bg-gold-50 text-gold-700 font-medium text-xs">SDG Impact</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 3: Smart IoT Climate & Hydroponics -->
-        <article class="group rounded-2xl bg-slate-50 border border-slate-200 overflow-hidden hover:shadow-xl hover:border-emerald-300 transition-all flex flex-col">
-          <div class="h-48 bg-gradient-to-br from-emerald-950 via-navy-900 to-navy-800 p-6 flex items-center justify-center relative overflow-hidden">
-            <span data-i18n="proj3Badge" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-sky-400 text-navy-950 font-bold text-xs">
-              IoT &amp; Data Science
-            </span>
-            <svg class="w-44 h-32 group-hover:scale-105 transition-transform duration-300" viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="35" y="20" width="130" height="86" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-              <rect x="54" y="68" width="14" height="24" rx="3" fill="#10B981"/>
-              <rect x="76" y="52" width="14" height="40" rx="3" fill="#34D399"/>
-              <rect x="98" y="40" width="14" height="52" rx="3" fill="#F59E0B"/>
-              <rect x="120" y="58" width="14" height="34" rx="3" fill="#38BDF8"/>
-              <path d="M138 30C148 30 152 38 145 45C138 52 130 46 138 30Z" fill="#10B981"/>
-              <circle cx="58" cy="35" r="4" fill="#F59E0B"/>
-              <line x1="68" y1="35" x2="112" y2="35" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="p-6 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 data-i18n="proj3Title" class="font-display font-bold text-xl text-navy-900 mb-2">
-                Automated Smart-Agri Telemetry Station
-              </h3>
-              <p data-i18n="proj3Desc" class="text-slate-600 text-sm leading-relaxed">
-                Integrating soil moisture, temperature, and humidity sensors with live Python web dashboards—connecting IGCSE Physics &amp; Computer Science theory to real engineering.
-              </p>
-            </div>
-            <div class="mt-5 pt-4 border-t border-slate-200 flex flex-wrap gap-2">
-              <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 font-medium text-xs">IoT Sensors</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-200/70 text-slate-700 font-medium text-xs">Web Dashboard</span>
-              <span class="px-2.5 py-1 rounded-md bg-gold-50 text-gold-700 font-medium text-xs">Applied STEM</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 6. WHY CHOOSE KINETIX (FEATURES GRID)                                 -->
-  <!-- ===================================================================== -->
-  <section id="why-kinetix" class="py-20 lg:py-24 bg-slate-100/80 border-y border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-14">
-        <span data-i18n="whyEyebrow" class="inline-block px-3.5 py-1 rounded-full bg-navy-900 text-gold-400 font-semibold text-xs uppercase tracking-wider mb-3">
-          The Kinetix Advantage
-        </span>
-        <h2 data-i18n="whyTitle" class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 tracking-tight">
-          Why Families &amp; Students Choose Kinetix
+  <!-- ===================== ENROLLMENT FORM ===================== -->
+  <section id="enroll" class="py-20 bg-navy border-t border-slate-800/80">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-gold-light font-semibold text-sm uppercase tracking-wider" data-i18n="enrollKicker">Get Started</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-3" data-i18n="enrollTitle">
+          Enrollment & Free Consultation
         </h2>
-        <p data-i18n="whySubtitle" class="mt-3 text-slate-600 text-base sm:text-lg">
-          We bridge the gap between international examination rigor and future-ready engineering practice.
+        <p class="text-slate-400 text-sm sm:text-base" data-i18n="enrollSubtitle">
+          Fill in your details below to generate a copyable inquiry receipt you can send directly to Kinetix on Messenger or Viber.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Pillar 1 -->
-        <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow">
-          <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-            </svg>
-          </div>
-          <h3 data-i18n="pillar1Title" class="font-display font-bold text-lg text-navy-900 mb-2">
-            International Curriculum Alignment
-          </h3>
-          <p data-i18n="pillar1Desc" class="text-slate-600 text-sm leading-relaxed">
-            Structured directly around Pearson Edexcel International IGCSE (9–1) specifications for Computer Science, ICT, Mathematics, and Sciences.
-          </p>
-        </div>
-
-        <!-- Pillar 2 -->
-        <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow">
-          <div class="w-12 h-12 rounded-xl bg-gold-50 text-gold-600 flex items-center justify-center mb-5">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-            </svg>
-          </div>
-          <h3 data-i18n="pillar2Title" class="font-display font-bold text-lg text-navy-900 mb-2">
-            Competition-Ready Mentorship
-          </h3>
-          <p data-i18n="pillar2Desc" class="text-slate-600 text-sm leading-relaxed">
-            Dedicated coaching for World Robot Olympiad (WRO) teams, hackathons, and digital student portfolios that stand out for university applications.
-          </p>
-        </div>
-
-        <!-- Pillar 3 -->
-        <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow">
-          <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center mb-5">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-          </div>
-          <h3 data-i18n="pillar3Title" class="font-display font-bold text-lg text-navy-900 mb-2">
-            Small Cohorts &amp; 1-on-1 Feedback
-          </h3>
-          <p data-i18n="pillar3Desc" class="text-slate-600 text-sm leading-relaxed">
-            Intentionally capped class sizes ensure every learner receives personalized debugging support, exam paper reviews, and progress tracking.
-          </p>
-        </div>
-
-        <!-- Pillar 4 -->
-        <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow">
-          <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mb-5">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
-            </svg>
-          </div>
-          <h3 data-i18n="pillar4Title" class="font-display font-bold text-lg text-navy-900 mb-2">
-            Zero-to-Hero Practical Labs
-          </h3>
-          <p data-i18n="pillar4Desc" class="text-slate-600 text-sm leading-relaxed">
-            No prior coding required. Students progress step-by-step from foundational logic to real Arduino/ESP32 circuits and live Python AI models.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 7. INTERACTIVE ENROLLMENT & FREE CONSULTATION SECTION                 -->
-  <!-- ===================================================================== -->
-  <section id="enroll" class="py-20 lg:py-24 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <!-- Left Info Panel -->
-        <div class="lg:col-span-5 space-y-6">
-          <span data-i18n="enrollEyebrow" class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-semibold text-xs uppercase tracking-wider">
-            Admissions &amp; Free Trial
-          </span>
-          <h2 data-i18n="enrollTitle" class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 tracking-tight">
-            Start Your Child’s Innovation Journey Today
-          </h2>
-          <p data-i18n="enrollSubtitle" class="text-slate-600 text-base leading-relaxed">
-            Book a complimentary diagnostic session and trial class. Our academic advisors will recommend the ideal cohort based on your child’s age, current school syllabus, and technical interests.
-          </p>
-
-          <div class="space-y-4 pt-2">
-            <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-              </div>
-              <div>
-                <h4 data-i18n="enrollPerk1Title" class="font-bold text-navy-900 text-sm">Flexible On-Campus &amp; Live Online</h4>
-                <p data-i18n="enrollPerk1Desc" class="text-xs text-slate-600 mt-1">Interactive weekend &amp; after-school schedules tailored for international and local school students.</p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-              <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-600 flex items-center justify-center shrink-0 mt-0.5">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <div>
-                <h4 data-i18n="enrollPerk2Title" class="font-bold text-navy-900 text-sm">Fast Response Within 24 Hours</h4>
-                <p data-i18n="enrollPerk2Desc" class="text-xs text-slate-600 mt-1">Receive detailed syllabus outlines, term timetables, and trial slot options directly from our coordinators.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Interactive Form Card -->
-        <div class="lg:col-span-7">
-          <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-lg">
-            <form id="enrollment-form" class="space-y-5" novalidate>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <!-- Student Name -->
-                <div>
-                  <label for="student-name" class="block text-sm font-semibold text-navy-900 mb-1.5">
-                    <span data-i18n="labelStudentName">Student Full Name</span> <span class="text-rose-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="student-name"
-                    name="studentName"
-                    required
-                    placeholder="e.g., Aung Kaung Myat"
-                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-navy-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm"
-                  />
-                  <p data-i18n="errStudentName" class="error-msg hidden text-xs text-rose-600 mt-1">Please enter the student's name.</p>
-                </div>
-
-                <!-- Age / Grade -->
-                <div>
-                  <label for="student-age" class="block text-sm font-semibold text-navy-900 mb-1.5">
-                    <span data-i18n="labelStudentAge">Student Age / Grade</span> <span class="text-rose-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="student-age"
-                    name="studentAge"
-                    required
-                    placeholder="e.g., Age 14 / Year 9"
-                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-navy-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm"
-                  />
-                  <p data-i18n="errStudentAge" class="error-msg hidden text-xs text-rose-600 mt-1">Please enter the student's age or grade.</p>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <!-- Program of Interest -->
-                <div>
-                  <label for="program-select" class="block text-sm font-semibold text-navy-900 mb-1.5">
-                    <span data-i18n="labelProgram">Program of Interest</span> <span class="text-rose-500">*</span>
-                  </label>
-                  <select
-                    id="program-select"
-                    name="program"
-                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-navy-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm"
-                  >
-                    <option value="Artificial Intelligence & Computer Vision">Artificial Intelligence &amp; Computer Vision</option>
-                    <option value="Coding & Software Development">Coding &amp; Software Development</option>
-                    <option value="STEM & Robotics Engineering (WRO)">STEM &amp; Robotics Engineering (WRO)</option>
-                    <option value="International IGCSE Pathways (9-1)">International IGCSE Pathways (9-1)</option>
-                    <option value="Junior Science & Academic English">Junior Science &amp; Academic English</option>
-                    <option value="Free Trial & Academic Assessment">Free Trial &amp; Academic Assessment</option>
-                  </select>
-                </div>
-
-                <!-- Parent Phone / Email -->
-                <div>
-                  <label for="parent-contact" class="block text-sm font-semibold text-navy-900 mb-1.5">
-                    <span data-i18n="labelParentContact">Parent Phone or Email</span> <span class="text-rose-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="parent-contact"
-                    name="parentContact"
-                    required
-                    placeholder="e.g., 09-79xxxxxxx or parent@email.com"
-                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-navy-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm"
-                  />
-                  <p data-i18n="errParentContact" class="error-msg hidden text-xs text-rose-600 mt-1">Please provide a valid phone number or email.</p>
-                </div>
-              </div>
-
-              <!-- Preferred Mode -->
-              <div>
-                <span data-i18n="labelLearningMode" class="block text-sm font-semibold text-navy-900 mb-2">Preferred Learning Mode</span>
-                <div class="grid grid-cols-2 gap-3">
-                  <label class="cursor-pointer">
-                    <input type="radio" name="learningMode" value="On-Campus Lab" checked class="peer sr-only" />
-                    <div data-i18n="modeOnCampus" class="px-4 py-3 rounded-xl bg-white border border-slate-300 peer-checked:border-emerald-500 peer-checked:bg-emerald-50/70 peer-checked:text-emerald-800 text-sm font-medium text-center transition-all">
-                      On-Campus Lab
-                    </div>
-                  </label>
-                  <label class="cursor-pointer">
-                    <input type="radio" name="learningMode" value="Live Interactive Online" class="peer sr-only" />
-                    <div data-i18n="modeOnline" class="px-4 py-3 rounded-xl bg-white border border-slate-300 peer-checked:border-emerald-500 peer-checked:bg-emerald-50/70 peer-checked:text-emerald-800 text-sm font-medium text-center transition-all">
-                      Live Interactive Online
-                    </div>
-                  </label>
-                </div>
-              </div>
-
-              <!-- Optional Message -->
-              <div>
-                <label for="inquiry-message" data-i18n="labelMessage" class="block text-sm font-semibold text-navy-900 mb-1.5">
-                  Goals or Questions (Optional)
-                </label>
-                <textarea
-                  id="inquiry-message"
-                  name="message"
-                  rows="3"
-                  placeholder="Tell us about the student's prior coding experience, IGCSE subjects, or preferred schedule..."
-                  class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-navy-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm"
-                ></textarea>
-              </div>
-
-              <button
-                type="submit"
-                data-i18n="submitBtn"
-                class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-bold text-base shadow-lg shadow-emerald-600/20 transition-all cursor-pointer"
-              >
-                Confirm Free Trial &amp; Consultation Request
-              </button>
-            </form>
-
-            <!-- Instant Confirmation Summary Card -->
-            <div id="confirmation-card" class="hidden space-y-6">
-              <div class="flex items-center gap-4">
-                <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-lg shadow-emerald-500/30">
-                  <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <div>
-                  <span data-i18n="confirmBadge" class="text-xs font-bold uppercase tracking-wider text-emerald-600">Inquiry Registered</span>
-                  <h3 data-i18n="confirmTitle" class="font-display font-extrabold text-2xl text-navy-900">Thank You! We’ve Received Your Request.</h3>
-                </div>
-              </div>
-
-              <div id="confirmation-details" class="bg-white rounded-2xl p-5 border border-emerald-200 space-y-2.5 text-sm text-slate-700"></div>
-
-              <div class="flex flex-col sm:flex-row gap-3">
-                <button
-                  type="button"
-                  onclick="copySummaryText()"
-                  class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm transition-colors cursor-pointer"
-                >
-                  <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                  </svg>
-                  <span id="copy-btn-label" data-i18n="copySummaryBtn">Copy Reference Summary</span>
-                </button>
-                <button
-                  type="button"
-                  onclick="resetEnrollmentForm()"
-                  data-i18n="submitAnotherBtn"
-                  class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-sm transition-colors cursor-pointer"
-                >
-                  Submit Another Inquiry
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- FOOTER                                                                -->
-  <!-- ===================================================================== -->
-  <footer class="bg-navy-950 text-slate-300 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-slate-800/80">
-        <!-- Brand Column -->
-        <div class="space-y-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-navy-900 border border-emerald-500/40 flex items-center justify-center shrink-0">
-              <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M10 7V29" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
-                <path d="M26 8L14 18L26 28" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="10" cy="7" r="2.5" fill="#F59E0B"/>
-                <circle cx="26" cy="8" r="2.5" fill="#10B981"/>
-                <circle cx="26" cy="28" r="2.5" fill="#F59E0B"/>
-              </svg>
+      <div class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-700">
+        <form id="enrollForm" onsubmit="handleEnrollSubmit(event)" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="parentName" class="block text-sm font-semibold text-slate-300 mb-1.5" data-i18n="lblParentName">Parent / Guardian Name *</label>
+              <input id="parentName" type="text" required placeholder="e.g., Daw Su Su"
+                class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
             </div>
             <div>
-              <span class="font-display font-extrabold text-xl text-white">KINET<span class="text-emerald-400">IX</span></span>
-              <p data-i18n="brandTagline" class="text-[11px] text-gold-400 uppercase tracking-wider">AI, Coding &amp; STEM Education</p>
+              <label for="phone" class="block text-sm font-semibold text-slate-300 mb-1.5" data-i18n="lblPhone">Phone / Viber Number *</label>
+              <input id="phone" type="tel" required placeholder="09-xxxxxxxxx"
+                class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
             </div>
           </div>
-          <p data-i18n="footerDesc" class="text-sm text-slate-400 leading-relaxed">
-            Nurturing computational thinking, engineering creativity, and international academic excellence for next-generation learners.
-          </p>
-        </div>
 
-        <!-- Quick Links -->
-        <div>
-          <h4 data-i18n="footerQuickLinks" class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Quick Links</h4>
-          <ul class="space-y-2.5 text-sm text-slate-400">
-            <li><a href="#home" data-i18n="navHome" class="hover:text-emerald-400 transition-colors">Home</a></li>
-            <li><a href="#programs" data-i18n="navPrograms" class="hover:text-emerald-400 transition-colors">Programs &amp; Courses</a></li>
-            <li><a href="#explorer" data-i18n="navExplorer" class="hover:text-emerald-400 transition-colors">Curriculum Explorer</a></li>
-            <li><a href="#projects" data-i18n="navProjects" class="hover:text-emerald-400 transition-colors">Student Projects</a></li>
-            <li><a href="#enroll" data-i18n="mobileEnrollBtn" class="hover:text-emerald-400 transition-colors">Book Free Trial</a></li>
-          </ul>
-        </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="studentName" class="block text-sm font-semibold text-slate-300 mb-1.5" data-i18n="lblStudentName">Student Name *</label>
+              <input id="studentName" type="text" required placeholder="e.g., Mg Min Khant"
+                class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+              <label for="studentAge" class="block text-sm font-semibold text-slate-300 mb-1.5" data-i18n="lblStudentAge">Student Age *</label>
+              <input id="studentAge" type="number" min="5" max="20" required placeholder="e.g., 10"
+                class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+            </div>
+          </div>
 
-        <!-- Core Pathways -->
-        <div>
-          <h4 data-i18n="footerPathways" class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Core Pathways</h4>
-          <ul class="space-y-2.5 text-sm text-slate-400">
-            <li data-i18n="fp1">AI &amp; Computer Vision (YOLOv8)</li>
-            <li data-i18n="fp2">Python &amp; Software Engineering</li>
-            <li data-i18n="fp3">WRO Robotics &amp; ESP32 Labs</li>
-            <li data-i18n="fp4">Pearson Edexcel IGCSE (9–1)</li>
-            <li data-i18n="fp5">Junior Science &amp; English</li>
-          </ul>
-        </div>
+          <div>
+            <label for="courseSelect" class="block text-sm font-semibold text-slate-300 mb-1.5" data-i18n="lblCourse">Preferred Course *</label>
+            <select id="courseSelect" required
+              class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-emerald-500">
+              <!-- Populated dynamically by JS respecting SHOW_IGCSE -->
+            </select>
+          </div>
 
-        <!-- Contact & Hours -->
-        <div class="space-y-3 text-sm text-slate-400">
-          <h4 data-i18n="footerCampus" class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Campus &amp; Admissions</h4>
-          <p class="flex items-center gap-2.5">
-            <span class="text-emerald-400">●</span>
-            <span data-i18n="fc1">On-Campus Labs &amp; Global Online Cohorts</span>
-          </p>
-          <p class="flex items-center gap-2.5">
-            <span class="text-gold-400">●</span>
-            <span>admissions@kinetix-edu.org</span>
-          </p>
-          <p class="flex items-center gap-2.5">
-            <span class="text-sky-400">●</span>
-            <span data-i18n="fc2">Mon – Sun: 9:00 AM – 7:00 PM</span>
-          </p>
+          <div>
+            <label for="notes" class="block text-sm font-semibold text-slate-300 mb-1.5" data-i18n="lblNotes">Notes / Preferred Schedule (Optional)</label>
+            <textarea id="notes" rows="3" placeholder="Weekend / Weekday evening..."
+              class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy font-bold text-base transition shadow-lg shadow-emerald-500/20" data-i18n="btnSubmitEnroll">
+            Generate Inquiry Receipt
+          </button>
+        </form>
+
+        <!-- Copyable Receipt Output -->
+        <div id="receiptBox" class="hidden mt-6 p-5 rounded-2xl bg-slate-900 border border-emerald-500/40">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-emerald-400 font-bold text-sm sm:text-base" data-i18n="receiptTitle">Inquiry Receipt Ready!</h4>
+            <button onclick="copyReceipt()" id="copyBtn" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-semibold border border-emerald-500/40 transition" data-i18n="btnCopy">
+              Copy Receipt
+            </button>
+          </div>
+          <pre id="receiptText" class="text-xs sm:text-sm text-slate-200 whitespace-pre-wrap font-mono bg-slate-950/70 p-4 rounded-xl border border-slate-800"></pre>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-        <p>&copy; <span id="current-year"></span> <span data-i18n="footerCopyright">Kinetix - AI, Robotic & STEM Education. All rights reserved.</span></p>
-        <p data-i18n="footerHostingNote" class="text-slate-400">
-          Bilingual Edition (English / မြန်မာ).
-        </p>
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-slate-950 border-t border-slate-800 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-extrabold text-white">KINETI<span class="text-emerald-400">X</span></span>
+        <span>—</span>
+        <span data-i18n="brandTagline">AI, Coding & STEM Education</span>
       </div>
+      <div class="flex flex-wrap items-center justify-center gap-5">
+        <a href="#courses" class="hover:text-emerald-400 transition" data-i18n="navCourses">Courses</a>
+        <a href="#explorer" class="hover:text-emerald-400 transition" data-i18n="navExplorer">Roadmap</a>
+        <a href="#showcase" class="hover:text-emerald-400 transition" data-i18n="navShowcase">Showcase</a>
+        <a id="footerIgcseLink" href="#courses" onclick="setFilter('igcse')" class="hover:text-emerald-400 transition">IGCSE (9–1)</a>
+      </div>
+      <div class="text-xs text-slate-500">© 2026 Kinetix. All rights reserved.</div>
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- INTERACTIVE SYLLABUS & INQUIRY MODAL                                  -->
-  <!-- ===================================================================== -->
-  <div id="course-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 modal-panel">
-      <!-- Modal Header -->
-      <div class="bg-navy-900 px-6 py-5 flex items-center justify-between border-b border-slate-800">
-        <div>
-          <span id="modal-badge" class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 font-semibold text-xs mb-1">
-            Program Syllabus
-          </span>
-          <h3 id="modal-title" class="font-display font-bold text-xl text-white">
-            Course Title
-          </h3>
-        </div>
-        <button
-          type="button"
-          onclick="closeCourseModal()"
-          aria-label="Close Modal"
-          class="p-2 rounded-xl bg-navy-800 text-slate-300 hover:text-white hover:bg-slate-700 transition-colors cursor-pointer"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Modal Body -->
-      <div id="modal-body" class="p-6 sm:p-8 space-y-5 max-h-[75vh] overflow-y-auto"></div>
-
-      <!-- Modal Footer -->
-      <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-end gap-3">
-        <button
-          type="button"
-          onclick="closeCourseModal()"
-          data-i18n="modalCloseBtn"
-          class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-100 transition-colors cursor-pointer"
-        >
-          Close
-        </button>
-        <button
-          id="modal-enroll-btn"
-          type="button"
-          data-i18n="modalEnrollBtn"
-          class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm shadow-md transition-colors cursor-pointer"
-        >
-          Inquire / Book Trial for This Track
-        </button>
+  <!-- ===================== SYLLABUS MODAL ===================== -->
+  <div id="syllabusModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="handleModalBackdropClick(event)">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div id="modalContent">
+        <!-- Populated dynamically by JS -->
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT APPLICATION & BILINGUAL ENGINE (EN / MY)                   -->
-  <!-- ===================================================================== -->
+  <!-- ===================== APPLICATION SCRIPT ===================== -->
   <script>
-    document.getElementById('current-year').textContent = new Date().getFullYear();
+    /**
+     * Master Toggle for IGCSE (9–1) Sections.
+     * Keep false to hide IGCSE tabs, cards, explorer options, dropdown items & footer link without deleting code.
+     * Change to true whenever you want IGCSE (9–1) visible again.
+     */
+    const SHOW_IGCSE = false;
 
-    // -----------------------------------------------------------------------
-    // 1. COMPLETE BILINGUAL TRANSLATION DICTIONARY (EN & MYANMAR)
-    // -----------------------------------------------------------------------
-    const translations = {
-      en: {
-        brandTagline: 'AI, Coding & STEM Education',
-        navHome: 'Home',
-        navPrograms: 'Programs',
-        navExplorer: 'Curriculum Explorer',
-        navProjects: 'Student Projects',
-        navWhy: 'Why Kinetix',
-        navEnroll: 'Enroll Now',
-        mobileLangLabel: 'Language / ဘာသာစကား',
-        mobileEnrollBtn: 'Enroll Now / Book Free Trial',
-
-        heroBadge: 'Next-Gen STEM, AI & Pearson Edexcel IGCSE Training',
-        heroTitleLine1: 'Empowering Future Innovators in',
-        heroTitleHighlight: 'AI, Coding & STEM.',
-        heroSubtitle: 'At Kinetix, students transform from technology consumers into confident creators. We combine hands-on Python & Computer Vision, WRO Robotics Engineering, and rigorous Pearson Edexcel IGCSE (9–1) academic pathways.',
-        heroCtaPrimary: 'Explore Programs',
-        heroCtaSecondary: 'Book a Free Trial / Inquiry',
-        stat1Label: 'Edexcel IGCSE Prep',
-        stat2Label: 'Hands-On Lab Builds',
-        stat3Label: 'Olympiad Mentorship',
-
-        card1Title: 'Python & Computer Vision',
-        card1Badge: 'Active Lab',
-        card2Title: 'International IGCSE Standards',
-        card2Badge: 'Exam Track',
-        card3Title: 'WRO Robotics Mentorship',
-        card3Badge: 'Competition',
-
-        programsEyebrow: 'Academic & Tech Pathways',
-        programsTitle: 'Comprehensive Programs Built for Modern Learners',
-        programsSubtitle: 'Filter by discipline to explore our hands-on technology bootcamps, robotics engineering labs, and Pearson Edexcel IGCSE preparation courses.',
-        filterAll: 'All Programs',
-        filterAi: 'AI & Coding',
-        filterRobotics: 'STEM & Robotics',
-        filterIgcse: 'IGCSE (9-1)',
-        filterScience: 'Science & English',
-        keyModulesLabel: 'Key Modules',
-        viewSyllabusBtn: 'View Syllabus / Inquire',
-
-        explorerEyebrow: 'Interactive Curriculum Explorer',
-        explorerTitle: 'Find the Right Learning Track',
-        explorerSubtitle: 'Select the student’s age group and primary goal below to generate a tailored Kinetix skill roadmap.',
-        step1Label: 'Step 1: Select Age Group',
-        agePrimaryTitle: 'Primary Explorers (Ages 7–11)',
-        agePrimaryDesc: 'Visual logic, block coding & curiosity labs',
-        ageLowerTitle: 'Lower Secondary (Ages 11–14)',
-        ageLowerDesc: 'Python foundations, sensors & pre-IGCSE core',
-        ageIgcseTitle: 'IGCSE / High School (Ages 14–17)',
-        ageIgcseDesc: 'Edexcel 9–1 exams, AI vision & WRO prototypes',
-        step2Label: 'Step 2: Select Primary Focus',
-        focusAiTitle: 'AI, Python & Software Coding',
-        focusAiDesc: 'Algorithms, web apps & computer vision',
-        focusRoboticsTitle: 'STEM Robotics & Hardware',
-        focusRoboticsDesc: 'Microcontrollers, circuits & WRO competitions',
-        focusExamsTitle: 'International Exams & Academics',
-        focusExamsDesc: 'Pearson Edexcel IGCSE, Science & English',
-        milestonesLabel: 'Learning Milestones',
-        roadmapNote: 'Includes diagnostic skill assessment & 1-on-1 parent consultation.',
-        roadmapCta: 'Request This Roadmap',
-
-        projectsEyebrow: 'Student Innovation Lab',
-        projectsTitle: 'Real-World Engineering & Competition Prototypes',
-        projectsSubtitle: 'Every Kinetix student builds tangible projects—from World Robot Olympiad (WRO) entries to AI computer vision solutions tackling local heritage and environmental challenges.',
-        projectsJoinBtn: 'Join Innovation Squad',
-        proj1Badge: 'WRO Future Innovators',
-        proj1Title: 'Autonomous Eco-Patrol & RoboMission Bot',
-        proj1Desc: 'Designed for World Robot Olympiad challenges using ESP32 microcontrollers, ultrasonic sensor arrays, and PID line-following algorithms for precision autonomous navigation.',
-        proj2Badge: 'AI & Computer Vision',
-        proj2Title: 'Smart Heritage & Environmental AI Monitor',
-        proj2Desc: 'Students train custom YOLOv8 computer vision models in Python to detect structural wear on cultural heritage monuments (such as Bagan murals & pagodas) and monitor urban green canopy health.',
-        proj3Badge: 'IoT & Data Science',
-        proj3Title: 'Automated Smart-Agri Telemetry Station',
-        proj3Desc: 'Integrating soil moisture, temperature, and humidity sensors with live Python web dashboards—connecting IGCSE Physics & Computer Science theory to real engineering.',
-
-        whyEyebrow: 'The Kinetix Advantage',
-        whyTitle: 'Why Families & Students Choose Kinetix',
-        whySubtitle: 'We bridge the gap between international examination rigor and future-ready engineering practice.',
-        pillar1Title: 'International Curriculum Alignment',
-        pillar1Desc: 'Structured directly around Pearson Edexcel International IGCSE (9–1) specifications for Computer Science, ICT, Mathematics, and Sciences.',
-        pillar2Title: 'Competition-Ready Mentorship',
-        pillar2Desc: 'Dedicated coaching for World Robot Olympiad (WRO) teams, hackathons, and digital student portfolios that stand out for university applications.',
-        pillar3Title: 'Small Cohorts & 1-on-1 Feedback',
-        pillar3Desc: 'Intentionally capped class sizes ensure every learner receives personalized debugging support, exam paper reviews, and progress tracking.',
-        pillar4Title: 'Zero-to-Hero Practical Labs',
-        pillar4Desc: 'No prior coding required. Students progress step-by-step from foundational logic to real Arduino/ESP32 circuits and live Python AI models.',
-
-        enrollEyebrow: 'Admissions & Free Trial',
-        enrollTitle: 'Start Your Child’s Innovation Journey Today',
-        enrollSubtitle: 'Book a complimentary diagnostic session and trial class. Our academic advisors will recommend the ideal cohort based on your child’s age, current school syllabus, and technical interests.',
-        enrollPerk1Title: 'Flexible On-Campus & Live Online',
-        enrollPerk1Desc: 'Interactive weekend & after-school schedules tailored for international and local school students.',
-        enrollPerk2Title: 'Fast Response Within 24 Hours',
-        enrollPerk2Desc: 'Receive detailed syllabus outlines, term timetables, and trial slot options directly from our coordinators.',
-
-        labelStudentName: 'Student Full Name',
-        placeholderStudentName: 'e.g., Aung Kaung Myat',
-        errStudentName: "Please enter the student's name.",
-        labelStudentAge: 'Student Age / Grade',
-        placeholderStudentAge: 'e.g., Age 14 / Year 9',
-        errStudentAge: "Please enter the student's age or grade.",
-        labelProgram: 'Program of Interest',
-        labelParentContact: 'Parent Phone or Email',
-        placeholderParentContact: 'e.g., 09-79xxxxxxx or parent@email.com',
-        errParentContact: 'Please provide a valid phone number or email.',
-        labelLearningMode: 'Preferred Learning Mode',
-        modeOnCampus: 'On-Campus Lab',
-        modeOnline: 'Live Interactive Online',
-        labelMessage: 'Goals or Questions (Optional)',
-        placeholderMessage: "Tell us about the student's prior coding experience, IGCSE subjects, or preferred schedule...",
-        submitBtn: 'Confirm Free Trial & Consultation Request',
-
-        confirmBadge: 'Inquiry Registered',
-        confirmTitle: 'Thank You! We’ve Received Your Request.',
-        copySummaryBtn: 'Copy Reference Summary',
-        copiedSummaryBtn: 'Copied to Clipboard!',
-        submitAnotherBtn: 'Submit Another Inquiry',
-
-        footerDesc: 'Nurturing computational thinking, engineering creativity, and international academic excellence for next-generation learners.',
-        footerQuickLinks: 'Quick Links',
-        footerPathways: 'Core Pathways',
-        fp1: 'AI & Computer Vision (YOLOv8)',
-        fp2: 'Python & Software Engineering',
-        fp3: 'WRO Robotics & ESP32 Labs',
-        fp4: 'Pearson Edexcel IGCSE (9–1)',
-        fp5: 'Junior Science & English',
-        footerCampus: 'Campus & Admissions',
-        fc1: 'On-Campus Labs & Global Online Cohorts',
-        fc2: 'Mon – Sun: 9:00 AM – 7:00 PM',
-        footerCopyright: 'Kinetix Educational Training Center. All rights reserved.',
-        footerHostingNote: 'Bilingual Edition (English / မြန်မာ) • Zero-dependency single-file website.',
-
-        modalScheduleLabel: 'Schedule & Format',
-        modalTargetLabel: 'Target Learners',
-        modalSyllabusLabel: 'Syllabus Breakdown',
-        modalOutcomeLabel: 'Key Learning Outcome',
-        modalCloseBtn: 'Close',
-        modalEnrollBtn: 'Inquire / Book Trial for This Track'
-      },
-      my: {
-        brandTagline: 'AI၊ Coding နှင့် STEM ပညာရေး',
-        navHome: 'ပင်မစာမျက်နှာ',
-        navPrograms: 'သင်တန်းများ',
-        navExplorer: 'သင်ရိုးလမ်းကြောင်းရှာရန်',
-        navProjects: 'ကျောင်းသားပရောဂျက်များ',
-        navWhy: 'Kinetix ကို ရွေးချယ်ရခြင်း',
-        navEnroll: 'စာရင်းသွင်းရန်',
-        mobileLangLabel: 'ဘာသာစကား ရွေးချယ်ရန်',
-        mobileEnrollBtn: 'သင်တန်းအပ်ရန် / အခမဲ့အစမ်းတက်ရန်',
-
-        heroBadge: 'ခေတ်မီ STEM၊ AI နှင့် Pearson Edexcel IGCSE လေ့ကျင့်ရေး',
-        heroTitleLine1: 'အနာဂတ် ဆန်းသစ်တီထွင်သူများအတွက်',
-        heroTitleHighlight: 'AI၊ Coding နှင့် STEM ပညာရေး။',
-        heroSubtitle: 'Kinetix တွင် ကျောင်းသားများသည် နည်းပညာသုံးစွဲသူအဆင့်မှ ကိုယ်တိုင်ဖန်တီးနိုင်သူများအဖြစ် ပြောင်းလဲလာကြပါသည်။ လက်တွေ့ Python နှင့် Computer Vision၊ WRO စက်ရုပ်တီထွင်မှုနှင့် နိုင်ငံတကာအဆင့်မီ Pearson Edexcel IGCSE (9–1) သင်ရိုးများကို စနစ်တကျ ပေါင်းစပ်သင်ကြားပေးနေပါသည်။',
-        heroCtaPrimary: 'သင်တန်းများ ကြည့်ရှုရန်',
-        heroCtaSecondary: 'အခမဲ့ အစမ်းတက်ရန် / စုံစမ်းရန်',
-        stat1Label: 'Edexcel IGCSE ပြင်ဆင်မှု',
-        stat2Label: 'လက်တွေ့ Lab တည်ဆောက်မှု',
-        stat3Label: 'WRO ပြိုင်ပွဲ လမ်းညွှန်မှု',
-
-        card1Title: 'Python နှင့် Computer Vision',
-        card1Badge: 'လက်တွေ့ Lab',
-        card2Title: 'နိုင်ငံတကာ IGCSE စံနှုန်းများ',
-        card2Badge: 'စာမေးပွဲလမ်းကြောင်း',
-        card3Title: 'WRO စက်ရုပ်ပြိုင်ပွဲ လေ့ကျင့်မှု',
-        card3Badge: 'ပြိုင်ပွဲဝင်အဆင့်',
-
-        programsEyebrow: 'ပညာရေးနှင့် နည်းပညာ လမ်းကြောင်းများ',
-        programsTitle: 'ခေတ်မီကျောင်းသားများအတွက် ပြည့်စုံသော သင်တန်းများ',
-        programsSubtitle: 'လက်တွေ့နည်းပညာသင်တန်းများ၊ စက်ရုပ်တီထွင်မှု Lab များနှင့် Pearson Edexcel IGCSE ပြင်ဆင်မှုသင်တန်းများကို ဘာသာရပ်အလိုက် ရွေးချယ်ကြည့်ရှုနိုင်ပါသည်။',
-        filterAll: 'သင်တန်းအားလုံး',
-        filterAi: 'AI နှင့် Coding',
-        filterRobotics: 'STEM နှင့် စက်ရုပ်',
-        filterIgcse: 'IGCSE (9-1)',
-        filterScience: 'သိပ္ပံနှင့် အင်္ဂလိပ်စာ',
-        keyModulesLabel: 'အဓိက သင်ခန်းစာခေါင်းစဉ်များ',
-        viewSyllabusBtn: 'သင်ရိုးအသေးစိတ် / စုံစမ်းရန်',
-
-        explorerEyebrow: 'သင်ရိုးညွှန်းတမ်း လမ်းညွှန်',
-        explorerTitle: 'သင့်ကလေးနှင့် အသင့်တော်ဆုံး လမ်းကြောင်းကို ရှာဖွေပါ',
-        explorerSubtitle: 'ကျောင်းသား၏ အသက်အရွယ်နှင့် အဓိကရည်မှန်းချက်ကို ရွေးချယ်ပြီး Kinetix ၏ အဆင့်လိုက် သင်ယူမှုလမ်းပြမြေပုံကို ရယူပါ။',
-        step1Label: 'အဆင့် (၁) - အသက်အရွယ် ရွေးချယ်ပါ',
-        agePrimaryTitle: 'မူလတန်းအဆင့် (အသက် ၇–၁၁ နှစ်)',
-        agePrimaryDesc: 'အခြေခံ Logic၊ Block Coding နှင့် စူးစမ်းလေ့လာမှု Lab များ',
-        ageLowerTitle: 'အလယ်တန်းအဆင့် (အသက် ၁၁–၁၄ နှစ်)',
-        ageLowerDesc: 'Python အခြေခံ၊ Sensor များနှင့် Pre-IGCSE ဘာသာရပ်များ',
-        ageIgcseTitle: 'IGCSE / အထက်တန်းအဆင့် (အသက် ၁၄–၁၇ နှစ်)',
-        ageIgcseDesc: 'Edexcel 9–1 စာမေးပွဲ၊ AI Vision နှင့် WRO ပရောဂျက်များ',
-        step2Label: 'အဆင့် (၂) - အဓိက စိတ်ဝင်စားမှု ရွေးချယ်ပါ',
-        focusAiTitle: 'AI၊ Python နှင့် ဆော့ဖ်ဝဲ ရေးသားခြင်း',
-        focusAiDesc: 'Algorithms၊ Web App နှင့် Computer Vision နည်းပညာ',
-        focusRoboticsTitle: 'STEM စက်ရုပ်နှင့် ဟာ့ဒ်ဝဲ တည်ဆောက်ခြင်း',
-        focusRoboticsDesc: 'Microcontrollers၊ ဆားကစ်များနှင့် WRO ပြိုင်ပွဲများ',
-        focusExamsTitle: 'နိုင်ငံတကာ စာမေးပွဲနှင့် ပညာရေး',
-        focusExamsDesc: 'Pearson Edexcel IGCSE၊ သိပ္ပံနှင့် အင်္ဂလိပ်စာ',
-        milestonesLabel: 'သင်ယူမှု အဆင့်ဆင့်',
-        roadmapNote: 'ကျောင်းသား၏ လက်ရှိအရည်အချင်း စစ်ဆေးခြင်းနှင့် မိဘများနှင့် တစ်ဦးချင်း ဆွေးနွေးခြင်း ပါဝင်ပါသည်။',
-        roadmapCta: 'ဤလမ်းကြောင်းကို လျှောက်ထားရန်',
-
-        projectsEyebrow: 'ကျောင်းသား ဆန်းသစ်တီထွင်မှု Lab',
-        projectsTitle: 'လက်တွေ့ အင်ဂျင်နီယာနှင့် ပြိုင်ပွဲဝင် ပရောဂျက်များ',
-        projectsSubtitle: 'Kinetix ကျောင်းသားတိုင်းသည် World Robot Olympiad (WRO) ပြိုင်ပွဲဝင် စက်ရုပ်များမှစ၍ ယဉ်ကျေးမှုအမွေအနှစ်နှင့် သဘာဝပတ်ဝန်းကျင် ထိန်းသိမ်းရေး AI စနစ်များအထိ ကိုယ်တိုင်တည်ဆောက်ကြရပါသည်။',
-        projectsJoinBtn: 'တီထွင်မှုအဖွဲ့သို့ ဝင်ရောက်ရန်',
-        proj1Badge: 'WRO ပြိုင်ပွဲဝင် စက်ရုပ်',
-        proj1Title: 'အလိုအလျောက် Eco-Patrol နှင့် RoboMission စက်ရုပ်',
-        proj1Desc: 'World Robot Olympiad ပြိုင်ပွဲများအတွက် ESP32 microcontroller၊ ultrasonic sensor များနှင့် PID line-following algorithm များကို အသုံးပြု၍ တိကျစွာ မောင်းနှင်နိုင်သော စက်ရုပ်ဖြစ်ပါသည်။',
-        proj2Badge: 'AI နှင့် Computer Vision',
-        proj2Title: 'ရှေးဟောင်းအမွေအနှစ်နှင့် သဘာဝပတ်ဝန်းကျင် စောင့်ကြည့် AI စနစ်',
-        proj2Desc: 'Python နှင့် YOLOv8 နည်းပညာကို အသုံးပြုပြီး ပုဂံနံရံဆေးရေးပန်းချီနှင့် ရှေးဟောင်းစေတီပုထိုးများ၏ ပျက်စီးမှုအခြေအနေများနှင့် မြို့ပြစိမ်းလန်းစိုပြေရေးကို စစ်ဆေးနိုင်သော AI မော်ဒယ် ဖြစ်ပါသည်။',
-        proj3Badge: 'IoT နှင့် Data Science',
-        proj3Title: 'အလိုအလျောက် Smart-Agri စိုက်ပျိုးရေး တိုင်းတာရေးစနစ်',
-        proj3Desc: 'မြေဆီလွှာအစိုဓာတ်၊ အပူချိန်နှင့် စိုထိုင်းဆ Sensor များကို Python Web Dashboard နှင့် ချိတ်ဆက်ကာ IGCSE ရူပဗေဒနှင့် ကွန်ပျူတာသိပ္ပံ သီအိုရီများကို လက်တွေ့အသုံးချထားပါသည်။',
-
-        whyEyebrow: 'Kinetix ၏ အားသာချက်များ',
-        whyTitle: 'မိဘများနှင့် ကျောင်းသားများ Kinetix ကို ရွေးချယ်ရသည့် အကြောင်းရင်း',
-        whySubtitle: 'နိုင်ငံတကာ စာမေးပွဲစံနှုန်းများနှင့် အနာဂတ် အင်ဂျင်နီယာ လက်တွေ့စွမ်းရည်များကို ပေါင်းကူးပေးထားပါသည်။',
-        pillar1Title: 'နိုင်ငံတကာ သင်ရိုးညွှန်းတမ်းနှင့် ကိုက်ညီမှု',
-        pillar1Desc: 'Pearson Edexcel International IGCSE (9–1) ၏ Computer Science၊ ICT၊ သင်္ချာနှင့် သိပ္ပံဘာသာရပ် စံနှုန်းများအတိုင်း စနစ်တကျ ရေးဆွဲထားပါသည်။',
-        pillar2Title: 'ပြိုင်ပွဲဝင်အဆင့် လမ်းညွှန်သင်ကြားမှု',
-        pillar2Desc: 'World Robot Olympiad (WRO) ပြိုင်ပွဲဝင်အသင်းများ၊ Hackathon များနှင့် တက္ကသိုလ်လျှောက်ထားရာတွင် အထောက်အကူပြုမည့် Portfolio များအတွက် အထူးလေ့ကျင့်ပေးပါသည်။',
-        pillar3Title: 'ကျောင်းသားဦးရေ ကန့်သတ်ပြီး ဂရုစိုက်မှု',
-        pillar3Desc: 'အတန်းတစ်ခုလျှင် ကျောင်းသားဦးရေ ကန့်သတ်ထားသောကြောင့် တစ်ဦးချင်းစီ၏ Coding အခက်အခဲများနှင့် စာမေးပွဲအဖြေလွှာများကို အနီးကပ် စစ်ဆေးလမ်းညွှန်ပေးနိုင်ပါသည်။',
-        pillar4Title: 'အခြေခံမှစ၍ လက်တွေ့ကျွမ်းကျင်မှု',
-        pillar4Desc: 'ကြိုတင် Coding အတွေ့အကြုံ မရှိသော်လည်း အခြေခံ Logic မှစတင်ကာ Arduino/ESP32 ဆားကစ်များနှင့် Python AI မော်ဒယ်များအထိ အဆင့်ဆင့် တတ်မြောက်စေပါသည်။',
-
-        enrollEyebrow: 'ကျောင်းအပ်နှံခြင်းနှင့် အခမဲ့ အစမ်းတက်ရောက်ခြင်း',
-        enrollTitle: 'သင့်ကလေး၏ ဆန်းသစ်တီထွင်မှု ခရီးစဉ်ကို ယနေ့ စတင်လိုက်ပါ',
-        enrollSubtitle: 'အခမဲ့ အရည်အချင်းစစ်ဆေးခြင်းနှင့် အစမ်းသင်တန်းတက်ရောက်ရန် စာရင်းပေးသွင်းနိုင်ပါသည်။ ကျောင်းသား၏ အသက်၊ ကျောင်းသင်ရိုးနှင့် စိတ်ဝင်စားမှုအပေါ် မူတည်၍ အသင့်တော်ဆုံး အတန်းကို အကြံပြုပေးပါမည်။',
-        enrollPerk1Title: 'ကျောင်းတက် (On-Campus) နှင့် Live Online ရွေးချယ်နိုင်မှု',
-        enrollPerk1Desc: 'နိုင်ငံတကာကျောင်းနှင့် ပြည်တွင်းကျောင်းသားများ အဆင်ပြေစေရန် စနေ၊ တနင်္ဂနွေနှင့် ကျောင်းဆင်းချိန် အတန်းချိန်များ စီစဉ်ပေးထားပါသည်။',
-        enrollPerk2Title: '၂၄ နာရီအတွင်း အမြန်ဆုံး ပြန်လည်ဆက်သွယ်ပေးမှု',
-        enrollPerk2Desc: 'သင်ရိုးအသေးစိတ်၊ အတန်းချိန်ဇယားနှင့် အစမ်းတက်ရောက်နိုင်မည့် အချိန်များကို ကျောင်းတာဝန်ခံများမှ တိုက်ရိုက်ပေးပို့ပေးပါမည်။',
-
-        labelStudentName: 'ကျောင်းသား အမည်အပြည့်အစုံ',
-        placeholderStudentName: 'ဥပမာ - မောင်အောင်ကောင်းမြတ်',
-        errStudentName: 'ကျေးဇူးပြု၍ ကျောင်းသားအမည် ထည့်သွင်းပါ။',
-        labelStudentAge: 'ကျောင်းသား အသက် / အတန်း',
-        placeholderStudentAge: 'ဥပမာ - အသက် ၁၄ နှစ် / Year 9',
-        errStudentAge: 'ကျေးဇူးပြု၍ အသက် သို့မဟုတ် အတန်း ထည့်သွင်းပါ။',
-        labelProgram: 'စိတ်ဝင်စားသည့် သင်တန်း',
-        labelParentContact: 'မိဘ ဖုန်းနံပါတ် သို့မဟုတ် အီးမေးလ်',
-        placeholderParentContact: 'ဥပမာ - 09-79xxxxxxx သို့မဟုတ် parent@email.com',
-        errParentContact: 'ကျေးဇူးပြု၍ ဆက်သွယ်ရန် ဖုန်းနံပါတ် သို့မဟုတ် အီးမေးလ် ထည့်သွင်းပါ။',
-        labelLearningMode: 'သင်ယူလိုသည့် ပုံစံ',
-        modeOnCampus: 'ကျောင်းတွင် လက်တွေ့တက်ရောက်မည်',
-        modeOnline: 'Live Interactive Online တက်ရောက်မည်',
-        labelMessage: 'သိလိုသည်များ သို့မဟုတ် မှတ်ချက် (ရှိပါက)',
-        placeholderMessage: 'ကျောင်းသား၏ ယခင် Coding အတွေ့အကြုံ၊ IGCSE ဘာသာရပ်များ သို့မဟုတ် အဆင်ပြေမည့် အချိန်ကို ရေးသားနိုင်ပါသည်...',
-        submitBtn: 'အခမဲ့ အစမ်းတက်ရန်နှင့် ဆွေးနွေးရန် အတည်ပြုမည်',
-
-        confirmBadge: 'စာရင်းသွင်းမှု အောင်မြင်ပါသည်',
-        confirmTitle: 'ကျေးဇူးတင်ပါသည်။ သင်၏ စုံစမ်းမှုကို လက်ခံရရှိပါပြီ။',
-        copySummaryBtn: 'အကိုးအကား အချက်အလက် ကူးယူရန်',
-        copiedSummaryBtn: 'ကူးယူပြီးပါပြီ!',
-        submitAnotherBtn: 'နောက်ထပ် စုံစမ်းမှု ပြုလုပ်ရန်',
-
-        footerDesc: 'မျိုးဆက်သစ် ကျောင်းသားလူငယ်များအတွက် တွေးခေါ်မြော်မြင်နိုင်စွမ်း၊ အင်ဂျင်နီယာ တီထွင်ဖန်တီးနိုင်စွမ်းနှင့် နိုင်ငံတကာ ပညာရေး ထူးချွန်မှုတို့ကို ပြုစုပျိုးထောင်ပေးနေပါသည်။',
-        footerQuickLinks: 'အမြန်လင့်ခ်များ',
-        footerPathways: 'အဓိက သင်ကြားရေးလမ်းကြောင်းများ',
-        fp1: 'AI နှင့် Computer Vision (YOLOv8)',
-        fp2: 'Python နှင့် Software Engineering',
-        fp3: 'WRO စက်ရုပ်နှင့် ESP32 Lab များ',
-        fp4: 'Pearson Edexcel IGCSE (9–1)',
-        fp5: 'အခြေခံ သိပ္ပံနှင့် အင်္ဂလိပ်စာ',
-        footerCampus: 'ကျောင်းခွဲနှင့် ဆက်သွယ်ရန်',
-        fc1: 'On-Campus Lab များနှင့် Online အတန်းများ',
-        fc2: 'တနင်္လာ – တနင်္ဂနွေ : နံနက် ၉:၀၀ မှ ညနေ ၇:၀၀ ထိ',
-        footerCopyright: 'Kinetix - AI, Robotic & STEM Education. မူပိုင်ခွင့်အားလုံး လက်ဝယ်ရှိသည်။',
-        footerHostingNote: 'နှစ်ဘာသာစနစ် (English / မြန်မာ)',
-
-        modalScheduleLabel: 'သင်တန်းကာလနှင့် ပုံစံ',
-        modalTargetLabel: 'တက်ရောက်နိုင်သူများ',
-        modalSyllabusLabel: 'သင်ရိုးညွှန်းတမ်း အသေးစိတ်',
-        modalOutcomeLabel: 'ရရှိမည့် အဓိက ရလဒ်များ',
-        modalCloseBtn: 'ပိတ်မည်',
-        modalEnrollBtn: 'ဤသင်တန်းအတွက် စုံစမ်းရန် / အစမ်းတက်ရန်'
-      }
-    };
-
-    // -----------------------------------------------------------------------
-    // 2. BILINGUAL COURSE CATALOG DATA
-    // -----------------------------------------------------------------------
-    const coursesData = [
-      {
-        id: 'ai-cv',
-        category: 'ai-coding',
-        badgeColor: 'bg-emerald-100 text-emerald-700',
-        en: {
-          categoryLabel: 'AI & Coding',
-          ageShort: 'Ages 12–17',
-          ageTag: 'Ages 12–17 • Intermediate to Advanced',
-          title: 'Artificial Intelligence & Computer Vision',
-          summary: 'Master modern Python AI workflows, real-time image processing with OpenCV, and custom object detection using YOLOv8.',
-          topics: ['Python for Data & AI', 'OpenCV Image Pipelines', 'YOLOv8 Custom Object Detection', 'Ethical AI & Capstone Project'],
-          duration: '16 Weeks (2 hrs/week) • Live Lab + Capstone',
-          outcomes: 'Students build, train, and deploy a working computer vision model solving a real-world environmental, safety, or smart-city challenge.'
-        },
-        my: {
-          categoryLabel: 'AI နှင့် Coding',
-          ageShort: 'အသက် ၁၂–၁၇ နှစ်',
-          ageTag: 'အသက် ၁၂–၁၇ နှစ် • အလယ်အလတ်မှ အဆင့်မြင့်',
-          title: 'ဉာဏ်ရည်တု (AI) နှင့် Computer Vision နည်းပညာ',
-          summary: 'ခေတ်မီ Python AI လုပ်ငန်းစဉ်များ၊ OpenCV ဖြင့် ပုံရိပ်ခွဲခြမ်းစိတ်ဖြာခြင်းနှင့် YOLOv8 အသုံးပြု၍ ကိုယ်ပိုင် Object Detection မော်ဒယ်များ တည်ဆောက်ခြင်းကို လေ့လာရပါမည်။',
-          topics: ['Data နှင့် AI အတွက် Python', 'OpenCV ပုံရိပ်စစ်ဆေးမှု စနစ်များ', 'YOLOv8 ကိုယ်ပိုင် Object Detection', 'AI ကျင့်ဝတ်နှင့် Capstone ပရောဂျက်'],
-          duration: '၁၆ ပတ် (တစ်ပတ် ၂ နာရီ) • လက်တွေ့ Lab + ပရောဂျက်',
-          outcomes: 'ကျောင်းသားများသည် သဘာဝပတ်ဝန်းကျင်၊ ယဉ်ကျေးမှုအမွေအနှစ် သို့မဟုတ် လုံခြုံရေးဆိုင်ရာ ပြဿနာတစ်ခုကို ဖြေရှင်းနိုင်သည့် AI မော်ဒယ်တစ်ခုကို ကိုယ်တိုင်ဖန်တီးနိုင်မည် ဖြစ်ပါသည်။'
-        }
-      },
-      {
-        id: 'coding-dev',
-        category: 'ai-coding',
-        badgeColor: 'bg-emerald-100 text-emerald-700',
-        en: {
-          categoryLabel: 'AI & Coding',
-          ageShort: 'Ages 8–16',
-          ageTag: 'Ages 8–16 • Beginner to Advanced',
-          title: 'Coding & Software Development',
-          summary: 'Structured progression from visual block logic in Scratch to clean Python programming, modern Web Development, and algorithmic thinking.',
-          topics: ['Scratch Interactive Logic', 'Python Data Structures', 'HTML, CSS & JavaScript Web Apps', 'Algorithmic Problem Solving'],
-          duration: '12–24 Weeks Modular Levels',
-          outcomes: 'Learners develop clean coding habits, build interactive browser apps and Python utilities, and gain confidence for IGCSE Computer Science.'
-        },
-        my: {
-          categoryLabel: 'AI နှင့် Coding',
-          ageShort: 'အသက် ၈–၁၆ နှစ်',
-          ageTag: 'အသက် ၈–၁၆ နှစ် • အခြေခံမှ အဆင့်မြင့်',
-          title: 'Coding နှင့် ဆော့ဖ်ဝဲ ရေးသားဖန်တီးခြင်း',
-          summary: 'Scratch အခြေခံ Logic မှစတင်၍ စနစ်ကျသော Python ပရိုဂရမ်ရေးသားခြင်း၊ ခေတ်မီ Web Development နှင့် Algorithm တွေးခေါ်မှုများကို အဆင့်ဆင့် သင်ကြားပေးပါသည်။',
-          topics: ['Scratch Interactive Logic', 'Python Data Structures', 'HTML, CSS နှင့် JavaScript Web App များ', 'Algorithm ဖြင့် ပြဿနာဖြေရှင်းခြင်း'],
-          duration: '၁၂ ပတ် မှ ၂၄ ပတ် (အဆင့်လိုက်)',
-          outcomes: 'စနစ်ကျသော ကုဒ်ရေးသားမှု အလေ့အကျင့်များ ရရှိပြီး ကိုယ်ပိုင် Web App များနှင့် Python ပရိုဂရမ်များ ဖန်တီးနိုင်ကာ IGCSE Computer Science အတွက် အဆင်သင့်ဖြစ်စေပါသည်။'
-        }
-      },
-      {
-        id: 'stem-robotics',
-        category: 'stem-robotics',
-        badgeColor: 'bg-gold-100 text-gold-700',
-        en: {
-          categoryLabel: 'STEM & Robotics',
-          ageShort: 'Ages 9–17',
-          ageTag: 'Ages 9–17 • Hands-On Hardware',
-          title: 'STEM & Robotics Engineering',
-          summary: 'Design, wire, and program autonomous robots using Arduino and ESP32 microcontrollers, sensors, and World Robot Olympiad (WRO) strategies.',
-          topics: ['Arduino & ESP32 Microcontrollers', 'Ultrasonic, IR & IMU Sensors', 'Motor Control & Chassis Design', 'WRO Competition Preparation'],
-          duration: '16 Weeks • Hardware Lab Kit Included',
-          outcomes: 'Students engineer physical prototypes from scratch and gain competition readiness for WRO RoboMission and Future Innovators categories.'
-        },
-        my: {
-          categoryLabel: 'STEM နှင့် စက်ရုပ်',
-          ageShort: 'အသက် ၉–၁၇ နှစ်',
-          ageTag: 'အသက် ၉–၁၇ နှစ် • လက်တွေ့ ဟာ့ဒ်ဝဲတည်ဆောက်မှု',
-          title: 'STEM နှင့် စက်ရုပ်အင်ဂျင်နီယာ ပညာရပ်',
-          summary: 'Arduino နှင့် ESP32 microcontroller များ၊ Sensor များနှင့် World Robot Olympiad (WRO) နည်းဗျူဟာများကို အသုံးပြု၍ အလိုအလျောက် စက်ရုပ်များ တည်ဆောက်ပရိုဂရမ်ရေးဆွဲရပါမည်။',
-          topics: ['Arduino နှင့် ESP32 Microcontrollers', 'Ultrasonic, IR နှင့် IMU Sensor များ', 'မော်တာထိန်းချုပ်မှုနှင့် စက်ရုပ်ကိုယ်ထည် ဒီဇိုင်း', 'WRO ပြိုင်ပွဲဝင် အထူးလေ့ကျင့်မှု'],
-          duration: '၁၆ ပတ် • Hardware Lab ပစ္စည်းများ ပါဝင်သည်',
-          outcomes: 'စက်ရုပ်ပုံစံငယ်များကို အစအဆုံး ကိုယ်တိုင်တည်ဆောက်နိုင်ပြီး WRO RoboMission နှင့် Future Innovators ပြိုင်ပွဲများအတွက် အဆင်သင့်ဖြစ်စေပါသည်။'
-        }
-      },
-      {
-        id: 'igcse-pathways',
-        category: 'igcse',
-        badgeColor: 'bg-navy-900 text-gold-400',
-        en: {
-          categoryLabel: 'IGCSE (9-1)',
-          ageShort: 'Ages 13–17',
-          ageTag: 'Ages 13–17 • Pearson Edexcel 9–1',
-          title: 'International IGCSE Pathways',
-          summary: 'Focused exam mastery for Pearson Edexcel International GCSE (9–1) across STEM, Computing, Commerce, and English subjects.',
-          topics: ['Computer Science & ICT', 'Mathematics B, Physics & Chemistry', 'Business & Accounting', 'English Language B'],
-          duration: 'Full Academic Year or Intensive Exam Revision',
-          outcomes: 'Past-paper mastery, structured marking scheme techniques, and mock exam diagnostics aimed at achieving top Grade 8–9 results.'
-        },
-        my: {
-          categoryLabel: 'IGCSE (9-1)',
-          ageShort: 'အသက် ၁၃–၁၇ နှစ်',
-          ageTag: 'အသက် ၁၃–၁၇ နှစ် • Pearson Edexcel 9–1',
-          title: 'နိုင်ငံတကာ IGCSE (9-1) စာမေးပွဲ လမ်းကြောင်း',
-          summary: 'Pearson Edexcel International GCSE (9–1) ၏ STEM၊ ကွန်ပျူတာ၊ စီးပွားရေးနှင့် အင်္ဂလိပ်စာ ဘာသာရပ်များကို ထူးချွန်စွာ ဖြေဆိုနိုင်ရန် အထူးလေ့ကျင့်ပေးပါသည်။',
-          topics: ['Computer Science နှင့် ICT', 'Mathematics B၊ ရူပဗေဒနှင့် ဓာတုဗေဒ', 'Business နှင့် Accounting', 'English Language B'],
-          duration: 'စာသင်နှစ်အပြည့် သို့မဟုတ် စာမေးပွဲအနီးကပ် အထူးသင်တန်း',
-          outcomes: 'မေးခွန်းဟောင်းများ လေ့ကျင့်ခြင်း၊ အမှတ်ပေးစည်းမျဉ်း နည်းစနစ်များနှင့် Mock Exam များဖြင့် အမြင့်ဆုံး Grade 8–9 ရရှိရန် ရည်ရွယ်သင်ကြားပါသည်။'
-        }
-      },
-      {
-        id: 'junior-science-eng',
-        category: 'science-english',
-        badgeColor: 'bg-sky-100 text-sky-700',
-        en: {
-          categoryLabel: 'Science & English',
-          ageShort: 'Ages 7–13',
-          ageTag: 'Ages 7–13 • Primary & Lower Secondary',
-          title: 'Junior Science & Academic English',
-          summary: 'Inquiry-based scientific experiments paired with structured academic reading, technical presentation, and communication skills.',
-          topics: ['Hands-On Physics & Chemistry Labs', 'Scientific Method & Observation', 'Academic Reading & Essay Structure', 'STEM Presentation Confidence'],
-          duration: '12 Weeks per Term',
-          outcomes: 'Builds strong English comprehension and scientific curiosity so younger students transition smoothly into international secondary curricula.'
-        },
-        my: {
-          categoryLabel: 'သိပ္ပံနှင့် အင်္ဂလိပ်စာ',
-          ageShort: 'အသက် ၇–၁၃ နှစ်',
-          ageTag: 'အသက် ၇–၁၃ နှစ် • မူလတန်းနှင့် အလယ်တန်း',
-          title: 'အခြေခံ သိပ္ပံစမ်းသပ်မှုနှင့် Academic English',
-          summary: 'လက်တွေ့ သိပ္ပံစမ်းသပ်ချက်များနှင့်အတူ စနစ်ကျသော အင်္ဂလိပ်စာ ဖတ်ရှုနားလည်မှု၊ စာစီစာကုံး ရေးသားမှုနှင့် Presentation ပြောဆိုမှုစွမ်းရည်များကို ပေါင်းစပ်သင်ကြားပေးပါသည်။',
-          topics: ['လက်တွေ့ ရူပဗေဒနှင့် ဓာတုဗေဒ စမ်းသပ်မှုများ', 'သိပ္ပံနည်းကျ စူးစမ်းလေ့လာခြင်း', 'Academic Reading နှင့် Essay တည်ဆောက်ပုံ', 'STEM Presentation ယုံကြည်မှုရှိစွာ တင်ပြခြင်း'],
-          duration: 'တစ်ကြိမ်လျှင် ၁၂ ပတ် (Term အလိုက်)',
-          outcomes: 'အင်္ဂလိပ်စာ နားလည်မှုစွမ်းရည်နှင့် သိပ္ပံပညာ စူးစမ်းလိုစိတ် အားကောင်းလာပြီး နိုင်ငံတကာ အလယ်တန်းသင်ရိုးများသို့ ချောမွေ့စွာ ကူးပြောင်းနိုင်စေပါသည်။'
-        }
-      }
-    ];
-
-    // -----------------------------------------------------------------------
-    // 3. BILINGUAL ROADMAP MATRIX DATA
-    // -----------------------------------------------------------------------
-    const roadmapMatrix = {
-      'primary-ai-coding': {
-        programValue: 'Coding & Software Development',
-        en: {
-          badge: 'Recommended Track • Ages 7–11',
-          title: 'Junior Creative Coder & Logic Explorer',
-          description: 'Starts with visual block-based game & animation design in Scratch before introducing beginner Python turtles and logical sequencing.',
-          milestones: [
-            'Term 1: Computational Thinking, Loops & Events in Scratch',
-            'Term 2: Interactive Math Games & Storytelling Logic',
-            'Term 3: Transition to Beginner Python & Mini Capstone'
-          ]
-        },
-        my: {
-          badge: 'အကြံပြုလမ်းကြောင်း • အသက် ၇–၁၁ နှစ်',
-          title: 'Junior Creative Coder & Logic Explorer',
-          description: 'Scratch ဖြင့် ဂိမ်းနှင့် Animation များ ဖန်တီးခြင်းမှ စတင်ပြီး Python အခြေခံနှင့် ကျိုးကြောင်းဆီလျော်စွာ စဉ်းစားတွေးခေါ်မှုများကို အဆင့်ဆင့် သင်ကြားပေးပါသည်။',
-          milestones: [
-            'အဆင့် (၁) - Scratch ဖြင့် Computational Thinking နှင့် Loops များ',
-            'အဆင့် (၂) - သင်္ချာဂိမ်းများနှင့် ဖန်တီးမှု Logic များ တည်ဆောက်ခြင်း',
-            'အဆင့် (၃) - Python အခြေခံသို့ ကူးပြောင်းခြင်းနှင့် ပရောဂျက်ငယ် ဖန်တီးခြင်း'
-          ]
-        }
-      },
-      'primary-robotics': {
-        programValue: 'STEM & Robotics Engineering (WRO)',
-        en: {
-          badge: 'Recommended Track • Ages 7–11',
-          title: 'Junior STEM Builder & Discovery Lab',
-          description: 'Hands-on mechanical builds, beginner sensors, and foundational electronics paired with Junior Science discovery experiments.',
-          milestones: [
-            'Term 1: Simple Machines, Gears & Basic Circuits',
-            'Term 2: Block-Programmed Sensors & Smart Vehicles',
-            'Term 3: WRO Elementary Team Challenge Prep'
-          ]
-        },
-        my: {
-          badge: 'အကြံပြုလမ်းကြောင်း • အသက် ၇–၁၁ နှစ်',
-          title: 'Junior STEM Builder & Discovery Lab',
-          description: 'စက်မှုယန္တရား တည်ဆောက်မှုများ၊ အခြေခံ Sensor များနှင့် လျှပ်စစ်ဆားကစ်များကို လက်တွေ့သိပ္ပံစမ်းသပ်ချက်များနှင့် တွဲဖက်သင်ကြားပေးပါသည်။',
-          milestones: [
-            'အဆင့် (၁) - ရိုးရှင်းသော စက်ယန္တရားများ၊ ဂီယာများနှင့် အခြေခံဆားကစ်များ',
-            'အဆင့် (၂) - Sensor တပ်ဆင်ထားသော Smart ယာဉ်ငယ်များ ပရိုဂရမ်ရေးဆွဲခြင်း',
-            'အဆင့် (၃) - WRO မူလတန်းအဆင့် အသင်းလိုက် ပြိုင်ပွဲအတွက် ပြင်ဆင်ခြင်း'
-          ]
-        }
-      },
-      'primary-exams': {
-        programValue: 'Junior Science & Academic English',
-        en: {
-          badge: 'Recommended Track • Ages 7–11',
-          title: 'Junior Science & Academic English Foundation',
-          description: 'Builds strong English reading fluency, structured writing, and hands-on scientific inquiry to prepare for international lower secondary.',
-          milestones: [
-            'Term 1: Inquiry Science Experiments & Vocabulary',
-            'Term 2: Structured Paragraph Writing & Comprehension',
-            'Term 3: Show-and-Tell STEM Presentations'
-          ]
-        },
-        my: {
-          badge: 'အကြံပြုလမ်းကြောင်း • အသက် ၇–၁၁ နှစ်',
-          title: 'အခြေခံ သိပ္ပံနှင့် Academic English အုတ်မြစ်',
-          description: 'နိုင်ငံတကာ အလယ်တန်းအဆင့်သို့ တက်လှမ်းနိုင်ရန် အင်္ဂလိပ်စာ ဖတ်ရှုနားလည်မှု၊ စနစ်ကျသော အရေးအသားနှင့် သိပ္ပံစမ်းသပ်မှုများကို လေ့ကျင့်ပေးပါသည်။',
-          milestones: [
-            'အဆင့် (၁) - လက်တွေ့သိပ္ပံစမ်းသပ်မှုများနှင့် သိပ္ပံဝေါဟာရများ',
-            'အဆင့် (၂) - စနစ်ကျသော စာပိုဒ်ရေးသားမှုနှင့် ဖတ်ရှုနားလည်မှု စွမ်းရည်',
-            'အဆင့် (၃) - အင်္ဂလိပ်ဘာသာဖြင့် STEM Presentation တင်ပြခြင်း'
-          ]
-        }
-      },
-      'lower-sec-ai-coding': {
-        programValue: 'Coding & Software Development',
-        en: {
-          badge: 'Recommended Track • Ages 11–14',
-          title: 'Python Developer & Web Foundations Track',
-          description: 'Transitions learners into text-based Python programming, data structures, and responsive HTML/CSS/JS web creation.',
-          milestones: [
-            'Term 1: Core Python Syntax, Functions & Logic',
-            'Term 2: Building Interactive Web Apps & APIs',
-            'Term 3: Intro to Computer Vision & Pre-IGCSE Computing'
-          ]
-        },
-        my: {
-          badge: 'အကြံပြုလမ်းကြောင်း • အသက် ၁၁–၁၄ နှစ်',
-          title: 'Python ပရိုဂရမ်မာနှင့် Web အခြေခံ လမ်းကြောင်း',
-          description: 'စာသားအခြေပြု Python ပရိုဂရမ်ရေးသားခြင်း၊ Data Structures နှင့် ခေတ်မီ HTML/CSS/JS ဝဘ်ဆိုက်ဖန်တီးခြင်းများကို သင်ကြားပေးပါသည်။',
-          milestones: [
-            'အဆင့် (၁) - Python အခြေခံ စည်းမျဉ်းများ၊ Functions နှင့် Logic',
-            'အဆင့် (၂) - Interactive Web App များ တည်ဆောက်ခြင်း',
-            'အဆင့် (၃) - Computer Vision မိတ်ဆက်နှင့် Pre-IGCSE ကွန်ပျူတာပညာ'
-          ]
-        }
-      },
-      'lower-sec-robotics': {
-        programValue: 'STEM & Robotics Engineering (WRO)',
-        en: {
-          badge: 'Recommended Track • Ages 11–14',
-          title: 'Arduino & ESP32 Robotics Engineering',
-          description: 'Students wire real breadboards, code microcontrollers, and build autonomous obstacle-avoiding & line-following robots.',
-          milestones: [
-            'Term 1: Arduino Architecture, C++ Basics & Sensors',
-            'Term 2: ESP32 Wi-Fi IoT & Servo Actuators',
-            'Term 3: WRO Junior Category Prototype Build'
-          ]
-        },
-        my: {
-          badge: 'အကြံပြုလမ်းကြောင်း • အသက် ၁၁–၁၄ နှစ်',
-          title: 'Arduino နှင့် ESP32 စက်ရုပ်အင်ဂျင်နီယာ လမ်းကြောင်း',
-          description: 'Breadboard များပေါ်တွင် ဆားကစ်တပ်ဆင်ခြင်း၊ Microcontroller ကုဒ်ရေးခြင်းနှင့် အတားအဆီးရှောင် စက်ရုပ်များ ကိုယ်တိုင်တည်ဆောက်ရပါမည်။',
-          milestones: [
-            'အဆင့် (၁) - Arduino တည်ဆောက်ပုံ၊ C++ အခြေခံနှင့် Sensor များ',
-            'အဆင့် (၂) - ESP32 Wi-Fi IoT နှင့် မော်တာထိန်းချုပ်မှု စနစ်များ',
-            'အဆင့် (၃) - WRO အလယ်တန်းအဆင့် ပြိုင်ပွဲဝင် စက်ရုပ်တည်ဆောက်ခြင်း'
-          ]
-        }
-      },
-      'lower-sec-exams': {
-        programValue: 'Junior Science & Academic English',
-        en: {
-          badge: 'Recommended Track • Ages 11–14',
-          title: 'Pre-IGCSE Core Sciences, Math & English',
-          description: 'Strengthens mathematical problem-solving, Physics/Chemistry fundamentals, and academic English ahead of Year 10 IGCSE entry.',
-          milestones: [
-            'Term 1: Diagnostic Gap Analysis & Core Concepts',
-            'Term 2: Lab Report Writing & Applied Math',
-            'Term 3: Edexcel Lower Secondary Checkpoint Readiness'
-          ]
-        },
-        my: {
-          badge: 'အကြံပြုလမ်းကြောင်း • အသက် ၁၁–၁၄ နှစ်',
-          title: 'Pre-IGCSE အခြေခံ သိပ္ပံ၊ သင်္ချာနှင့် အင်္ဂလိပ်စာ',
-          description: 'Year 10 IGCSE မတက်ရောက်မီ သင်္ချာပုစ္ဆာဖြေရှင်းနိုင်စွမ်း၊ ရူပဗေဒ/ဓာတုဗေဒ အခြေခံများနှင့် Academic English တို့ကို ခိုင်မာအောင် တည်ဆောက်ပေးပါသည်။',
-          milestones: [
-            'အဆင့် (၁) - အရည်အချင်းစစ်ဆေးခြင်းနှင့် အဓိက သဘောတရားများ',
-            'အဆင့် (၂) - သိပ္ပံစမ်းသပ်ချက် အစီရင်ခံစာ ရေးသားခြင်းနှင့် အသုံးချသင်္ချာ',
-            'အဆင့် (၃) - Edexcel Lower Secondary စာမေးပွဲအတွက် အဆင်သင့်ပြင်ဆင်ခြင်း'
-          ]
-        }
-      },
-      'igcse-ai-coding': {
-        programValue: 'Artificial Intelligence & Computer Vision',
-        en: {
-          badge: 'Recommended Track • Ages 14–17',
-          title: 'AI Computer Vision & Edexcel Computer Science',
-          description: 'Combines real-world Python AI (OpenCV & YOLOv8) portfolio projects with Pearson Edexcel IGCSE (9–1) Computer Science mastery.',
-          milestones: [
-            'Phase 1: Python Algorithms & Edexcel Paper 2 Problem Solving',
-            'Phase 2: OpenCV & YOLOv8 Custom Model Training',
-            'Phase 3: Deployed AI Capstone for University Portfolio'
-          ]
-        },
-        my: {
-          badge: 'အကြံပြုလမ်းကြောင်း • အသက် ၁၄–၁၇ နှစ်',
-          title: 'AI Computer Vision နှင့် Edexcel Computer Science',
-          description: 'လက်တွေ့ Python AI (OpenCV နှင့် YOLOv8) ပရောဂျက်များနှင့် Pearson Edexcel IGCSE (9–1) Computer Science စာမေးပွဲ ထူးချွန်မှုတို့ကို ပေါင်းစပ်ထားပါသည်။',
-          milestones: [
-            'အဆင့် (၁) - Python Algorithms နှင့် Edexcel Paper 2 ပုစ္ဆာဖြေရှင်းနည်းများ',
-            'အဆင့် (၂) - OpenCV နှင့် YOLOv8 ကိုယ်ပိုင် AI မော်ဒယ် လေ့ကျင့်တည်ဆောက်ခြင်း',
-            'အဆင့် (၃) - တက္ကသိုလ်လျှောက်ထားရာတွင် အသုံးပြုနိုင်မည့် AI Capstone ပရောဂျက်'
-          ]
-        }
-      },
-      'igcse-robotics': {
-        programValue: 'STEM & Robotics Engineering (WRO)',
-        en: {
-          badge: 'Recommended Track • Ages 14–17',
-          title: 'WRO Senior Innovators & Embedded Systems',
-          description: 'Advanced microcontroller telemetry, CAD/hardware prototyping, and competitive robotics mentorship for WRO Senior teams.',
-          milestones: [
-            'Phase 1: Multi-Sensor Fusion & PID Control Systems',
-            'Phase 2: Edge AI + ESP32 Hardware Integration',
-            'Phase 3: WRO Competition Pitch & Live Demo'
-          ]
-        },
-        my: {
-          badge: 'အကြံပြုလမ်းကြောင်း • အသက် ၁၄–၁၇ နှစ်',
-          title: 'WRO Senior ဆန်းသစ်တီထွင်မှုနှင့် Embedded Systems',
-          description: 'အဆင့်မြင့် Microcontroller စနစ်များ၊ ဟာ့ဒ်ဝဲပုံစံငယ် တည်ဆောက်ခြင်းနှင့် WRO အထက်တန်းအဆင့် ပြိုင်ပွဲဝင်အသင်းများအတွက် အထူးလေ့ကျင့်မှု ဖြစ်ပါသည်။',
-          milestones: [
-            'အဆင့် (၁) - Sensor ပေါင်းစပ်အသုံးပြုခြင်းနှင့် PID ထိန်းချုပ်မှုစနစ်များ',
-            'အဆင့် (၂) - Edge AI နှင့် ESP32 ဟာ့ဒ်ဝဲ ပေါင်းစပ်တည်ဆောက်ခြင်း',
-            'အဆင့် (၃) - WRO ပြိုင်ပွဲဝင် တင်ပြမှုနှင့် လက်တွေ့သရုပ်ပြသခြင်း'
-          ]
-        }
-      },
-      'igcse-exams': {
-        programValue: 'International IGCSE Pathways (9-1)',
-        en: {
-          badge: 'Recommended Track • Ages 14–17',
-          title: 'Pearson Edexcel IGCSE (9–1) Exam Excellence',
-          description: 'Targeted exam preparation in Computer Science, ICT, Mathematics B, Physics, Chemistry, Business, Accounting & English Language B.',
-          milestones: [
-            'Phase 1: Complete Syllabus Coverage & Concept Mastery',
-            'Phase 2: Topical Past-Paper Drills & Examiner Insights',
-            'Phase 3: Timed Full Mock Exams & Grade 8–9 Strategy'
-          ]
-        },
-        my: {
-          badge: 'အကြံပြုလမ်းကြောင်း • အသက် ၁၄–၁၇ နှစ်',
-          title: 'Pearson Edexcel IGCSE (9–1) စာမေးပွဲ ထူးချွန်ရေးလမ်းကြောင်း',
-          description: 'Computer Science, ICT, Mathematics B, Physics, Chemistry, Business, Accounting နှင့် English Language B ဘာသာရပ်များကို ထူးချွန်စွာ ဖြေဆိုနိုင်ရန် ပြင်ဆင်ပေးပါသည်။',
-          milestones: [
-            'အဆင့် (၁) - သင်ရိုးတစ်ခုလုံး ပြည့်စုံစွာ သင်ကြားခြင်းနှင့် အယူအဆပိုင်နိုင်မှု',
-            'အဆင့် (၂) - အခန်းလိုက် မေးခွန်းဟောင်းများနှင့် စာစစ်သူ အမှတ်ပေးစည်းမျဉ်း လေ့လာခြင်း',
-            'အဆင့် (၃) - အချိန်ကိုက် Mock Exam များနှင့် Grade 8–9 ရရှိရေး နည်းဗျူဟာ'
-          ]
-        }
-      }
-    };
-
-    // -----------------------------------------------------------------------
-    // 4. APPLICATION STATE & BILINGUAL RENDERING ENGINE
-    // -----------------------------------------------------------------------
     let currentLang = localStorage.getItem('kinetix_lang') || 'en';
     let currentFilter = 'all';
-    let selectedAge = 'primary';
-    let selectedInterest = 'ai-coding';
-    let currentRecommendedTrack = '';
-    let activeModalCourseId = null;
+    let selectedAge = '7-9';
+    let selectedFocus = 'ai-coding';
 
-    function t(key) {
-      return (translations[currentLang] && translations[currentLang][key]) || translations.en[key] || key;
-    }
+    // UI Translation Dictionary (EN & Myanmar)
+    const i18n = {
+      en: {
+        brandTagline: 'AI, Coding & STEM Education',
+        navCourses: 'Courses',
+        navExplorer: 'Roadmap',
+        navShowcase: 'Showcase',
+        navEnroll: 'Enroll',
+        langLabel: 'Language',
+        ctaBook: 'Book Free Consultation',
+        heroBadge: 'Hands-on AI, Coding & Robotics Training for Kids & Teens',
+        heroTitle: 'Empowering Future Innovators in <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-gold-light">AI, Coding & STEM</span>',
+        heroSubtitle: 'From game players to confident creators — students build real games, smart Arduino circuits, and practical Google AI projects through guided, hands-on learning.',
+        heroBtnExplore: 'Explore Courses',
+        heroBtnEnroll: 'Enroll / Free Trial',
+        statAge: 'Age Groups',
+        statHandsOn: 'Hands-on Projects',
+        statWRO: 'Robotics Ready',
+        statAI: 'Safe Guided AI',
+        coursesKicker: 'Programs & Courses',
+        coursesTitle: 'Coding, Robotics & AI Courses for Kids & Teens',
+        coursesSubtitle: 'Choose a pathway matched to your child\'s age and interests. Click any course to view the full syllabus and project outcomes.',
+        explorerKicker: 'Interactive Guide',
+        explorerTitle: 'Personalized Learning Roadmap Finder',
+        explorerSubtitle: 'Select student age group and focus area to see a recommended 3-step Kinetix pathway.',
+        explorerAgeLabel: '1. Select Age Group',
+        explorerFocusLabel: '2. Select Focus Area',
+        showcaseKicker: 'Student Innovation',
+        showcaseTitle: 'Featured Prototypes & Lab Projects',
+        showcaseSubtitle: 'Real-world robotics, computer vision, and eco-friendly AI solutions designed by Kinetix learners.',
+        proj1Title: 'Autonomous Sorting Robot',
+        proj1Desc: 'Built with ultrasonic and color sensors to sort recyclable materials automatically using Arduino & block/C++ logic.',
+        proj2Title: 'Smart Vision Object Detector',
+        proj2Desc: 'Real-time Python and YOLOv8 computer vision prototype recognizing classroom objects and eco-waste items via webcam.',
+        proj3Title: 'Eco-Waste Classifier App',
+        proj3Desc: 'Trained with Teachable Machine to distinguish plastic, paper, and organic waste with interactive voice feedback.',
+        enrollKicker: 'Get Started',
+        enrollTitle: 'Enrollment & Free Consultation',
+        enrollSubtitle: 'Fill in your details below to generate a copyable inquiry receipt you can send directly to Kinetix on Messenger or Viber.',
+        lblParentName: 'Parent / Guardian Name *',
+        lblPhone: 'Phone / Viber Number *',
+        lblStudentName: 'Student Name *',
+        lblStudentAge: 'Student Age *',
+        lblCourse: 'Preferred Course *',
+        lblNotes: 'Notes / Preferred Schedule (Optional)',
+        btnSubmitEnroll: 'Generate Inquiry Receipt',
+        receiptTitle: 'Inquiry Receipt Ready!',
+        btnCopy: 'Copy Receipt',
+        btnCopied: 'Copied!',
+        viewSyllabus: 'View Syllabus',
+        newBadge: 'NEW',
+        closeModal: 'Close',
+        enrollThisCourse: 'Enroll in This Course',
+      },
+      mm: {
+        brandTagline: 'AI, Coding & STEM ပညာရေး',
+        navCourses: 'သင်တန်းများ',
+        navExplorer: 'လမ်းကြောင်းရှာရန်',
+        navShowcase: 'ကျောင်းသားပရောဂျက်များ',
+        navEnroll: 'စာရင်းသွင်းရန်',
+        langLabel: 'ဘာသာစကား',
+        ctaBook: 'အခမဲ့ ဆွေးနွေးမေးမြန်းရန်',
+        heroBadge: 'ကလေးနှင့် လူငယ်များအတွက် လက်တွေ့ AI, Coding နှင့် Robotics သင်တန်းများ',
+        heroTitle: '<span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-gold-light">AI, Coding & STEM</span> ဖြင့် အနာဂတ် ဖန်တီးသူများ မွေးထုတ်ပေးခြင်း',
+        heroSubtitle: 'ဂိမ်းကစားသူအဆင့်မှ ဖန်တီးနိုင်သူ (Creators) အဆင့်သို့ တက်လှမ်းလိုက်ပါ! သင့်သားသမီးများအတွက် အနာဂတ်နည်းပညာ (Coding, Hardware & AI) ကို ပျော်ရွှင်စွာ လက်တွေ့လေ့လာနိုင်မည့် သင်တန်းများ။',
+        heroBtnExplore: 'သင်တန်းများ ကြည့်ရှုရန်',
+        heroBtnEnroll: 'စာရင်းသွင်း / အစမ်းတက်ရန်',
+        statAge: 'အသက်အရွယ်အုပ်စု',
+        statHandsOn: 'လက်တွေ့ ပရောဂျက်များ',
+        statWRO: 'Robotics ပြိုင်ပွဲအတွက်',
+        statAI: 'ဘေးကင်းသော AI လမ်းညွှန်မှု',
+        coursesKicker: 'သင်တန်းအစီအစဉ်များ',
+        coursesTitle: 'ကလေးနှင့် လူငယ်များအတွက် Coding, Robotics နှင့် AI သင်တန်းများ',
+        coursesSubtitle: 'သင့်ကလေး၏ အသက်အရွယ်နှင့် စိတ်ဝင်စားမှုအလိုက် အသင့်တော်ဆုံး သင်တန်းကို ရွေးချယ်ပြီး သင်ရိုးအသေးစိတ်ကို ကြည့်ရှုနိုင်ပါသည်။',
+        explorerKicker: 'လမ်းညွှန်ကိရိယာ',
+        explorerTitle: 'အသက်အရွယ်အလိုက် သင်ကြားရေး လမ်းကြောင်းရှာဖွေရန်',
+        explorerSubtitle: 'ကျောင်းသား၏ အသက်အရွယ်နှင့် စိတ်ဝင်စားသည့် နယ်ပယ်ကို ရွေးချယ်ပြီး အကြံပြုထားသော အဆင့် (၃) ဆင့် လမ်းကြောင်းကို ကြည့်ရှုပါ။',
+        explorerAgeLabel: '၁။ အသက်အရွယ် ရွေးချယ်ပါ',
+        explorerFocusLabel: '၂။ စိတ်ဝင်စားသည့် နယ်ပယ် ရွေးချယ်ပါ',
+        showcaseKicker: 'ကျောင်းသား တီထွင်မှုများ',
+        showcaseTitle: 'ကျောင်းသားများ၏ လက်တွေ့ ပရောဂျက်များ',
+        showcaseSubtitle: 'Kinetix ကျောင်းသားများ ကိုယ်တိုင် ဖန်တီးတည်ဆောက်ထားသည့် စက်ရုပ်၊ Computer Vision နှင့် Eco-AI ပရောဂျက်များ။',
+        proj1Title: 'အလိုအလျောက် အမှိုက်ခွဲခြားသည့် စက်ရုပ်',
+        proj1Desc: 'Ultrasonic နှင့် Color Sensors များသုံးပြီး Arduino ကုဒ်ဖြင့် ပြန်လည်အသုံးပြုနိုင်သော ပစ္စည်းများကို အလိုအလျောက် ခွဲခြားပေးသည့် စက်ရုပ်။',
+        proj2Title: 'Smart Vision ပစ္စည်းခွဲခြား AI',
+        proj2Desc: 'Python နှင့် YOLOv8 နည်းပညာဖြင့် Webcam မှတစ်ဆင့် စာသင်ခန်းပစ္စည်းများနှင့် အမှိုက်များကို တိုက်ရိုက် ခွဲခြားသိရှိနိုင်သည့် AI။',
+        proj3Title: 'ပတ်ဝန်းကျင်ထိန်းသိမ်းရေး AI အက်ပ်',
+        proj3Desc: 'Teachable Machine ကို အသုံးပြု၍ ပလတ်စတစ်၊ စက္ကူနှင့် သဘာဝအမှိုက်များကို ခွဲခြားပြောပြပေးနိုင်သည့် AI ပရောဂျက်။',
+        enrollKicker: 'စတင်လိုက်ပါ',
+        enrollTitle: 'သင်တန်းစာရင်းသွင်းရန်နှင့် အခမဲ့ဆွေးနွေးရန်',
+        enrollSubtitle: 'အောက်ပါအချက်အလက်များကို ဖြည့်သွင်းပြီး Messenger သို့မဟုတ် Viber မှတစ်ဆင့် ပေးပို့နိုင်မည့် စာရင်းသွင်းပြေစာကို ဖန်တီးလိုက်ပါ။',
+        lblParentName: 'မိဘ / အုပ်ထိန်းသူ အမည် *',
+        lblPhone: 'ဖုန်းနံပါတ် / Viber *',
+        lblStudentName: 'ကျောင်းသား အမည် *',
+        lblStudentAge: 'ကျောင်းသား အသက် *',
+        lblCourse: 'တက်ရောက်လိုသော သင်တန်း *',
+        lblNotes: 'မှတ်ချက် / အဆင်ပြေသည့်အချိန် (မထည့်လည်းရပါသည်)',
+        btnSubmitEnroll: 'စာရင်းသွင်း ပြေစာ ထုတ်ယူရန်',
+        receiptTitle: 'စာရင်းသွင်း ပြေစာ အသင့်ဖြစ်ပါပြီ!',
+        btnCopy: 'Copy ကူးယူရန်',
+        btnCopied: 'ကူးယူပြီးပါပြီ!',
+        viewSyllabus: 'သင်ရိုးအသေးစိတ် ကြည့်ရန်',
+        newBadge: 'အသစ်',
+        closeModal: 'ပိတ်ရန်',
+        enrollThisCourse: 'ဒီသင်တန်းကို စာရင်းသွင်းမည်',
+      },
+    };
+
+    // Complete Course Catalog (4 Featured Kids & Teens + Original STEM/AI + Hidden IGCSE 9-1)
+    const courses = [
+      {
+        id: 'scratch-kids',
+        emoji: '🎮',
+        image: '13590.jpg',
+        imageAlt: 'Scratch for Kids (7-9 YRS)',
+        isNew: true,
+        tags: ['kids-teens', 'ai-coding'],
+        selectValue: 'Scratch for Kids (Ages 7–9)',
+        en: {
+          title: 'Scratch for Kids',
+          age: 'Ages 7 – 9 Years',
+          summary: 'Fun block-based coding where kids drag & drop colorful blocks to build their own games, animations, and interactive stories.',
+          highlights: [
+            'What is Scratch? Create games, animations & stories using colorful Drag & Drop block code.',
+            'Hands-on Mini Games: Build and practice fun playable mini games.',
+            'Cool Features & Final Project: Combine creative features and present a personal final game.',
+          ],
+        },
+        mm: {
+          title: 'Scratch for Kids',
+          age: 'အသက် (၇ နှစ်မှ ၉ နှစ်အတွင်း)',
+          summary: 'ကုဒ်စာကြောင်းရှည်တွေ ရေးစရာမလိုဘဲ ရောင်စုံ Block Code များကို Drag & Drop လုပ်ကာ Game, Animation နှင့် Story များ ဖန်တီးခြင်း။',
+          highlights: [
+            'What is Scratch? ရောင်စုံ Block Code များဖြင့် Game, Animation နှင့် Story များ ဖန်တီးခြင်း။',
+            'Hands-on Mini Games: ပျော်စရာ Mini Game များကို ကိုယ်တိုင် ဖန်တီးလေ့ကျင့်ခြင်း။',
+            'Cool Features & Final Project: Features များ ပေါင်းစပ်ပြီး ကိုယ်ပိုင် Final Project ဖန်တီးတင်ပြခြင်း။',
+          ],
+        },
+      },
+      {
+        id: 'pictoblox-arduino',
+        emoji: '🤖',
+        image: '13589.jpg',
+        imageAlt: 'PictoBlox Coding & Arduino (12+ YRS)',
+        isNew: true,
+        tags: ['kids-teens', 'stem-robotics', 'ai-coding'],
+        selectValue: 'PictoBlox Coding & Arduino (Ages 12+)',
+        en: {
+          title: 'PictoBlox Coding & Arduino',
+          age: 'Ages 12 Years and Above',
+          summary: 'Level up from player to creator by building games and controlling real Arduino electronics, sensors, and circuits.',
+          highlights: [
+            'Block-based Game & Hardware Coding with PictoBlox and Arduino basics.',
+            'Sensors & Circuits Control: Program ultrasonic, LED, and smart sensors.',
+            'Final Project: Build and present a custom game or Smart Arduino Project.',
+          ],
+        },
+        mm: {
+          title: 'PictoBlox Coding & Arduino',
+          age: 'အသက် (၁၂ နှစ်နှင့်အထက်)',
+          summary: 'Game တွေ ဖန်တီးရင်း လက်တွေ့ Hardware / Electronics ပရောဂျက်တွေ တည်ဆောက်ကာ Sensors နှင့် Circuit များကို Code ဖြင့် ထိန်းချုပ်လေ့လာခြင်း။',
+          highlights: [
+            'PictoBlox ဖြင့် Game များ ဖန်တီးခြင်းနှင့် Arduino Electronics အခြေခံများကို လက်တွေ့လေ့လာခြင်း။',
+            'Sensors & Circuits Control: အာရုံခံကိရိယာများ (Sensors) နှင့် Circuit များကို Code ဖြင့် ထိန်းချုပ်စမ်းသပ်ခြင်း။',
+            'Final Project: ကိုယ်ပိုင် Game သို့မဟုတ် Smart Arduino Project တစ်ခုကို ဖန်တီးတင်ပြခြင်း။',
+          ],
+        },
+      },
+      {
+        id: 'creative-google-ai',
+        emoji: '🌟',
+        image: '13592.jpg',
+        imageAlt: 'Creative Kids with Google AI (9-12 YRS)',
+        isNew: true,
+        tags: ['kids-teens', 'ai-coding'],
+        selectValue: 'Creative Kids with Google AI (Ages 9–12)',
+        en: {
+          title: 'Creative Kids with Google AI',
+          age: 'Ages 9 – 12 Years',
+          summary: 'Explore Google AI through drawing, reading, music, and guided storytelling in a safe, creative environment.',
+          highlights: [
+            'Draw & Recognize with AI using Google Quick, Draw! & Teachable Machine.',
+            'English Reading & Pronunciation practice with Google Read Along.',
+            'Custom Mini AI: Build an image or sound classifier project.',
+            'Music & Art Creation with Blob Opera and creative tools.',
+            'Guided Story Creation with Gemini (teacher/parent supervised).',
+          ],
+        },
+        mm: {
+          title: 'Creative Kids with Google AI (AI Explorers)',
+          age: 'အသက် (၉ နှစ်မှ ၁၂ နှစ်အတွင်း)',
+          summary: 'ပုံဆွဲ၊ သီချင်းဆို၊ ပုံပြင်ဖန်တီးရင်း Google AI နည်းပညာကို ဘေးကင်းပျော်ရွှင်စွာ စူးစမ်းလေ့လာကြမည်။',
+          highlights: [
+            'Google Quick, Draw! နှင့် Teachable Machine တို့ဖြင့် ပုံဆွဲပြီး AI ဘယ်လို မှတ်မိလဲ လေ့လာခြင်း။',
+            'Google Read Along ဖြင့် အင်္ဂလိပ်စာ ဖတ်ရှုခြင်းနှင့် အသံထွက် လေ့ကျင့်ခြင်း။',
+            'Custom Mini AI: ကိုယ်ပိုင် ပုံ သို့မဟုတ် အသံ ခွဲခြားနိုင်သော AI ပရောဂျက် ဖန်တီးခြင်း။',
+            'Blob Opera စသည်တို့ဖြင့် ဂီတနှင့် အနုပညာ ဖန်တီးခြင်း။',
+            'Gemini (ဆရာကြီးကြပ်မှုဖြင့်) ကို အသုံးပြုပြီး ပုံပြင်တိုများ စိတ်ကူးပုံဖော်ခြင်း။',
+          ],
+        },
+      },
+      {
+        id: 'smart-study-ai',
+        emoji: '🧠',
+        image: '13593.jpg',
+        imageAlt: 'Smart Study with Google AI (12+ YRS)',
+        isNew: true,
+        tags: ['kids-teens', 'ai-coding', 'science-english'],
+        selectValue: 'Smart Study with Google AI (Ages 12+)',
+        en: {
+          title: 'Smart Study with Google AI',
+          age: 'Ages 12 Years and Above',
+          summary: 'Master prompt engineering, smart research with Google Lens, eco-AI projects, and critical fact-checking skills.',
+          highlights: [
+            'Prompt Engineering Basics: Ask clear, accurate questions to get better AI answers.',
+            'Smart Learning with Google Lens for textbook problems, plants & science.',
+            'Eco-Friendly AI Project: Waste-sorting classifier using Teachable Machine.',
+            'Fact-Checking Skills: Verify AI outputs reliably using Google Search.',
+          ],
+        },
+        mm: {
+          title: 'Smart Study with Google AI',
+          age: 'အသက် (၁၂ နှစ်နှင့်အထက်)',
+          summary: 'စာကျက်ခြင်းနှင့် သုတေသနလုပ်ငန်းများအတွက် AI ကို ထိရောက်မှန်ကန်စွာ အသုံးချနည်းများကို လေ့လာခြင်း။',
+          highlights: [
+            'Prompt Engineering Basics: AI ကို မေးခွန်းကောင်းကောင်း၊ တိကျရှင်းလင်းစွာ မေးမြန်းနည်း အခြေခံများ။',
+            'Google Lens ဖြင့် စာအုပ်ထဲမှ ပုစ္ဆာများ၊ အပင်နှင့် တိရစ္ဆာန်များကို ရှာဖွေလေ့လာခြင်း။',
+            'Eco-Friendly AI Project: Teachable Machine ဖြင့် အမှိုက်ခွဲခြားခြင်း AI ပရောဂျက် ဖန်တီးခြင်း။',
+            'Fact-Checking Skills: AI ပြောသမျှ အမှန်ဟုတ်/မဟုတ် Google Search ဖြင့် ပြန်လည်စိစစ်ခြင်း။',
+          ],
+        },
+      },
+      {
+        id: 'python-yolov8',
+        emoji: '🐍',
+        image: '',
+        imageAlt: 'Python & YOLOv8 Computer Vision',
+        isNew: false,
+        tags: ['ai-coding'],
+        selectValue: 'Python & YOLOv8 AI Lab',
+        en: {
+          title: 'Python & YOLOv8 AI Lab',
+          age: 'Ages 13 – 16+ Years',
+          summary: 'Dive into real-world Python programming and build computer vision prototypes using YOLOv8 object detection.',
+          highlights: [
+            'Python fundamentals: loops, functions, data structures & debugging.',
+            'Computer Vision basics with OpenCV & webcam pipelines.',
+            'Train & test custom YOLOv8 object detection models.',
+          ],
+        },
+        mm: {
+          title: 'Python & YOLOv8 AI Lab',
+          age: 'အသက် (၁၃ – ၁၆+ နှစ်)',
+          summary: 'လက်တွေ့ Python ပရိုဂရမ်မင်းနှင့် YOLOv8 Computer Vision နည်းပညာဖြင့် AI ပရောဂျက်များ တည်ဆောက်ခြင်း။',
+          highlights: [
+            'Python အခြေခံ: loops, functions, data structures နှင့် debugging။',
+            'OpenCV နှင့် Webcam သုံး Computer Vision အခြေခံများ။',
+            'ကိုယ်ပိုင် YOLOv8 object detection AI မော်ဒယ်များ လေ့ကျင့်စမ်းသပ်ခြင်း။',
+          ],
+        },
+      },
+      {
+        id: 'wro-robotics',
+        emoji: '⚙️',
+        image: '',
+        imageAlt: 'WRO Robotics & Engineering',
+        isNew: false,
+        tags: ['stem-robotics'],
+        selectValue: 'WRO Robotics & Engineering',
+        en: {
+          title: 'WRO Robotics & Engineering',
+          age: 'Ages 10 – 16 Years',
+          summary: 'Competition-focused robotics engineering covering mechanical design, PID control, and teamwork for World Robot Olympiad.',
+          highlights: [
+            'Mechanical chassis design, gearing & structural stability.',
+            'Autonomous navigation with color, ultrasonic & gyro sensors.',
+            'WRO challenge strategy, rapid prototyping & presentation skills.',
+          ],
+        },
+        mm: {
+          title: 'WRO Robotics & Engineering',
+          age: 'အသက် (၁၀ – ၁၆ နှစ်)',
+          summary: 'World Robot Olympiad (WRO) ပြိုင်ပွဲအဆင့်မီ စက်ရုပ်တည်ဆောက်ခြင်း၊ Sensor ထိန်းချုပ်ခြင်းနှင့် အသင်းအဖွဲ့လိုက် ဖြေရှင်းနည်းများ။',
+          highlights: [
+            'စက်ရုပ် ကိုယ်ထည်ဒီဇိုင်းနှင့် စက်မှုအင်ဂျင်နီယာ အခြေခံများ။',
+            'Color, Ultrasonic & Gyro Sensor များဖြင့် အလိုအလျောက် မောင်းနှင်ခြင်း။',
+            'WRO ပြိုင်ပွဲနည်းဗျူဟာနှင့် ပရောဂျက် တင်ပြခြင်း စွမ်းရည်များ။',
+          ],
+        },
+      },
+      // Hidden IGCSE (9-1) Courses (Preserved — toggle SHOW_IGCSE = true to display)
+      {
+        id: 'igcse-cs-ict',
+        emoji: '💻',
+        image: '',
+        imageAlt: 'IGCSE (9-1) Computer Science & ICT',
+        isNew: false,
+        isIgcse: true,
+        tags: ['igcse'],
+        selectValue: 'IGCSE (9–1) Computer Science / ICT',
+        en: {
+          title: 'IGCSE (9–1) Computer Science & ICT',
+          age: 'Ages 14 – 16 Years',
+          summary: 'Complete Edexcel IGCSE (9–1) exam preparation for Computer Science, ICT, Math B, Physics, Chemistry, English B, Business & Accounting.',
+          highlights: [
+            'Structured syllabus mastery aligned to Pearson Edexcel (9–1).',
+            'Past paper workshops, exam technique & timed mock assessments.',
+            'Practical coding & ICT database/spreadsheet lab sessions.',
+          ],
+        },
+        mm: {
+          title: 'IGCSE (9–1) Computer Science & ICT',
+          age: 'အသက် (၁၄ – ၁၆ နှစ်)',
+          summary: 'Edexcel IGCSE (9–1) Computer Science, ICT, Math B, Physics, Chemistry, English B, Business နှင့် Accounting စာမေးပွဲပြင်ဆင်မှု။',
+          highlights: [
+            'Pearson Edexcel (9–1) သင်ရိုးအတိုင်း စနစ်တကျ သင်ကြားမှု။',
+            'Past Paper လေ့ကျင့်ခန်းများနှင့် စာမေးပွဲဖြေဆိုနည်းဗျူဟာများ။',
+            'လက်တွေ့ Coding နှင့် ICT Lab အတန်းချိန်များ။',
+          ],
+        },
+      },
+    ];
+
+    const filterDefs = [
+      { id: 'all', en: 'All Courses', mm: 'သင်တန်းအားလုံး' },
+      { id: 'kids-teens', en: 'Kids & Teens (New)', mm: 'ကလေးနှင့် လူငယ် (အသစ်)' },
+      { id: 'ai-coding', en: 'AI & Coding', mm: 'AI နှင့် Coding' },
+      { id: 'stem-robotics', en: 'STEM & Robotics', mm: 'STEM နှင့် Robotics' },
+      { id: 'science-english', en: 'Smart Study', mm: 'စမတ်ကျကျ လေ့လာခြင်း' },
+      { id: 'igcse', en: 'IGCSE (9–1)', mm: 'IGCSE (9–1)', igcseOnly: true },
+    ];
+
+    const ageDefs = [
+      { id: '7-9', en: 'Ages 7–9', mm: 'အသက် ၇–၉' },
+      { id: '9-12', en: 'Ages 9–12', mm: 'အသက် ၉–၁၂' },
+      { id: '12-14', en: 'Ages 12–14', mm: 'အသက် ၁၂–၁၄' },
+      { id: '14-16', en: 'Ages 14–16 (IGCSE)', mm: 'အသက် ၁၄–၁၆ (IGCSE)', igcseOnly: true },
+    ];
+
+    const focusDefs = [
+      { id: 'ai-coding', en: 'AI & Coding', mm: 'AI & Coding' },
+      { id: 'robotics', en: 'Robotics & Hardware', mm: 'Robotics & Hardware' },
+      { id: 'study', en: 'Smart Study & Skills', mm: 'Smart Study' },
+      { id: 'igcse', en: 'IGCSE (9–1)', mm: 'IGCSE (9–1)', igcseOnly: true },
+    ];
 
     function setLanguage(lang) {
-      currentLang = lang === 'my' ? 'my' : 'en';
-      localStorage.setItem('kinetix_lang', currentLang);
-      document.documentElement.lang = currentLang;
+      currentLang = lang;
+      localStorage.setItem('kinetix_lang', lang);
 
-      // Update Desktop Toggle Button Styles
-      const btnEn = document.getElementById('lang-btn-en');
-      const btnMy = document.getElementById('lang-btn-my');
-      if (currentLang === 'en') {
-        btnEn.className = 'lang-toggle-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer bg-emerald-500 text-white shadow-sm';
-        btnMy.className = 'lang-toggle-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer text-slate-300 hover:text-white';
-      } else {
-        btnMy.className = 'lang-toggle-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer bg-emerald-500 text-white shadow-sm';
-        btnEn.className = 'lang-toggle-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer text-slate-300 hover:text-white';
-      }
+      // Update body class for Myanmar typography
+      document.body.classList.toggle('lang-mm', lang === 'mm');
+      document.documentElement.lang = lang === 'mm' ? 'my' : 'en';
 
-      // Update Mobile Drawer Toggle Button Styles
-      document.querySelectorAll('.mobile-lang-btn-en').forEach(b => {
-        b.className = currentLang === 'en'
-          ? 'mobile-lang-btn-en px-3 py-1 rounded-md text-xs font-bold bg-emerald-500 text-white'
-          : 'mobile-lang-btn-en px-3 py-1 rounded-md text-xs font-bold text-slate-300';
-      });
-      document.querySelectorAll('.mobile-lang-btn-my').forEach(b => {
-        b.className = currentLang === 'my'
-          ? 'mobile-lang-btn-my px-3 py-1 rounded-md text-xs font-bold bg-emerald-500 text-white'
-          : 'mobile-lang-btn-my px-3 py-1 rounded-md text-xs font-bold text-slate-300';
-      });
+      // Update toggle button styles
+      const activeClasses = ['bg-emerald-500', 'text-navy'];
+      const inactiveClasses = ['text-slate-300', 'hover:text-white'];
 
-      // Translate all static [data-i18n] elements
-      document.querySelectorAll('[data-i18n]').forEach(el => {
+      const setBtnState = (el, isActive) => {
+        if (!el) return;
+        if (isActive) {
+          el.classList.add(...activeClasses);
+          el.classList.remove(...inactiveClasses);
+        } else {
+          el.classList.remove(...activeClasses);
+          el.classList.add(...inactiveClasses);
+        }
+      };
+
+      setBtnState(document.getElementById('btnLangEN'), lang === 'en');
+      setBtnState(document.getElementById('btnLangMM'), lang === 'mm');
+      setBtnState(document.getElementById('btnMobileLangEN'), lang === 'en');
+      setBtnState(document.getElementById('btnMobileLangMM'), lang === 'mm');
+
+      // Translate static elements
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
-        if (translations[currentLang][key]) {
-          el.textContent = translations[currentLang][key];
+        if (i18n[lang] && i18n[lang][key]) {
+          el.innerHTML = i18n[lang][key];
         }
       });
 
-      // Translate form placeholders
-      document.getElementById('student-name').placeholder = t('placeholderStudentName');
-      document.getElementById('student-age').placeholder = t('placeholderStudentAge');
-      document.getElementById('parent-contact').placeholder = t('placeholderParentContact');
-      document.getElementById('inquiry-message').placeholder = t('placeholderMessage');
-
-      // Re-render dynamic components in active language
-      renderCourses(currentFilter);
-      updateRoadmapDisplay();
-      if (activeModalCourseId && !document.getElementById('course-modal').classList.contains('hidden')) {
-        openCourseDetails(activeModalCourseId);
-      }
+      // Re-render dynamic UI
+      renderFilters();
+      renderCourses();
+      renderExplorerControls();
+      renderRoadmap();
+      renderCourseDropdown();
     }
 
-    // -----------------------------------------------------------------------
-    // 5. RENDER COURSES & FILTERING
-    // -----------------------------------------------------------------------
-    const coursesGrid = document.getElementById('courses-grid');
-
-    function renderCourses(filter = 'all') {
-      currentFilter = filter;
-      const filtered = filter === 'all'
-        ? coursesData
-        : coursesData.filter(course => course.category === filter);
-
-      coursesGrid.innerHTML = filtered.map(course => {
-        const localized = course[currentLang];
-        return `
-          <article class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="px-3 py-1 rounded-full text-xs font-bold ${course.badgeColor}">
-                  ${localized.categoryLabel}
-                </span>
-                <span class="text-xs font-medium text-slate-500">
-                  ${localized.ageShort}
-                </span>
-              </div>
-
-              <h3 class="font-display font-bold text-xl text-navy-900 mb-2.5 leading-snug">
-                ${localized.title}
-              </h3>
-
-              <p class="text-slate-600 text-sm leading-relaxed mb-5">
-                ${localized.summary}
-              </p>
-
-              <div class="space-y-2 mb-6">
-                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">${t('keyModulesLabel')}</p>
-                <ul class="space-y-1.5">
-                  ${localized.topics.map(topic => `
-                    <li class="flex items-start gap-2 text-sm text-slate-700">
-                      <svg class="w-4 h-4 text-emerald-500 shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                      <span>${topic}</span>
-                    </li>
-                  `).join('')}
-                </ul>
-              </div>
-            </div>
-
-            <div class="pt-4 border-t border-slate-100">
-              <button
-                type="button"
-                onclick="openCourseDetails('${course.id}')"
-                class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>${t('viewSyllabusBtn')}</span>
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-          </article>
-        `;
-      }).join('');
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const openIcon = document.getElementById('menuIconOpen');
+      const closeIcon = document.getElementById('menuIconClose');
+      const isHidden = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !isHidden);
+      openIcon.classList.toggle('hidden', isHidden);
+      closeIcon.classList.toggle('hidden', !isHidden);
     }
 
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach(b => {
-          b.classList.remove('bg-navy-900', 'text-white', 'shadow-md');
-          b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
-        });
-        btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
-        btn.classList.add('bg-navy-900', 'text-white', 'shadow-md');
-        renderCourses(btn.dataset.filter);
+    function renderFilters() {
+      const container = document.getElementById('filterTabs');
+      const visibleFilters = filterDefs.filter((f) => SHOW_IGCSE || !f.igcseOnly);
+      container.innerHTML = visibleFilters
+        .map((f) => {
+          const isActive = currentFilter === f.id;
+          return `
+            <button onclick="setFilter('${f.id}')"
+              class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition border ${
+                isActive
+                  ? 'bg-emerald-500 text-navy border-emerald-400 shadow-lg shadow-emerald-500/20'
+                  : 'bg-slate-900/80 text-slate-300 border-slate-700 hover:border-emerald-500/50 hover:text-white'
+              }">
+              ${f[currentLang]}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function setFilter(filterId) {
+      currentFilter = filterId;
+      renderFilters();
+      renderCourses();
+    }
+
+    function buildPosterFallback(emoji, altText) {
+      return `
+        <div class="w-full h-full poster-fallback flex flex-col items-center justify-center p-4 text-center">
+          <span class="text-5xl mb-2">${emoji}</span>
+          <span class="text-xs font-semibold text-emerald-300/90">${altText}</span>
+        </div>
+      `;
+    }
+
+    function renderCourses() {
+      const grid = document.getElementById('coursesGrid');
+      const visibleCourses = courses.filter((c) => {
+        if (c.isIgcse && !SHOW_IGCSE) return false;
+        if (currentFilter === 'all') return true;
+        return c.tags.includes(currentFilter);
       });
-    });
 
-    // -----------------------------------------------------------------------
-    // 6. INTERACTIVE ROADMAP DISPLAY
-    // -----------------------------------------------------------------------
-    function updateRoadmapDisplay() {
-      const key = `${selectedAge}-${selectedInterest}`;
-      const item = roadmapMatrix[key];
-      const localized = item[currentLang];
-      currentRecommendedTrack = item.programValue;
+      grid.innerHTML = visibleCourses
+        .map((c) => {
+          const t = c[currentLang];
+          const mediaHtml = c.image
+            ? `<img src="${c.image}" alt="${c.imageAlt}" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
+                 onerror="this.parentElement.innerHTML=\`${buildPosterFallback(c.emoji, c.imageAlt).replace(/"/g, '&quot;')}\`" />`
+            : buildPosterFallback(c.emoji, t.title);
 
-      const outputEl = document.getElementById('roadmap-output');
-      outputEl.innerHTML = `
-        <div class="space-y-5">
-          <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">
-            ${localized.badge}
-          </span>
-          <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight">
-            ${localized.title}
-          </h3>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            ${localized.description}
-          </p>
-
-          <div class="pt-3 space-y-3">
-            <p class="text-xs font-bold uppercase tracking-wider text-gold-400">${t('milestonesLabel')}</p>
-            <div class="space-y-2.5">
-              ${localized.milestones.map((m, idx) => `
-                <div class="flex items-start gap-3 p-3 rounded-xl bg-navy-900 border border-slate-800">
-                  <span class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
-                    0${idx + 1}
-                  </span>
-                  <span class="text-sm text-slate-200">${m}</span>
+          return `
+            <article class="glass-card rounded-2xl overflow-hidden flex flex-col border border-slate-700/70 hover:border-emerald-500/50 transition group shadow-xl">
+              <div class="relative h-60 sm:h-64 bg-slate-900 overflow-hidden">
+                ${mediaHtml}
+                <div class="absolute top-3 left-3 flex items-center gap-2">
+                  ${c.isNew ? `<span class="px-2.5 py-1 text-[10px] font-extrabold rounded-full bg-gold text-navy shadow">${i18n[currentLang].newBadge}</span>` : ''}
                 </div>
-              `).join('')}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    document.querySelectorAll('.age-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.age-btn').forEach(b => {
-          b.classList.remove('bg-emerald-500/15', 'border-emerald-400', 'text-white');
-          b.classList.add('bg-navy-900/80', 'border-slate-700', 'text-slate-300');
-        });
-        btn.classList.remove('bg-navy-900/80', 'border-slate-700', 'text-slate-300');
-        btn.classList.add('bg-emerald-500/15', 'border-emerald-400', 'text-white');
-        selectedAge = btn.dataset.age;
-        updateRoadmapDisplay();
-      });
-    });
-
-    document.querySelectorAll('.interest-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.interest-btn').forEach(b => {
-          b.classList.remove('bg-gold-500/15', 'border-gold-400', 'text-white');
-          b.classList.add('bg-navy-900/80', 'border-slate-700', 'text-slate-300');
-        });
-        btn.classList.remove('bg-navy-900/80', 'border-slate-700', 'text-slate-300');
-        btn.classList.add('bg-gold-500/15', 'border-gold-400', 'text-white');
-        selectedInterest = btn.dataset.interest;
-        updateRoadmapDisplay();
-      });
-    });
-
-    function enrollFromRoadmap() {
-      openBookingModal(currentRecommendedTrack);
-    }
-
-    // -----------------------------------------------------------------------
-    // 7. COURSE DETAILS MODAL & BOOKING SCROLL
-    // -----------------------------------------------------------------------
-    const courseModal = document.getElementById('course-modal');
-    const modalBadge = document.getElementById('modal-badge');
-    const modalTitle = document.getElementById('modal-title');
-    const modalBody = document.getElementById('modal-body');
-    const modalEnrollBtn = document.getElementById('modal-enroll-btn');
-
-    function openCourseDetails(courseId) {
-      const course = coursesData.find(c => c.id === courseId);
-      if (!course) return;
-      activeModalCourseId = courseId;
-
-      const localized = course[currentLang];
-      modalBadge.textContent = `${localized.categoryLabel} • ${localized.ageTag}`;
-      modalTitle.textContent = localized.title;
-      modalBody.innerHTML = `
-        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
-          ${localized.summary}
-        </p>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">${t('modalScheduleLabel')}</p>
-            <p class="text-sm font-semibold text-navy-900">${localized.duration}</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-            <p class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">${t('modalTargetLabel')}</p>
-            <p class="text-sm font-semibold text-navy-900">${localized.ageTag}</p>
-          </div>
-        </div>
-
-        <div>
-          <h4 class="font-display font-bold text-navy-900 text-sm uppercase tracking-wider mb-3">${t('modalSyllabusLabel')}</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            ${localized.topics.map(topic => `
-              <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-sm text-slate-800">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0 mt-2"></span>
-                <span>${topic}</span>
+                <span class="absolute bottom-3 right-3 px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-navy/85 text-emerald-300 border border-emerald-500/30 backdrop-blur">
+                  ${t.age}
+                </span>
               </div>
-            `).join('')}
-          </div>
-        </div>
 
-        <div class="p-4 rounded-2xl bg-gold-50 border border-gold-200">
-          <p class="text-xs font-bold uppercase tracking-wider text-gold-700 mb-1">${t('modalOutcomeLabel')}</p>
-          <p class="text-sm text-slate-800 leading-relaxed">${localized.outcomes}</p>
+              <div class="p-5 sm:p-6 flex flex-col flex-1">
+                <h3 class="text-lg sm:text-xl font-bold text-white mb-2 flex items-center gap-2">
+                  <span>${c.emoji}</span>
+                  <span>${t.title}</span>
+                </h3>
+                <p class="text-sm text-slate-300 mb-5 flex-1">
+                  ${t.summary}
+                </p>
+                <div class="flex items-center gap-3 pt-4 border-t border-slate-700/70">
+                  <button onclick="openSyllabusModal('${c.id}')" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-navy font-bold text-sm border border-emerald-500/40 transition">
+                    ${i18n[currentLang].viewSyllabus}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function openSyllabusModal(courseId) {
+      const c = courses.find((item) => item.id === courseId);
+      if (!c) return;
+      const t = c[currentLang];
+      const modal = document.getElementById('syllabusModal');
+      const content = document.getElementById('modalContent');
+
+      const mediaHtml = c.image
+        ? `<img src="${c.image}" alt="${c.imageAlt}" class="w-full h-64 sm:h-72 object-cover object-top"
+             onerror="this.parentElement.innerHTML=\`${buildPosterFallback(c.emoji, c.imageAlt).replace(/"/g, '&quot;')}\`" />`
+        : buildPosterFallback(c.emoji, t.title);
+
+      content.innerHTML = `
+        <div class="relative bg-slate-950 rounded-t-3xl overflow-hidden">
+          ${mediaHtml}
+          <button onclick="closeSyllabusModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-navy/90 text-white hover:text-emerald-400 border border-slate-600 flex items-center justify-center font-bold">
+            ✕
+          </button>
+        </div>
+        <div class="p-6 sm:p-8">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            ${c.isNew ? `<span class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-gold text-navy">${i18n[currentLang].newBadge}</span>` : ''}
+            <span class="px-3 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">${t.age}</span>
+          </div>
+          <h3 class="text-2xl font-extrabold text-white mb-3">${c.emoji} ${t.title}</h3>
+          <p class="text-slate-300 text-sm sm:text-base mb-5">${t.summary}</p>
+          <ul class="space-y-3 mb-7">
+            ${t.highlights
+              .map(
+                (h) => `
+                <li class="flex items-start gap-2.5 text-sm text-slate-200">
+                  <span class="text-emerald-400 font-bold mt-0.5">✓</span>
+                  <span>${h}</span>
+                </li>`
+              )
+              .join('')}
+          </ul>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button onclick="enrollFromModal('${c.selectValue}')" class="flex-1 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy font-bold text-sm transition">
+              ${i18n[currentLang].enrollThisCourse}
+            </button>
+            <button onclick="closeSyllabusModal()" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition">
+              ${i18n[currentLang].closeModal}
+            </button>
+          </div>
         </div>
       `;
 
-      modalEnrollBtn.onclick = () => {
-        closeCourseModal();
-        openBookingModal(course.en.title);
-      };
-
-      courseModal.classList.remove('hidden');
-      courseModal.classList.add('flex');
+      modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
 
-    function closeCourseModal() {
-      activeModalCourseId = null;
-      courseModal.classList.add('hidden');
-      courseModal.classList.remove('flex');
+    function closeSyllabusModal() {
+      document.getElementById('syllabusModal').classList.add('hidden');
       document.body.style.overflow = '';
     }
 
-    courseModal.addEventListener('click', (e) => {
-      if (e.target === courseModal) closeCourseModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !courseModal.classList.contains('hidden')) {
-        closeCourseModal();
-      }
-    });
-
-    function openBookingModal(programName) {
-      const selectEl = document.getElementById('program-select');
-      if (selectEl && programName) {
-        for (let i = 0; i < selectEl.options.length; i++) {
-          if (selectEl.options[i].value.toLowerCase().includes(programName.toLowerCase().slice(0, 12))) {
-            selectEl.selectedIndex = i;
-            break;
-          }
-        }
-      }
-
-      const mobileMenu = document.getElementById('mobile-menu');
-      if (!mobileMenu.classList.contains('hidden')) {
-        toggleMobileMenu();
-      }
-
-      resetEnrollmentForm();
-
-      const enrollSection = document.getElementById('enroll');
-      enrollSection.scrollIntoView({ behavior: 'smooth' });
-      setTimeout(() => {
-        document.getElementById('student-name').focus();
-      }, 600);
+    function handleModalBackdropClick(e) {
+      if (e.target.id === 'syllabusModal') closeSyllabusModal();
     }
 
-    // -----------------------------------------------------------------------
-    // 8. MOBILE NAVIGATION MENU
-    // -----------------------------------------------------------------------
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const iconOpen = document.getElementById('menu-icon-open');
-    const iconClose = document.getElementById('menu-icon-close');
-
-    function toggleMobileMenu() {
-      const isHidden = mobileMenu.classList.contains('hidden');
-      mobileMenu.classList.toggle('hidden');
-      iconOpen.classList.toggle('hidden', !isHidden);
-      iconClose.classList.toggle('hidden', isHidden);
-      mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+    function enrollFromModal(selectValue) {
+      closeSyllabusModal();
+      const select = document.getElementById('courseSelect');
+      if (select) select.value = selectValue;
+      document.getElementById('enroll').scrollIntoView({ behavior: 'smooth' });
     }
 
-    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
-    document.querySelectorAll('.mobile-link').forEach(link => {
-      link.addEventListener('click', () => {
-        if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
-      });
-    });
+    function renderExplorerControls() {
+      const ageBox = document.getElementById('explorerAgeBtns');
+      const focusBox = document.getElementById('explorerFocusBtns');
 
-    // -----------------------------------------------------------------------
-    // 9. ENROLLMENT FORM & CONFIRMATION SUMMARY
-    // -----------------------------------------------------------------------
-    const enrollmentForm = document.getElementById('enrollment-form');
-    const confirmationCard = document.getElementById('confirmation-card');
-    const confirmationDetails = document.getElementById('confirmation-details');
-    let lastSummaryPlainText = '';
+      ageBox.innerHTML = ageDefs
+        .filter((a) => SHOW_IGCSE || !a.igcseOnly)
+        .map(
+          (a) => `
+          <button onclick="selectExplorerAge('${a.id}')"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition ${
+              selectedAge === a.id
+                ? 'bg-emerald-500 text-navy border-emerald-400'
+                : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-emerald-500/40'
+            }">
+            ${a[currentLang]}
+          </button>`
+        )
+        .join('');
 
-    enrollmentForm.addEventListener('submit', (e) => {
+      focusBox.innerHTML = focusDefs
+        .filter((f) => SHOW_IGCSE || !f.igcseOnly)
+        .map(
+          (f) => `
+          <button onclick="selectExplorerFocus('${f.id}')"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition ${
+              selectedFocus === f.id
+                ? 'bg-gold text-navy border-gold-light'
+                : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-gold/40'
+            }">
+            ${f[currentLang]}
+          </button>`
+        )
+        .join('');
+    }
+
+    function selectExplorerAge(id) {
+      selectedAge = id;
+      renderExplorerControls();
+      renderRoadmap();
+    }
+
+    function selectExplorerFocus(id) {
+      selectedFocus = id;
+      renderExplorerControls();
+      renderRoadmap();
+    }
+
+    function renderRoadmap() {
+      const out = document.getElementById('roadmapResult');
+      const isMM = currentLang === 'mm';
+
+      let steps = [];
+      if (selectedAge === '7-9') {
+        steps = [
+          {
+            step: isMM ? 'အဆင့် ၁' : 'Step 1',
+            title: 'Scratch for Kids',
+            desc: isMM ? 'Block Code ဖြင့် ဂိမ်းနှင့် Animation အခြေခံများကို ပျော်ရွှင်စွာ လေ့လာပါ။' : 'Learn logic & creativity with colorful drag-and-drop games.',
+          },
+          {
+            step: isMM ? 'အဆင့် ၂' : 'Step 2',
+            title: 'Creative Kids with Google AI',
+            desc: isMM ? 'ပုံဆွဲ၊ သီချင်းဆိုရင်း AI နည်းပညာကို စူးစမ်းလေ့လာပါ။' : 'Explore drawing, reading, music & safe AI storytelling.',
+          },
+          {
+            step: isMM ? 'အဆင့် ၃' : 'Step 3',
+            title: isMM ? 'ကိုယ်ပိုင် Mini Project' : 'Showcase Mini Project',
+            desc: isMM ? 'ကိုယ်ပိုင်ဂိမ်း သို့မဟုတ် ပုံပြင်ကို မိဘများရှေ့ တင်ပြပါ။' : 'Present your very first interactive game or AI story.',
+          },
+        ];
+      } else if (selectedAge === '9-12') {
+        steps = [
+          {
+            step: isMM ? 'အဆင့် ၁' : 'Step 1',
+            title: 'Creative Kids with Google AI',
+            desc: isMM ? 'Quick Draw, Read Along နှင့် Teachable Machine ဖြင့် AI အခြေခံ လေ့လာပါ။' : 'Build custom mini image/sound AI classifiers safely.',
+          },
+          {
+            step: isMM ? 'အဆင့် ၂' : 'Step 2',
+            title: 'PictoBlox Coding & Arduino',
+            desc: isMM ? 'Sensors နှင့် Electronics အခြေခံများကို စတင်ထိတွေ့ပါ။' : 'Start controlling real circuits & sensors with blocks.',
+          },
+          {
+            step: isMM ? 'အဆင့် ၃' : 'Step 3',
+            title: 'WRO Robotics Prep',
+            desc: isMM ? 'အသင်းအဖွဲ့လိုက် စက်ရုပ်တည်ဆောက်မှု စွမ်းရည်ကို မြှင့်တင်ပါ။' : 'Apply coding logic to team-based robotics challenges.',
+          },
+        ];
+      } else {
+        steps = [
+          {
+            step: isMM ? 'အဆင့် ၁' : 'Step 1',
+            title: selectedFocus === 'robotics' ? 'PictoBlox Coding & Arduino' : 'Smart Study with Google AI',
+            desc: isMM
+              ? 'လက်တွေ့ Hardware / Electronics သို့မဟုတ် Prompt Engineering နှင့် Fact-Checking ကို ကျွမ်းကျင်အောင် လေ့လာပါ။'
+              : 'Master prompt engineering, Google Lens research, or Arduino hardware control.',
+          },
+          {
+            step: isMM ? 'အဆင့် ၂' : 'Step 2',
+            title: 'Python & YOLOv8 AI Lab',
+            desc: isMM ? 'Python ပရိုဂရမ်မင်းနှင့် Computer Vision ပရောဂျက်များ တည်ဆောက်ပါ။' : 'Write real Python code and deploy computer vision models.',
+          },
+          {
+            step: isMM ? 'အဆင့် ၃' : 'Step 3',
+            title: isMM ? 'WRO / Eco-AI Capstone' : 'WRO / Eco-AI Capstone',
+            desc: isMM ? 'လက်တွေ့ ပြဿနာဖြေရှင်းသည့် ပရောဂျက်ကြီးတစ်ခုကို တည်ဆောက်တင်ပြပါ။' : 'Design and present a portfolio-ready robotics or AI solution.',
+          },
+        ];
+      }
+
+      out.innerHTML = steps
+        .map(
+          (s) => `
+          <div class="rounded-2xl bg-slate-900/90 border border-slate-700 p-5">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 mb-2">${s.step}</span>
+            <h4 class="text-base font-bold text-white mb-1.5">${s.title}</h4>
+            <p class="text-xs sm:text-sm text-slate-400">${s.desc}</p>
+          </div>`
+        )
+        .join('');
+    }
+
+    function renderCourseDropdown() {
+      const select = document.getElementById('courseSelect');
+      const visible = courses.filter((c) => SHOW_IGCSE || !c.isIgcse);
+      select.innerHTML = visible
+        .map((c) => `<option value="${c.selectValue}">${c.emoji} ${c.selectValue}</option>`)
+        .join('');
+    }
+
+    function handleEnrollSubmit(e) {
       e.preventDefault();
+      const parentName = document.getElementById('parentName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const studentName = document.getElementById('studentName').value.trim();
+      const studentAge = document.getElementById('studentAge').value.trim();
+      const course = document.getElementById('courseSelect').value;
+      const notes = document.getElementById('notes').value.trim() || '-';
 
-      const studentName = document.getElementById('student-name');
-      const studentAge = document.getElementById('student-age');
-      const parentContact = document.getElementById('parent-contact');
-      const program = document.getElementById('program-select').value;
-      const modeInput = document.querySelector('input[name="learningMode"]:checked');
-      const modeDisplay = currentLang === 'my'
-        ? (modeInput.value === 'On-Campus Lab' ? t('modeOnCampus') : t('modeOnline'))
-        : modeInput.value;
-      const message = document.getElementById('inquiry-message').value.trim();
+      const refId = 'KX-' + Math.floor(100000 + Math.random() * 900000);
+      const receipt = [
+        `KINETIX ENROLLMENT INQUIRY`,
+        `Ref ID: ${refId}`,
+        `--------------------------`,
+        `Parent/Guardian: ${parentName}`,
+        `Phone / Viber:   ${phone}`,
+        `Student Name:    ${studentName}`,
+        `Student Age:     ${studentAge}`,
+        `Course:          ${course}`,
+        `Notes:           ${notes}`,
+      ].join('\n');
 
-      let isValid = true;
-
-      [studentName, studentAge, parentContact].forEach(input => {
-        const errText = input.parentElement.querySelector('.error-msg');
-        if (!input.value.trim()) {
-          input.classList.add('border-rose-500', 'ring-1', 'ring-rose-500');
-          if (errText) errText.classList.remove('hidden');
-          isValid = false;
-        } else {
-          input.classList.remove('border-rose-500', 'ring-1', 'ring-rose-500');
-          if (errText) errText.classList.add('hidden');
-        }
-      });
-
-      if (!isValid) return;
-
-      const refId = 'KTX-' + Math.floor(100000 + Math.random() * 900000);
-
-      confirmationDetails.innerHTML = `
-        <div class="flex justify-between py-1.5 border-b border-slate-100">
-          <span class="text-slate-500">${currentLang === 'my' ? 'အကိုးအကား နံပါတ်:' : 'Reference ID:'}</span>
-          <span class="font-mono font-bold text-navy-900">${refId}</span>
-        </div>
-        <div class="flex justify-between py-1.5 border-b border-slate-100">
-          <span class="text-slate-500">${t('labelStudentName')}:</span>
-          <span class="font-semibold text-navy-900">${escapeHtml(studentName.value.trim())}</span>
-        </div>
-        <div class="flex justify-between py-1.5 border-b border-slate-100">
-          <span class="text-slate-500">${t('labelStudentAge')}:</span>
-          <span class="font-semibold text-navy-900">${escapeHtml(studentAge.value.trim())}</span>
-        </div>
-        <div class="flex justify-between py-1.5 border-b border-slate-100">
-          <span class="text-slate-500">${t('labelProgram')}:</span>
-          <span class="font-semibold text-emerald-700 text-right">${escapeHtml(program)}</span>
-        </div>
-        <div class="flex justify-between py-1.5 border-b border-slate-100">
-          <span class="text-slate-500">${t('labelLearningMode')}:</span>
-          <span class="font-semibold text-navy-900">${escapeHtml(modeDisplay)}</span>
-        </div>
-        <div class="flex justify-between py-1.5">
-          <span class="text-slate-500">${t('labelParentContact')}:</span>
-          <span class="font-semibold text-navy-900">${escapeHtml(parentContact.value.trim())}</span>
-        </div>
-      `;
-
-      lastSummaryPlainText =
-        `Kinetix Inquiry (${refId})\n` +
-        `Student: ${studentName.value.trim()} (${studentAge.value.trim()})\n` +
-        `Track: ${program}\n` +
-        `Mode: ${modeDisplay}\n` +
-        `Contact: ${parentContact.value.trim()}` +
-        (message ? `\nNotes: ${message}` : '');
-
-      enrollmentForm.classList.add('hidden');
-      confirmationCard.classList.remove('hidden');
-    });
-
-    function resetEnrollmentForm() {
-      confirmationCard.classList.add('hidden');
-      enrollmentForm.classList.remove('hidden');
-      document.getElementById('copy-btn-label').textContent = t('copySummaryBtn');
+      document.getElementById('receiptText').textContent = receipt;
+      const box = document.getElementById('receiptBox');
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    function copySummaryText() {
-      const tempInput = document.createElement('textarea');
-      tempInput.value = lastSummaryPlainText;
-      document.body.appendChild(tempInput);
-      tempInput.select();
+    function copyReceipt() {
+      const text = document.getElementById('receiptText').textContent;
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
       try {
         document.execCommand('copy');
-        document.getElementById('copy-btn-label').textContent = t('copiedSummaryBtn');
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = i18n[currentLang].btnCopied;
+        setTimeout(() => {
+          btn.textContent = i18n[currentLang].btnCopy;
+        }, 2000);
       } catch (err) {
-        document.getElementById('copy-btn-label').textContent = 'OK';
+        console.error('Copy failed', err);
       }
-      document.body.removeChild(tempInput);
+      document.body.removeChild(temp);
     }
 
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    // Initialize saved language (EN or MY) on page load
-    setLanguage(currentLang);
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      const footerIgcse = document.getElementById('footerIgcseLink');
+      if (footerIgcse && !SHOW_IGCSE) {
+        footerIgcse.classList.add('hidden');
+      }
+      setLanguage(currentLang);
+    });
   </script>
 </body>
 </html>
