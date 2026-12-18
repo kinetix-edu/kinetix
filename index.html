@@ -1,62 +1,55 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kinetix — AI, Coding & STEM Education</title>
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Inter + Noto Sans Myanmar -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: {
-              DEFAULT: '#0F172A',
-              light: '#1E293B',
-              lighter: '#334155',
-            },
-            emerald: {
-              DEFAULT: '#10B981',
-              dark: '#059669',
-              light: '#34D399',
-            },
-            gold: {
-              DEFAULT: '#F59E0B',
-              dark: '#D97706',
-              light: '#FBBF24',
-            },
-          },
-          fontFamily: {
-            sans: ['Inter', 'Noto Sans Myanmar', 'sans-serif'],
-            mm: ['Noto Sans Myanmar', 'Inter', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-
   <style>
-    body {
-      font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
-      background-color: #0F172A;
-      color: #F8FAFC;
-      overflow-x: hidden;
+    :root {
+      --navy: #0F172A;
+      --navy-light: #1E293B;
+      --navy-lighter: #334155;
+      --slate-950: #020617;
+      --slate-900: #0F172A;
+      --slate-800: #1E293B;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --slate-400: #94A3B8;
+      --slate-300: #CBD5E1;
+      --slate-200: #E2E8F0;
+      --white: #FFFFFF;
+      --emerald: #10B981;
+      --emerald-dark: #059669;
+      --emerald-light: #34D399;
+      --gold: #F59E0B;
+      --gold-light: #FBBF24;
+      --font-en: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans Myanmar', 'Myanmar Text', 'Pyidaungsu', sans-serif;
+      --font-mm: 'Noto Sans Myanmar', 'Myanmar Text', 'Pyidaungsu', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
 
-    /* Clean Myanmar Unicode line-height adjustments */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-en);
+      background-color: var(--navy);
+      color: #F8FAFC;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
     body.lang-mm {
-      font-family: 'Noto Sans Myanmar', 'Inter', sans-serif;
+      font-family: var(--font-mm);
       line-height: 1.85;
     }
     body.lang-mm h1,
@@ -73,6 +66,272 @@
       line-height: 1.8;
     }
 
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .container {
+      max-width: 80rem;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    .container-narrow {
+      max-width: 72rem;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    .container-form {
+      max-width: 48rem;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    @media (min-width: 640px) {
+      .container, .container-narrow, .container-form {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+    }
+    @media (min-width: 1024px) {
+      .container, .container-narrow, .container-form {
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
+    }
+
+    /* Header / Navbar */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--slate-800);
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 4rem;
+    }
+    @media (min-width: 768px) {
+      .nav-row {
+        height: 5rem;
+      }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.75rem;
+      background: var(--slate-900);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.1);
+      transition: border-color 0.2s;
+    }
+    .brand:hover .brand-icon {
+      border-color: var(--emerald-light);
+    }
+    .brand-icon svg {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+
+    .brand-title {
+      display: block;
+      font-size: 1.125rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--white);
+      line-height: 1.2;
+    }
+    .brand-title span {
+      color: var(--emerald-light);
+    }
+    .brand-sub {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: var(--slate-400);
+      letter-spacing: 0.025em;
+    }
+    @media (min-width: 768px) {
+      .brand-title { font-size: 1.25rem; }
+      .brand-sub { font-size: 0.75rem; }
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.75rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--slate-300);
+    }
+    .nav-links a:hover {
+      color: var(--emerald-light);
+    }
+    @media (min-width: 1024px) {
+      .nav-links { display: flex; }
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    @media (min-width: 640px) {
+      .nav-controls { gap: 0.75rem; }
+    }
+
+    .lang-toggle {
+      display: none;
+      align-items: center;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid var(--slate-700);
+      border-radius: 9999px;
+      padding: 0.25rem;
+    }
+    @media (min-width: 640px) {
+      .lang-toggle { display: flex; }
+    }
+    .lang-toggle-mobile {
+      display: flex;
+      align-items: center;
+      background: var(--slate-800);
+      border: 1px solid var(--slate-700);
+      border-radius: 9999px;
+      padding: 0.25rem;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--slate-300);
+      padding: 0.25rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lang-btn:hover {
+      color: var(--white);
+    }
+    .lang-btn.active {
+      background: var(--emerald);
+      color: var(--navy);
+    }
+
+    .btn-cta-nav {
+      display: none;
+      align-items: center;
+      padding: 0.5rem 1rem;
+      border-radius: 0.75rem;
+      background: var(--emerald);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.875rem;
+      transition: background 0.2s;
+      box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.2);
+    }
+    .btn-cta-nav:hover {
+      background: var(--emerald-light);
+    }
+    @media (min-width: 768px) {
+      .btn-cta-nav { display: inline-flex; }
+    }
+
+    .mobile-menu-btn {
+      padding: 0.5rem;
+      border-radius: 0.75rem;
+      background: var(--slate-800);
+      border: 1px solid var(--slate-700);
+      color: var(--slate-200);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mobile-menu-btn:hover {
+      color: var(--emerald-light);
+    }
+    @media (min-width: 1024px) {
+      .mobile-menu-btn { display: none; }
+    }
+
+    .mobile-menu {
+      background: rgba(15, 23, 42, 0.98);
+      border-bottom: 1px solid var(--slate-800);
+      padding: 0.75rem 1rem 1.25rem;
+    }
+    .mobile-menu-lang {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid var(--slate-800);
+    }
+    .mobile-menu-lang span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--slate-400);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .mobile-menu a.mobile-link {
+      display: block;
+      padding: 0.5rem 0;
+      color: var(--slate-200);
+      font-weight: 500;
+    }
+    .mobile-menu a.mobile-link:hover {
+      color: var(--emerald-light);
+    }
+    .mobile-menu a.mobile-cta {
+      display: block;
+      width: 100%;
+      text-align: center;
+      margin-top: 0.75rem;
+      padding: 0.65rem;
+      border-radius: 0.75rem;
+      background: var(--emerald);
+      color: var(--navy);
+      font-weight: 700;
+    }
+    @media (min-width: 1024px) {
+      .mobile-menu { display: none !important; }
+    }
+
+    /* Hero */
     .circuit-bg {
       background-image:
         radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
@@ -83,6 +342,133 @@
       background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
     }
 
+    .hero {
+      position: relative;
+      padding: 7rem 0 5rem;
+      overflow: hidden;
+    }
+    @media (min-width: 768px) {
+      .hero { padding: 9rem 0 7rem; }
+    }
+    .hero-inner {
+      max-width: 56rem;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.375rem 1rem;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6EE7B7;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    @media (min-width: 640px) {
+      .hero-badge { font-size: 0.875rem; }
+    }
+    .pulse-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 9999px;
+      background: var(--emerald-light);
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+    @media (min-width: 640px) {
+      .hero h1 { font-size: 3rem; }
+    }
+    @media (min-width: 1024px) {
+      .hero h1 { font-size: 3.75rem; }
+    }
+
+    .gradient-text {
+      background: linear-gradient(to right, #34D399, #5EEAD4, #FBBF24);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--slate-300);
+      max-width: 42rem;
+      margin: 0 auto 2.25rem;
+    }
+    @media (min-width: 640px) {
+      .hero-subtitle { font-size: 1.125rem; }
+    }
+    @media (min-width: 1024px) {
+      .hero-subtitle { font-size: 1.25rem; }
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+    @media (min-width: 640px) {
+      .hero-actions { flex-direction: row; }
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 0.875rem 1.75rem;
+      border-radius: 0.75rem;
+      background: var(--emerald);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+      box-shadow: 0 20px 25px -5px rgba(16, 185, 129, 0.2);
+      display: inline-block;
+      text-align: center;
+    }
+    .btn-primary:hover {
+      background: var(--emerald-light);
+    }
+    .btn-secondary {
+      width: 100%;
+      padding: 0.875rem 1.75rem;
+      border-radius: 0.75rem;
+      background: var(--slate-800);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 1rem;
+      border: 1px solid var(--slate-600);
+      cursor: pointer;
+      transition: background 0.2s;
+      display: inline-block;
+      text-align: center;
+    }
+    .btn-secondary:hover {
+      background: var(--slate-700);
+    }
+    @media (min-width: 640px) {
+      .btn-primary, .btn-secondary { width: auto; }
+    }
+
     .glass-card {
       background: rgba(30, 41, 59, 0.72);
       backdrop-filter: blur(12px);
@@ -90,27 +476,573 @@
       border: 1px solid rgba(148, 163, 184, 0.16);
     }
 
-    .poster-fallback {
-      background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #064E3B 100%);
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 3.5rem;
+    }
+    @media (min-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .stat-card {
+      border-radius: 1rem;
+      padding: 1.25rem 1rem;
+    }
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+    @media (min-width: 640px) {
+      .stat-value { font-size: 1.875rem; }
+    }
+    .text-emerald { color: var(--emerald-light); }
+    .text-gold { color: var(--gold-light); }
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--slate-400);
+      margin-top: 0.25rem;
+    }
+    @media (min-width: 640px) {
+      .stat-label { font-size: 0.875rem; }
     }
 
+    /* Sections */
+    .section-dark {
+      padding: 5rem 0;
+      background: rgba(2, 6, 23, 0.6);
+      border-top: 1px solid rgba(30, 41, 59, 0.8);
+    }
+    .section-navy {
+      padding: 5rem 0;
+      background: var(--navy);
+      border-top: 1px solid rgba(30, 41, 59, 0.8);
+    }
+    .section-header {
+      text-align: center;
+      max-width: 48rem;
+      margin: 0 auto 2.5rem;
+    }
+    .kicker {
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .section-header h2 {
+      font-size: 1.875rem;
+      font-weight: 800;
+      color: var(--white);
+      margin: 0.5rem 0 1rem;
+    }
+    @media (min-width: 640px) {
+      .section-header h2 { font-size: 2.25rem; }
+    }
+    .section-header p {
+      color: var(--slate-400);
+      font-size: 0.95rem;
+    }
+
+    /* Filters */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 3rem;
+    }
+    @media (min-width: 640px) {
+      .filter-tabs { gap: 0.75rem; }
+    }
+    .filter-btn {
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid var(--slate-700);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--slate-300);
+    }
+    .filter-btn:hover {
+      border-color: rgba(16, 185, 129, 0.5);
+      color: var(--white);
+    }
+    .filter-btn.active {
+      background: var(--emerald);
+      color: var(--navy);
+      border-color: var(--emerald-light);
+      box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.2);
+    }
+
+    /* Courses Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+      }
+    }
+
+    .course-card {
+      border-radius: 1rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      transition: border-color 0.2s;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+    }
+    .course-card:hover {
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+
+    .course-media {
+      position: relative;
+      height: 15.5rem;
+      background: var(--slate-900);
+      overflow: hidden;
+    }
+    .course-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+      transition: transform 0.5s;
+    }
+    .course-card:hover .course-media img {
+      transform: scale(1.05);
+    }
+
+    .poster-fallback {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #064E3B 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+    }
+    .poster-fallback .emoji {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+    .poster-fallback .label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: rgba(110, 231, 183, 0.9);
+    }
+
+    .badge-new {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.2rem 0.65rem;
+      font-size: 0.65rem;
+      font-weight: 800;
+      border-radius: 9999px;
+      background: var(--gold);
+      color: var(--navy);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+    .badge-age {
+      position: absolute;
+      bottom: 0.75rem;
+      right: 0.75rem;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      border-radius: 0.5rem;
+      background: rgba(15, 23, 42, 0.88);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .course-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .course-body h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .course-body p {
+      font-size: 0.875rem;
+      color: var(--slate-300);
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+    .course-footer {
+      padding-top: 1rem;
+      border-top: 1px solid rgba(51, 65, 85, 0.7);
+    }
+    .btn-syllabus {
+      width: 100%;
+      padding: 0.65rem 1rem;
+      border-radius: 0.75rem;
+      background: rgba(16, 185, 129, 0.15);
+      color: #6EE7B7;
+      font-weight: 700;
+      font-size: 0.875rem;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-syllabus:hover {
+      background: var(--emerald);
+      color: var(--navy);
+    }
+
+    /* Explorer */
+    .explorer-box {
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+    }
+    @media (min-width: 640px) {
+      .explorer-box { padding: 2.5rem; }
+    }
+    .explorer-controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    @media (min-width: 768px) {
+      .explorer-controls { grid-template-columns: repeat(2, 1fr); }
+    }
+    .explorer-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--slate-300);
+      margin-bottom: 0.75rem;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .opt-btn {
+      padding: 0.5rem 1rem;
+      border-radius: 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--slate-700);
+      background: var(--slate-900);
+      color: var(--slate-300);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .opt-btn.active-emerald {
+      background: var(--emerald);
+      color: var(--navy);
+      border-color: var(--emerald-light);
+    }
+    .opt-btn.active-gold {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold-light);
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(51, 65, 85, 0.8);
+    }
+    @media (min-width: 768px) {
+      .roadmap-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .roadmap-step {
+      border-radius: 1rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--slate-700);
+      padding: 1.25rem;
+    }
+    .step-badge {
+      display: inline-block;
+      padding: 0.15rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6EE7B7;
+      margin-bottom: 0.5rem;
+    }
+    .roadmap-step h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.35rem;
+    }
+    .roadmap-step p {
+      font-size: 0.825rem;
+      color: var(--slate-400);
+    }
+
+    /* Showcase */
+    .showcase-banner {
+      height: 11rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-size: 3.75rem;
+    }
+    .showcase-bg-1 { background: linear-gradient(135deg, #1E293B, #064E3B, #0F172A); }
+    .showcase-bg-2 { background: linear-gradient(135deg, #1E293B, #1E1B4B, #0F172A); }
+    .showcase-bg-3 { background: linear-gradient(135deg, #1E293B, #134E4A, #0F172A); }
+    .showcase-tag {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      padding: 0.2rem 0.65rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      border-radius: 9999px;
+    }
+    .tag-gold {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--gold-light);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    .tag-emerald {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    .pill {
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.5rem;
+      background: var(--slate-800);
+      color: var(--slate-300);
+    }
+    .pill-emerald { color: var(--emerald-light); }
+
+    /* Enrollment Form */
+    .form-card {
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      border: 1px solid var(--slate-700);
+    }
+    @media (min-width: 640px) {
+      .form-card { padding: 2rem; }
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .form-grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--slate-300);
+      margin-bottom: 0.4rem;
+    }
+    .form-input {
+      width: 100%;
+      padding: 0.65rem 1rem;
+      border-radius: 0.75rem;
+      background: var(--slate-900);
+      border: 1px solid var(--slate-700);
+      color: var(--white);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .form-input:focus {
+      border-color: var(--emerald);
+    }
+    .form-input::placeholder {
+      color: var(--slate-500);
+    }
+
+    .receipt-box {
+      margin-top: 1.5rem;
+      padding: 1.25rem;
+      border-radius: 1rem;
+      background: var(--slate-900);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+    .receipt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+    .receipt-header h4 {
+      color: var(--emerald-light);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .btn-copy {
+      padding: 0.35rem 0.75rem;
+      border-radius: 0.5rem;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6EE7B7;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      cursor: pointer;
+    }
+    .receipt-pre {
+      font-size: 0.825rem;
+      color: var(--slate-200);
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: rgba(2, 6, 23, 0.75);
+      padding: 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--slate-800);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--slate-950);
+      border-top: 1px solid var(--slate-800);
+      padding: 2.5rem 0;
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.875rem;
+      color: var(--slate-400);
+    }
+    @media (min-width: 640px) {
+      .footer-inner { flex-direction: row; }
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.25rem;
+    }
+    .footer-links a:hover {
+      color: var(--emerald-light);
+    }
+
+    /* Modal */
     .modal-backdrop {
-      background: rgba(2, 6, 23, 0.82);
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.84);
       backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-panel {
+      background: var(--slate-900);
+      border: 1px solid var(--slate-700);
+      border-radius: 1.5rem;
+      max-width: 42rem;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+    .modal-media {
+      position: relative;
+      background: var(--slate-950);
+      height: 18rem;
+      overflow: hidden;
+      border-radius: 1.5rem 1.5rem 0 0;
+    }
+    .modal-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--white);
+      border: 1px solid var(--slate-600);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-body {
+      padding: 1.75rem;
+    }
+    .modal-list {
+      list-style: none;
+      margin: 1.25rem 0 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .modal-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      color: var(--slate-200);
+    }
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    @media (min-width: 640px) {
+      .modal-actions { flex-direction: row; }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-emerald-500 selection:text-white">
+<body>
 
   <!-- ===================== HEADER / NAVBAR ===================== -->
-  <header class="fixed top-0 left-0 right-0 z-50 bg-navy/90 backdrop-blur-md border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 md:h-20">
-        <!-- Brand Logo -->
-        <a href="#home" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 rounded-xl bg-slate-900 border border-emerald-500/40 flex items-center justify-center shadow-lg shadow-emerald-500/10 group-hover:border-emerald-400 transition">
-            <!-- Custom Geometric Circuit SVG Logo -->
-            <svg viewBox="0 0 64 64" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-row">
+        <a href="#home" class="brand">
+          <div class="brand-icon">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M32 6L54 19V45L32 58L10 45V19L32 6Z" stroke="#10B981" stroke-width="3" fill="#0F172A"/>
               <path d="M22 20V44M22 32L36 20M28 27L40 44" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
               <circle cx="40" cy="20" r="3" fill="#10B981"/>
@@ -118,46 +1050,32 @@
               <circle cx="22" cy="20" r="2.5" fill="#F8FAFC"/>
             </svg>
           </div>
-          <div class="leading-tight">
-            <span class="block text-lg md:text-xl font-extrabold tracking-tight text-white">
-              KINETI<span class="text-emerald-400">X</span>
-            </span>
-            <span class="block text-[10px] md:text-xs font-medium text-slate-400 tracking-wide" data-i18n="brandTagline">
-              AI, Coding & STEM Education
-            </span>
+          <div>
+            <span class="brand-title">KINETI<span>X</span></span>
+            <span class="brand-sub" data-i18n="brandTagline">AI, Coding & STEM Education</span>
           </div>
         </a>
 
-        <!-- Desktop Nav Links -->
-        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
-          <a href="#courses" class="hover:text-emerald-400 transition" data-i18n="navCourses">Courses</a>
-          <a href="#explorer" class="hover:text-emerald-400 transition" data-i18n="navExplorer">Roadmap</a>
-          <a href="#showcase" class="hover:text-emerald-400 transition" data-i18n="navShowcase">Showcase</a>
-          <a href="#enroll" class="hover:text-emerald-400 transition" data-i18n="navEnroll">Enroll</a>
+        <nav class="nav-links">
+          <a href="#courses" data-i18n="navCourses">Courses</a>
+          <a href="#explorer" data-i18n="navExplorer">Roadmap</a>
+          <a href="#showcase" data-i18n="navShowcase">Showcase</a>
+          <a href="#enroll" data-i18n="navEnroll">Enroll</a>
         </nav>
 
-        <!-- Right Controls: Language Toggle + CTA + Mobile Hamburger -->
-        <div class="flex items-center gap-2 sm:gap-3">
-          <!-- Bilingual Toggle (Desktop) -->
-          <div class="hidden sm:flex items-center bg-slate-800/90 border border-slate-700 rounded-full p-1" role="group" aria-label="Language toggle">
-            <button id="btnLangEN" onclick="setLanguage('en')" class="px-3 py-1 text-xs font-semibold rounded-full transition bg-emerald-500 text-navy">
-              EN
-            </button>
-            <button id="btnLangMM" onclick="setLanguage('mm')" class="px-3 py-1 text-xs font-semibold rounded-full transition text-slate-300 hover:text-white">
-              မြန်မာ
-            </button>
+        <div class="nav-controls">
+          <div class="lang-toggle" role="group" aria-label="Language toggle">
+            <button id="btnLangEN" class="lang-btn active" onclick="setLanguage('en')">EN</button>
+            <button id="btnLangMM" class="lang-btn" onclick="setLanguage('mm')">မြန်မာ</button>
           </div>
 
-          <a href="#enroll" class="hidden md:inline-flex items-center px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy font-bold text-sm transition shadow-lg shadow-emerald-500/20" data-i18n="ctaBook">
-            Book Free Consultation
-          </a>
+          <a href="#enroll" class="btn-cta-nav" data-i18n="ctaBook">Book Free Consultation</a>
 
-          <!-- Mobile Menu Button -->
-          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 hover:text-emerald-400 transition" aria-label="Toggle Menu">
-            <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <button id="mobileMenuBtn" class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu">
+            <svg id="menuIconOpen" width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
-            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg id="menuIconClose" class="hidden" width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
             </svg>
           </button>
@@ -165,69 +1083,59 @@
       </div>
     </div>
 
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobileMenu" class="hidden lg:hidden bg-slate-900/98 border-b border-slate-800 px-4 pt-3 pb-5 space-y-3">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
-        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider" data-i18n="langLabel">Language</span>
-        <div class="flex items-center bg-slate-800 border border-slate-700 rounded-full p-1">
-          <button id="btnMobileLangEN" onclick="setLanguage('en')" class="px-3 py-1 text-xs font-semibold rounded-full transition bg-emerald-500 text-navy">
-            EN
-          </button>
-          <button id="btnMobileLangMM" onclick="setLanguage('mm')" class="px-3 py-1 text-xs font-semibold rounded-full transition text-slate-300">
-            မြန်မာ
-          </button>
+    <div id="mobileMenu" class="mobile-menu hidden">
+      <div class="mobile-menu-lang">
+        <span data-i18n="langLabel">Language</span>
+        <div class="lang-toggle-mobile">
+          <button id="btnMobileLangEN" class="lang-btn active" onclick="setLanguage('en')">EN</button>
+          <button id="btnMobileLangMM" class="lang-btn" onclick="setLanguage('mm')">မြန်မာ</button>
         </div>
       </div>
-      <a href="#courses" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-emerald-400 font-medium" data-i18n="navCourses">Courses</a>
-      <a href="#explorer" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-emerald-400 font-medium" data-i18n="navExplorer">Roadmap</a>
-      <a href="#showcase" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-emerald-400 font-medium" data-i18n="navShowcase">Showcase</a>
-      <a href="#enroll" onclick="toggleMobileMenu()" class="block w-full text-center mt-2 py-2.5 rounded-xl bg-emerald-500 text-navy font-bold" data-i18n="ctaBook">Book Free Consultation</a>
+      <a href="#courses" class="mobile-link" onclick="toggleMobileMenu()" data-i18n="navCourses">Courses</a>
+      <a href="#explorer" class="mobile-link" onclick="toggleMobileMenu()" data-i18n="navExplorer">Roadmap</a>
+      <a href="#showcase" class="mobile-link" onclick="toggleMobileMenu()" data-i18n="navShowcase">Showcase</a>
+      <a href="#enroll" class="mobile-cta" onclick="toggleMobileMenu()" data-i18n="ctaBook">Book Free Consultation</a>
     </div>
   </header>
 
   <!-- ===================== HERO SECTION ===================== -->
-  <section id="home" class="relative pt-28 pb-20 md:pt-36 md:pb-28 circuit-bg overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="max-w-4xl mx-auto text-center">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-semibold mb-6">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+  <section id="home" class="hero circuit-bg">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
           <span data-i18n="heroBadge">Hands-on AI, Coding & Robotics Training for Kids & Teens</span>
         </div>
 
-        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6" data-i18n="heroTitle">
-          Empowering Future Innovators in <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-gold-light">AI, Coding & STEM</span>
+        <h1 data-i18n="heroTitle">
+          Empowering Future Innovators in <span class="gradient-text">AI, Coding & STEM</span>
         </h1>
 
-        <p class="text-base sm:text-lg lg:text-xl text-slate-300 max-w-2xl mx-auto mb-9" data-i18n="heroSubtitle">
+        <p class="hero-subtitle" data-i18n="heroSubtitle">
           From game players to confident creators — students build real games, smart Arduino circuits, and practical Google AI projects through guided, hands-on learning.
         </p>
 
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="#courses" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy font-bold text-base transition shadow-xl shadow-emerald-500/20" data-i18n="heroBtnExplore">
-            Explore Courses
-          </a>
-          <a href="#enroll" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-semibold text-base transition" data-i18n="heroBtnEnroll">
-            Enroll / Free Trial
-          </a>
+        <div class="hero-actions">
+          <a href="#courses" class="btn-primary" data-i18n="heroBtnExplore">Explore Courses</a>
+          <a href="#enroll" class="btn-secondary" data-i18n="heroBtnEnroll">Enroll / Free Trial</a>
         </div>
 
-        <!-- Key Highlights Stats -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-14">
-          <div class="glass-card rounded-2xl p-4 sm:p-5">
-            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">7–16+</div>
-            <div class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="statAge">Age Groups</div>
+        <div class="stats-grid">
+          <div class="glass-card stat-card">
+            <div class="stat-value text-emerald">7–16+</div>
+            <div class="stat-label" data-i18n="statAge">Age Groups</div>
           </div>
-          <div class="glass-card rounded-2xl p-4 sm:p-5">
-            <div class="text-2xl sm:text-3xl font-extrabold text-gold-light">100%</div>
-            <div class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="statHandsOn">Hands-on Projects</div>
+          <div class="glass-card stat-card">
+            <div class="stat-value text-gold">100%</div>
+            <div class="stat-label" data-i18n="statHandsOn">Hands-on Projects</div>
           </div>
-          <div class="glass-card rounded-2xl p-4 sm:p-5">
-            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">WRO</div>
-            <div class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="statWRO">Robotics Ready</div>
+          <div class="glass-card stat-card">
+            <div class="stat-value text-emerald">WRO</div>
+            <div class="stat-label" data-i18n="statWRO">Robotics Ready</div>
           </div>
-          <div class="glass-card rounded-2xl p-4 sm:p-5">
-            <div class="text-2xl sm:text-3xl font-extrabold text-gold-light">AI</div>
-            <div class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="statAI">Safe Guided AI</div>
+          <div class="glass-card stat-card">
+            <div class="stat-value text-gold">AI</div>
+            <div class="stat-label" data-i18n="statAI">Safe Guided AI</div>
           </div>
         </div>
       </div>
@@ -235,134 +1143,108 @@
   </section>
 
   <!-- ===================== COURSE CATALOG ===================== -->
-  <section id="courses" class="py-20 bg-slate-950/60 border-t border-slate-800/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-10">
-        <span class="text-emerald-400 font-semibold text-sm uppercase tracking-wider" data-i18n="coursesKicker">Programs & Courses</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4" data-i18n="coursesTitle">
-          Coding, Robotics & AI Courses for Kids & Teens
-        </h2>
-        <p class="text-slate-400 text-sm sm:text-base" data-i18n="coursesSubtitle">
+  <section id="courses" class="section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="kicker text-emerald" data-i18n="coursesKicker">Programs & Courses</span>
+        <h2 data-i18n="coursesTitle">Coding, Robotics & AI Courses for Kids & Teens</h2>
+        <p data-i18n="coursesSubtitle">
           Choose a pathway matched to your child's age and interests. Click any course to view the full syllabus and project outcomes.
         </p>
       </div>
 
-      <!-- Category Filter Tabs -->
-      <div id="filterTabs" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
-        <!-- Populated dynamically by JS respecting SHOW_IGCSE -->
-      </div>
-
-      <!-- Course Cards Grid -->
-      <div id="coursesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-        <!-- Populated dynamically by JS -->
-      </div>
+      <div id="filterTabs" class="filter-tabs"></div>
+      <div id="coursesGrid" class="grid-3"></div>
     </div>
   </section>
 
   <!-- ===================== INTERACTIVE CURRICULUM EXPLORER ===================== -->
-  <section id="explorer" class="py-20 bg-navy border-t border-slate-800/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="glass-card rounded-3xl p-6 sm:p-10 border border-slate-700/80 shadow-2xl">
-        <div class="text-center max-w-2xl mx-auto mb-8">
-          <span class="text-gold-light font-semibold text-sm uppercase tracking-wider" data-i18n="explorerKicker">Interactive Guide</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2 mb-3" data-i18n="explorerTitle">
-            Personalized Learning Roadmap Finder
-          </h2>
-          <p class="text-slate-400 text-sm sm:text-base" data-i18n="explorerSubtitle">
+  <section id="explorer" class="section-navy">
+    <div class="container-narrow">
+      <div class="glass-card explorer-box">
+        <div class="section-header" style="margin-bottom: 2rem;">
+          <span class="kicker text-gold" data-i18n="explorerKicker">Interactive Guide</span>
+          <h2 data-i18n="explorerTitle">Personalized Learning Roadmap Finder</h2>
+          <p data-i18n="explorerSubtitle">
             Select student age group and focus area to see a recommended 3-step Kinetix pathway.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-          <!-- Age Selection -->
+        <div class="explorer-controls">
           <div>
-            <label class="block text-sm font-semibold text-slate-300 mb-3" data-i18n="explorerAgeLabel">1. Select Age Group</label>
-            <div id="explorerAgeBtns" class="flex flex-wrap gap-2">
-              <!-- Populated by JS respecting SHOW_IGCSE -->
-            </div>
+            <label class="explorer-label" data-i18n="explorerAgeLabel">1. Select Age Group</label>
+            <div id="explorerAgeBtns" class="btn-group"></div>
           </div>
-
-          <!-- Focus Selection -->
           <div>
-            <label class="block text-sm font-semibold text-slate-300 mb-3" data-i18n="explorerFocusLabel">2. Select Focus Area</label>
-            <div id="explorerFocusBtns" class="flex flex-wrap gap-2">
-              <!-- Populated by JS respecting SHOW_IGCSE -->
-            </div>
+            <label class="explorer-label" data-i18n="explorerFocusLabel">2. Select Focus Area</label>
+            <div id="explorerFocusBtns" class="btn-group"></div>
           </div>
         </div>
 
-        <!-- Dynamic Roadmap Output -->
-        <div id="roadmapResult" class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-6 border-t border-slate-700/80">
-          <!-- Populated dynamically by JS -->
-        </div>
+        <div id="roadmapResult" class="roadmap-grid"></div>
       </div>
     </div>
   </section>
 
   <!-- ===================== STUDENT INNOVATION SHOWCASE ===================== -->
-  <section id="showcase" class="py-20 bg-slate-950/60 border-t border-slate-800/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <span class="text-emerald-400 font-semibold text-sm uppercase tracking-wider" data-i18n="showcaseKicker">Student Innovation</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4" data-i18n="showcaseTitle">
-          Featured Prototypes & Lab Projects
-        </h2>
-        <p class="text-slate-400 text-sm sm:text-base" data-i18n="showcaseSubtitle">
+  <section id="showcase" class="section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="kicker text-emerald" data-i18n="showcaseKicker">Student Innovation</span>
+        <h2 data-i18n="showcaseTitle">Featured Prototypes & Lab Projects</h2>
+        <p data-i18n="showcaseSubtitle">
           Real-world robotics, computer vision, and eco-friendly AI solutions designed by Kinetix learners.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-        <!-- Project 1: WRO Robotics -->
-        <div class="glass-card rounded-2xl overflow-hidden border border-slate-700/70 hover:border-emerald-500/50 transition group">
-          <div class="h-44 bg-gradient-to-br from-slate-800 via-emerald-950 to-slate-900 flex items-center justify-center relative">
-            <span class="text-6xl group-hover:scale-110 transition">🤖</span>
-            <span class="absolute top-3 right-3 px-2.5 py-1 text-[11px] font-bold rounded-full bg-gold/20 text-gold-light border border-gold/40">WRO</span>
+      <div class="grid-3">
+        <div class="glass-card course-card">
+          <div class="showcase-banner showcase-bg-1">
+            <span>🤖</span>
+            <span class="showcase-tag tag-gold">WRO</span>
           </div>
-          <div class="p-6">
-            <h3 class="text-lg font-bold text-white mb-2" data-i18n="proj1Title">Autonomous Sorting Robot</h3>
-            <p class="text-sm text-slate-400 mb-4" data-i18n="proj1Desc">
+          <div class="course-body">
+            <h3 data-i18n="proj1Title">Autonomous Sorting Robot</h3>
+            <p data-i18n="proj1Desc">
               Built with ultrasonic and color sensors to sort recyclable materials automatically using Arduino & block/C++ logic.
             </p>
-            <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-emerald-400">Arduino</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">Sensors</span>
+            <div class="pill-row">
+              <span class="pill pill-emerald">Arduino</span>
+              <span class="pill">Sensors</span>
             </div>
           </div>
         </div>
 
-        <!-- Project 2: YOLOv8 AI Prototype -->
-        <div class="glass-card rounded-2xl overflow-hidden border border-slate-700/70 hover:border-emerald-500/50 transition group">
-          <div class="h-44 bg-gradient-to-br from-slate-800 via-indigo-950 to-slate-900 flex items-center justify-center relative">
-            <span class="text-6xl group-hover:scale-110 transition">👁️</span>
-            <span class="absolute top-3 right-3 px-2.5 py-1 text-[11px] font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">YOLOv8</span>
+        <div class="glass-card course-card">
+          <div class="showcase-banner showcase-bg-2">
+            <span>👁️</span>
+            <span class="showcase-tag tag-emerald">YOLOv8</span>
           </div>
-          <div class="p-6">
-            <h3 class="text-lg font-bold text-white mb-2" data-i18n="proj2Title">Smart Vision Object Detector</h3>
-            <p class="text-sm text-slate-400 mb-4" data-i18n="proj2Desc">
+          <div class="course-body">
+            <h3 data-i18n="proj2Title">Smart Vision Object Detector</h3>
+            <p data-i18n="proj2Desc">
               Real-time Python and YOLOv8 computer vision prototype recognizing classroom objects and eco-waste items via webcam.
             </p>
-            <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-emerald-400">Python</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">Computer Vision</span>
+            <div class="pill-row">
+              <span class="pill pill-emerald">Python</span>
+              <span class="pill">Computer Vision</span>
             </div>
           </div>
         </div>
 
-        <!-- Project 3: Eco-Friendly Google AI -->
-        <div class="glass-card rounded-2xl overflow-hidden border border-slate-700/70 hover:border-emerald-500/50 transition group">
-          <div class="h-44 bg-gradient-to-br from-slate-800 via-teal-950 to-slate-900 flex items-center justify-center relative">
-            <span class="text-6xl group-hover:scale-110 transition">♻️</span>
-            <span class="absolute top-3 right-3 px-2.5 py-1 text-[11px] font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Google AI</span>
+        <div class="glass-card course-card">
+          <div class="showcase-banner showcase-bg-3">
+            <span>♻️</span>
+            <span class="showcase-tag tag-emerald">Google AI</span>
           </div>
-          <div class="p-6">
-            <h3 class="text-lg font-bold text-white mb-2" data-i18n="proj3Title">Eco-Waste Classifier App</h3>
-            <p class="text-sm text-slate-400 mb-4" data-i18n="proj3Desc">
+          <div class="course-body">
+            <h3 data-i18n="proj3Title">Eco-Waste Classifier App</h3>
+            <p data-i18n="proj3Desc">
               Trained with Teachable Machine to distinguish plastic, paper, and organic waste with interactive voice feedback.
             </p>
-            <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-emerald-400">Teachable Machine</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">Eco AI</span>
+            <div class="pill-row">
+              <span class="pill pill-emerald">Teachable Machine</span>
+              <span class="pill">Eco AI</span>
             </div>
           </div>
         </div>
@@ -371,107 +1253,93 @@
   </section>
 
   <!-- ===================== ENROLLMENT FORM ===================== -->
-  <section id="enroll" class="py-20 bg-navy border-t border-slate-800/80">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-10">
-        <span class="text-gold-light font-semibold text-sm uppercase tracking-wider" data-i18n="enrollKicker">Get Started</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-3" data-i18n="enrollTitle">
-          Enrollment & Free Consultation
-        </h2>
-        <p class="text-slate-400 text-sm sm:text-base" data-i18n="enrollSubtitle">
+  <section id="enroll" class="section-navy">
+    <div class="container-form">
+      <div class="section-header">
+        <span class="kicker text-gold" data-i18n="enrollKicker">Get Started</span>
+        <h2 data-i18n="enrollTitle">Enrollment & Free Consultation</h2>
+        <p data-i18n="enrollSubtitle">
           Fill in your details below to generate a copyable inquiry receipt you can send directly to Kinetix on Messenger or Viber.
         </p>
       </div>
 
-      <div class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-700">
-        <form id="enrollForm" onsubmit="handleEnrollSubmit(event)" class="space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div>
-              <label for="parentName" class="block text-sm font-semibold text-slate-300 mb-1.5" data-i18n="lblParentName">Parent / Guardian Name *</label>
-              <input id="parentName" type="text" required placeholder="e.g., Daw Su Su"
-                class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+      <div class="glass-card form-card">
+        <form id="enrollForm" onsubmit="handleEnrollSubmit(event)">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="parentName" class="form-label" data-i18n="lblParentName">Parent / Guardian Name *</label>
+              <input id="parentName" type="text" required placeholder="e.g., Daw Su Su" class="form-input" />
             </div>
-            <div>
-              <label for="phone" class="block text-sm font-semibold text-slate-300 mb-1.5" data-i18n="lblPhone">Phone / Viber Number *</label>
-              <input id="phone" type="tel" required placeholder="09-xxxxxxxxx"
-                class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+            <div class="form-group">
+              <label for="phone" class="form-label" data-i18n="lblPhone">Phone / Viber Number *</label>
+              <input id="phone" type="tel" required placeholder="09-xxxxxxxxx" class="form-input" />
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div>
-              <label for="studentName" class="block text-sm font-semibold text-slate-300 mb-1.5" data-i18n="lblStudentName">Student Name *</label>
-              <input id="studentName" type="text" required placeholder="e.g., Mg Min Khant"
-                class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="studentName" class="form-label" data-i18n="lblStudentName">Student Name *</label>
+              <input id="studentName" type="text" required placeholder="e.g., Mg Min Khant" class="form-input" />
             </div>
-            <div>
-              <label for="studentAge" class="block text-sm font-semibold text-slate-300 mb-1.5" data-i18n="lblStudentAge">Student Age *</label>
-              <input id="studentAge" type="number" min="5" max="20" required placeholder="e.g., 10"
-                class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+            <div class="form-group">
+              <label for="studentAge" class="form-label" data-i18n="lblStudentAge">Student Age *</label>
+              <input id="studentAge" type="number" min="5" max="20" required placeholder="e.g., 10" class="form-input" />
             </div>
           </div>
 
-          <div>
-            <label for="courseSelect" class="block text-sm font-semibold text-slate-300 mb-1.5" data-i18n="lblCourse">Preferred Course *</label>
-            <select id="courseSelect" required
-              class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-emerald-500">
-              <!-- Populated dynamically by JS respecting SHOW_IGCSE -->
-            </select>
+          <div class="form-group">
+            <label for="courseSelect" class="form-label" data-i18n="lblCourse">Preferred Course *</label>
+            <select id="courseSelect" required class="form-input"></select>
           </div>
 
-          <div>
-            <label for="notes" class="block text-sm font-semibold text-slate-300 mb-1.5" data-i18n="lblNotes">Notes / Preferred Schedule (Optional)</label>
-            <textarea id="notes" rows="3" placeholder="Weekend / Weekday evening..."
-              class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"></textarea>
+          <div class="form-group">
+            <label for="notes" class="form-label" data-i18n="lblNotes">Notes / Preferred Schedule (Optional)</label>
+            <textarea id="notes" rows="3" placeholder="Weekend / Weekday evening..." class="form-input"></textarea>
           </div>
 
-          <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy font-bold text-base transition shadow-lg shadow-emerald-500/20" data-i18n="btnSubmitEnroll">
+          <button type="submit" class="btn-primary" style="width: 100%;" data-i18n="btnSubmitEnroll">
             Generate Inquiry Receipt
           </button>
         </form>
 
-        <!-- Copyable Receipt Output -->
-        <div id="receiptBox" class="hidden mt-6 p-5 rounded-2xl bg-slate-900 border border-emerald-500/40">
-          <div class="flex items-center justify-between mb-3">
-            <h4 class="text-emerald-400 font-bold text-sm sm:text-base" data-i18n="receiptTitle">Inquiry Receipt Ready!</h4>
-            <button onclick="copyReceipt()" id="copyBtn" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-semibold border border-emerald-500/40 transition" data-i18n="btnCopy">
-              Copy Receipt
-            </button>
+        <div id="receiptBox" class="receipt-box hidden">
+          <div class="receipt-header">
+            <h4 data-i18n="receiptTitle">Inquiry Receipt Ready!</h4>
+            <button onclick="copyReceipt()" id="copyBtn" class="btn-copy" data-i18n="btnCopy">Copy Receipt</button>
           </div>
-          <pre id="receiptText" class="text-xs sm:text-sm text-slate-200 whitespace-pre-wrap font-mono bg-slate-950/70 p-4 rounded-xl border border-slate-800"></pre>
+          <pre id="receiptText" class="receipt-pre"></pre>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ===================== FOOTER ===================== -->
-  <footer class="bg-slate-950 border-t border-slate-800 py-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
-      <div class="flex items-center gap-2">
-        <span class="font-extrabold text-white">KINETI<span class="text-emerald-400">X</span></span>
-        <span>—</span>
-        <span data-i18n="brandTagline">AI, Coding & STEM Education</span>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong style="color: #fff;">KINETI<span style="color: #34D399;">X</span></strong>
+          <span> — </span>
+          <span data-i18n="brandTagline">AI, Coding & STEM Education</span>
+        </div>
+        <div class="footer-links">
+          <a href="#courses" data-i18n="navCourses">Courses</a>
+          <a href="#explorer" data-i18n="navExplorer">Roadmap</a>
+          <a href="#showcase" data-i18n="navShowcase">Showcase</a>
+          <a id="footerIgcseLink" href="#courses" onclick="setFilter('igcse')">IGCSE (9–1)</a>
+        </div>
+        <div style="font-size: 0.75rem; color: #64748B;">© 2026 Kinetix. All rights reserved.</div>
       </div>
-      <div class="flex flex-wrap items-center justify-center gap-5">
-        <a href="#courses" class="hover:text-emerald-400 transition" data-i18n="navCourses">Courses</a>
-        <a href="#explorer" class="hover:text-emerald-400 transition" data-i18n="navExplorer">Roadmap</a>
-        <a href="#showcase" class="hover:text-emerald-400 transition" data-i18n="navShowcase">Showcase</a>
-        <a id="footerIgcseLink" href="#courses" onclick="setFilter('igcse')" class="hover:text-emerald-400 transition">IGCSE (9–1)</a>
-      </div>
-      <div class="text-xs text-slate-500">© 2026 Kinetix. All rights reserved.</div>
     </div>
   </footer>
 
   <!-- ===================== SYLLABUS MODAL ===================== -->
-  <div id="syllabusModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="handleModalBackdropClick(event)">
-    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
-      <div id="modalContent">
-        <!-- Populated dynamically by JS -->
-      </div>
+  <div id="syllabusModal" class="modal-backdrop hidden" onclick="handleModalBackdropClick(event)">
+    <div class="modal-panel">
+      <div id="modalContent"></div>
     </div>
   </div>
 
-  <!-- ===================== APPLICATION SCRIPT ===================== -->
   <script>
     /**
      * Master Toggle for IGCSE (9–1) Sections.
@@ -485,7 +1353,6 @@
     let selectedAge = '7-9';
     let selectedFocus = 'ai-coding';
 
-    // UI Translation Dictionary (EN & Myanmar)
     const i18n = {
       en: {
         brandTagline: 'AI, Coding & STEM Education',
@@ -496,7 +1363,7 @@
         langLabel: 'Language',
         ctaBook: 'Book Free Consultation',
         heroBadge: 'Hands-on AI, Coding & Robotics Training for Kids & Teens',
-        heroTitle: 'Empowering Future Innovators in <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-gold-light">AI, Coding & STEM</span>',
+        heroTitle: 'Empowering Future Innovators in <span class="gradient-text">AI, Coding & STEM</span>',
         heroSubtitle: 'From game players to confident creators — students build real games, smart Arduino circuits, and practical Google AI projects through guided, hands-on learning.',
         heroBtnExplore: 'Explore Courses',
         heroBtnEnroll: 'Enroll / Free Trial',
@@ -548,7 +1415,7 @@
         langLabel: 'ဘာသာစကား',
         ctaBook: 'အခမဲ့ ဆွေးနွေးမေးမြန်းရန်',
         heroBadge: 'ကလေးနှင့် လူငယ်များအတွက် လက်တွေ့ AI, Coding နှင့် Robotics သင်တန်းများ',
-        heroTitle: '<span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-gold-light">AI, Coding & STEM</span> ဖြင့် အနာဂတ် ဖန်တီးသူများ မွေးထုတ်ပေးခြင်း',
+        heroTitle: '<span class="gradient-text">AI, Coding & STEM</span> ဖြင့် အနာဂတ် ဖန်တီးသူများ မွေးထုတ်ပေးခြင်း',
         heroSubtitle: 'ဂိမ်းကစားသူအဆင့်မှ ဖန်တီးနိုင်သူ (Creators) အဆင့်သို့ တက်လှမ်းလိုက်ပါ! သင့်သားသမီးများအတွက် အနာဂတ်နည်းပညာ (Coding, Hardware & AI) ကို ပျော်ရွှင်စွာ လက်တွေ့လေ့လာနိုင်မည့် သင်တန်းများ။',
         heroBtnExplore: 'သင်တန်းများ ကြည့်ရှုရန်',
         heroBtnEnroll: 'စာရင်းသွင်း / အစမ်းတက်ရန်',
@@ -593,7 +1460,6 @@
       },
     };
 
-    // Complete Course Catalog (4 Featured Kids & Teens + Original STEM/AI + Hidden IGCSE 9-1)
     const courses = [
       {
         id: 'scratch-kids',
@@ -775,7 +1641,6 @@
           ],
         },
       },
-      // Hidden IGCSE (9-1) Courses (Preserved — toggle SHOW_IGCSE = true to display)
       {
         id: 'igcse-cs-ict',
         emoji: '💻',
@@ -835,31 +1700,14 @@
       currentLang = lang;
       localStorage.setItem('kinetix_lang', lang);
 
-      // Update body class for Myanmar typography
       document.body.classList.toggle('lang-mm', lang === 'mm');
       document.documentElement.lang = lang === 'mm' ? 'my' : 'en';
 
-      // Update toggle button styles
-      const activeClasses = ['bg-emerald-500', 'text-navy'];
-      const inactiveClasses = ['text-slate-300', 'hover:text-white'];
+      document.getElementById('btnLangEN')?.classList.toggle('active', lang === 'en');
+      document.getElementById('btnLangMM')?.classList.toggle('active', lang === 'mm');
+      document.getElementById('btnMobileLangEN')?.classList.toggle('active', lang === 'en');
+      document.getElementById('btnMobileLangMM')?.classList.toggle('active', lang === 'mm');
 
-      const setBtnState = (el, isActive) => {
-        if (!el) return;
-        if (isActive) {
-          el.classList.add(...activeClasses);
-          el.classList.remove(...inactiveClasses);
-        } else {
-          el.classList.remove(...activeClasses);
-          el.classList.add(...inactiveClasses);
-        }
-      };
-
-      setBtnState(document.getElementById('btnLangEN'), lang === 'en');
-      setBtnState(document.getElementById('btnLangMM'), lang === 'mm');
-      setBtnState(document.getElementById('btnMobileLangEN'), lang === 'en');
-      setBtnState(document.getElementById('btnMobileLangMM'), lang === 'mm');
-
-      // Translate static elements
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
         if (i18n[lang] && i18n[lang][key]) {
@@ -867,7 +1715,6 @@
         }
       });
 
-      // Re-render dynamic UI
       renderFilters();
       renderCourses();
       renderExplorerControls();
@@ -889,19 +1736,11 @@
       const container = document.getElementById('filterTabs');
       const visibleFilters = filterDefs.filter((f) => SHOW_IGCSE || !f.igcseOnly);
       container.innerHTML = visibleFilters
-        .map((f) => {
-          const isActive = currentFilter === f.id;
-          return `
-            <button onclick="setFilter('${f.id}')"
-              class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition border ${
-                isActive
-                  ? 'bg-emerald-500 text-navy border-emerald-400 shadow-lg shadow-emerald-500/20'
-                  : 'bg-slate-900/80 text-slate-300 border-slate-700 hover:border-emerald-500/50 hover:text-white'
-              }">
-              ${f[currentLang]}
-            </button>
-          `;
-        })
+        .map((f) => `
+          <button onclick="setFilter('${f.id}')" class="filter-btn ${currentFilter === f.id ? 'active' : ''}">
+            ${f[currentLang]}
+          </button>
+        `)
         .join('');
     }
 
@@ -912,12 +1751,7 @@
     }
 
     function buildPosterFallback(emoji, altText) {
-      return `
-        <div class="w-full h-full poster-fallback flex flex-col items-center justify-center p-4 text-center">
-          <span class="text-5xl mb-2">${emoji}</span>
-          <span class="text-xs font-semibold text-emerald-300/90">${altText}</span>
-        </div>
-      `;
+      return `<div class="poster-fallback"><span class="emoji">${emoji}</span><span class="label">${altText}</span></div>`;
     }
 
     function renderCourses() {
@@ -932,32 +1766,21 @@
         .map((c) => {
           const t = c[currentLang];
           const mediaHtml = c.image
-            ? `<img src="${c.image}" alt="${c.imageAlt}" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
-                 onerror="this.parentElement.innerHTML=\`${buildPosterFallback(c.emoji, c.imageAlt).replace(/"/g, '&quot;')}\`" />`
+            ? `<img src="${c.image}" alt="${c.imageAlt}" onerror="this.parentElement.innerHTML=\`${buildPosterFallback(c.emoji, c.imageAlt).replace(/"/g, '&quot;')}\`" />`
             : buildPosterFallback(c.emoji, t.title);
 
           return `
-            <article class="glass-card rounded-2xl overflow-hidden flex flex-col border border-slate-700/70 hover:border-emerald-500/50 transition group shadow-xl">
-              <div class="relative h-60 sm:h-64 bg-slate-900 overflow-hidden">
+            <article class="glass-card course-card">
+              <div class="course-media">
                 ${mediaHtml}
-                <div class="absolute top-3 left-3 flex items-center gap-2">
-                  ${c.isNew ? `<span class="px-2.5 py-1 text-[10px] font-extrabold rounded-full bg-gold text-navy shadow">${i18n[currentLang].newBadge}</span>` : ''}
-                </div>
-                <span class="absolute bottom-3 right-3 px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-navy/85 text-emerald-300 border border-emerald-500/30 backdrop-blur">
-                  ${t.age}
-                </span>
+                ${c.isNew ? `<span class="badge-new">${i18n[currentLang].newBadge}</span>` : ''}
+                <span class="badge-age">${t.age}</span>
               </div>
-
-              <div class="p-5 sm:p-6 flex flex-col flex-1">
-                <h3 class="text-lg sm:text-xl font-bold text-white mb-2 flex items-center gap-2">
-                  <span>${c.emoji}</span>
-                  <span>${t.title}</span>
-                </h3>
-                <p class="text-sm text-slate-300 mb-5 flex-1">
-                  ${t.summary}
-                </p>
-                <div class="flex items-center gap-3 pt-4 border-t border-slate-700/70">
-                  <button onclick="openSyllabusModal('${c.id}')" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-navy font-bold text-sm border border-emerald-500/40 transition">
+              <div class="course-body">
+                <h3><span>${c.emoji}</span><span>${t.title}</span></h3>
+                <p>${t.summary}</p>
+                <div class="course-footer">
+                  <button onclick="openSyllabusModal('${c.id}')" class="btn-syllabus">
                     ${i18n[currentLang].viewSyllabus}
                   </button>
                 </div>
@@ -976,40 +1799,29 @@
       const content = document.getElementById('modalContent');
 
       const mediaHtml = c.image
-        ? `<img src="${c.image}" alt="${c.imageAlt}" class="w-full h-64 sm:h-72 object-cover object-top"
-             onerror="this.parentElement.innerHTML=\`${buildPosterFallback(c.emoji, c.imageAlt).replace(/"/g, '&quot;')}\`" />`
+        ? `<img src="${c.image}" alt="${c.imageAlt}" onerror="this.parentElement.innerHTML=\`${buildPosterFallback(c.emoji, c.imageAlt).replace(/"/g, '&quot;')}\`" />`
         : buildPosterFallback(c.emoji, t.title);
 
       content.innerHTML = `
-        <div class="relative bg-slate-950 rounded-t-3xl overflow-hidden">
+        <div class="modal-media">
           ${mediaHtml}
-          <button onclick="closeSyllabusModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-navy/90 text-white hover:text-emerald-400 border border-slate-600 flex items-center justify-center font-bold">
-            ✕
-          </button>
+          <button onclick="closeSyllabusModal()" class="modal-close" aria-label="Close">✕</button>
         </div>
-        <div class="p-6 sm:p-8">
-          <div class="flex flex-wrap items-center gap-2 mb-3">
-            ${c.isNew ? `<span class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-gold text-navy">${i18n[currentLang].newBadge}</span>` : ''}
-            <span class="px-3 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">${t.age}</span>
+        <div class="modal-body">
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+            ${c.isNew ? `<span class="badge-new" style="position:static;">${i18n[currentLang].newBadge}</span>` : ''}
+            <span class="badge-age" style="position:static;">${t.age}</span>
           </div>
-          <h3 class="text-2xl font-extrabold text-white mb-3">${c.emoji} ${t.title}</h3>
-          <p class="text-slate-300 text-sm sm:text-base mb-5">${t.summary}</p>
-          <ul class="space-y-3 mb-7">
-            ${t.highlights
-              .map(
-                (h) => `
-                <li class="flex items-start gap-2.5 text-sm text-slate-200">
-                  <span class="text-emerald-400 font-bold mt-0.5">✓</span>
-                  <span>${h}</span>
-                </li>`
-              )
-              .join('')}
+          <h3 style="font-size:1.5rem; font-weight:800; color:#fff; margin-bottom:0.75rem;">${c.emoji} ${t.title}</h3>
+          <p style="color:#CBD5E1; font-size:0.95rem;">${t.summary}</p>
+          <ul class="modal-list">
+            ${t.highlights.map((h) => `<li><span style="color:#34D399; font-weight:700;">✓</span><span>${h}</span></li>`).join('')}
           </ul>
-          <div class="flex flex-col sm:flex-row gap-3">
-            <button onclick="enrollFromModal('${c.selectValue}')" class="flex-1 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy font-bold text-sm transition">
+          <div class="modal-actions">
+            <button onclick="enrollFromModal('${c.selectValue}')" class="btn-primary" style="flex:1;">
               ${i18n[currentLang].enrollThisCourse}
             </button>
-            <button onclick="closeSyllabusModal()" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition">
+            <button onclick="closeSyllabusModal()" class="btn-secondary">
               ${i18n[currentLang].closeModal}
             </button>
           </div>
@@ -1042,32 +1854,12 @@
 
       ageBox.innerHTML = ageDefs
         .filter((a) => SHOW_IGCSE || !a.igcseOnly)
-        .map(
-          (a) => `
-          <button onclick="selectExplorerAge('${a.id}')"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition ${
-              selectedAge === a.id
-                ? 'bg-emerald-500 text-navy border-emerald-400'
-                : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-emerald-500/40'
-            }">
-            ${a[currentLang]}
-          </button>`
-        )
+        .map((a) => `<button onclick="selectExplorerAge('${a.id}')" class="opt-btn ${selectedAge === a.id ? 'active-emerald' : ''}">${a[currentLang]}</button>`)
         .join('');
 
       focusBox.innerHTML = focusDefs
         .filter((f) => SHOW_IGCSE || !f.igcseOnly)
-        .map(
-          (f) => `
-          <button onclick="selectExplorerFocus('${f.id}')"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition ${
-              selectedFocus === f.id
-                ? 'bg-gold text-navy border-gold-light'
-                : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-gold/40'
-            }">
-            ${f[currentLang]}
-          </button>`
-        )
+        .map((f) => `<button onclick="selectExplorerFocus('${f.id}')" class="opt-btn ${selectedFocus === f.id ? 'active-gold' : ''}">${f[currentLang]}</button>`)
         .join('');
     }
 
@@ -1140,21 +1932,20 @@
           },
           {
             step: isMM ? 'အဆင့် ၃' : 'Step 3',
-            title: isMM ? 'WRO / Eco-AI Capstone' : 'WRO / Eco-AI Capstone',
+            title: 'WRO / Eco-AI Capstone',
             desc: isMM ? 'လက်တွေ့ ပြဿနာဖြေရှင်းသည့် ပရောဂျက်ကြီးတစ်ခုကို တည်ဆောက်တင်ပြပါ။' : 'Design and present a portfolio-ready robotics or AI solution.',
           },
         ];
       }
 
       out.innerHTML = steps
-        .map(
-          (s) => `
-          <div class="rounded-2xl bg-slate-900/90 border border-slate-700 p-5">
-            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 mb-2">${s.step}</span>
-            <h4 class="text-base font-bold text-white mb-1.5">${s.title}</h4>
-            <p class="text-xs sm:text-sm text-slate-400">${s.desc}</p>
-          </div>`
-        )
+        .map((s) => `
+          <div class="roadmap-step">
+            <span class="step-badge">${s.step}</span>
+            <h4>${s.title}</h4>
+            <p>${s.desc}</p>
+          </div>
+        `)
         .join('');
     }
 
@@ -1213,7 +2004,6 @@
       document.body.removeChild(temp);
     }
 
-    // Initialize Application
     window.addEventListener('DOMContentLoaded', () => {
       const footerIgcse = document.getElementById('footerIgcseLink');
       if (footerIgcse && !SHOW_IGCSE) {
