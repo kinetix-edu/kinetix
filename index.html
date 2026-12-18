@@ -593,15 +593,6 @@
       },
     };
 
-	const banner = document.querySelector('.modal-banner'); // adjust to your selector
-		banner.innerHTML = `
-		<img
-			src="${course.image}"
-			alt="${course.imageAlt || course.en.title}"
-			style="width:100%; height:100%; object-fit:contain; display:block;"
-			onerror="this.replaceWith(Object.assign(document.createElement('div'), { textContent: '${course.emoji}' }))"
-		/>
-		`;
     // Complete Course Catalog (4 Featured Kids & Teens + Original STEM/AI + Hidden IGCSE 9-1)
     const courses = [
       {
